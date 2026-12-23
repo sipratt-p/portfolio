@@ -71,21 +71,21 @@
   "path": "/work/models",
   "title": "Open models: verifiers and readers, mostly trained on planted errors",
   "eyebrow": "Work · Open models",
-  "line": "11 models + 1 recipe · details caught 73.5% → 94.0%",
+  "line": "11 open models · details caught 73.5% → 94.0%",
   "key": "work-models"
  },
  {
   "path": "/work/decosa",
   "title": "Decosa: AI tools that do one job and show their work",
   "eyebrow": "Work · Products",
-  "line": "86 tools · 69 scored held out · a signed receipt per model call",
+  "line": "86 tools · 69 scored held out · self-host on request",
   "key": "work-decosa"
  },
  {
   "path": "/work/everdust",
   "title": "Everdust: live physics worlds that move with your music",
   "eyebrow": "Work · Products",
-  "line": "Live on Apple Vision Pro and Google Play · free TestFlight beta for iPhone, iPad, Mac, Apple TV · 3.17M reel views in week one",
+  "line": "Out on seven platforms · free to download · 3.17M reel views in week one",
   "key": "work-everdust"
  },
  {

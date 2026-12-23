@@ -20,7 +20,6 @@ export type CaseStudy = {
   cta: string;
 };
 
-const SB = 'https://github.com/sipratt-p/scribe-bench';
 const VR = 'https://github.com/sipratt-p/video-rsi';
 const UF = 'https://github.com/sipratt-p/ugc-factory-core';
 
@@ -41,8 +40,7 @@ export const caseStudies: CaseStudy[] = [
     meta: [
       { label: 'Data', value: 'PriMock57 · ACI-Bench · MTS-Dialog · a 7,092-term lexicon' },
       { label: 'Systems', value: '7 speech recognizers · LoRA · claim verifier · search loop' },
-      { label: 'Code', value: 'scribe-bench, MIT', href: SB },
-      { label: 'Status', value: 'Public · paper draft, Sep 2026' },
+      { label: 'Status', value: 'Results public, Sep 2026 · code private for now' },
     ],
     sections: [
       { id: 'question', title: 'The question', blocks: [
@@ -135,10 +133,7 @@ export const caseStudies: CaseStudy[] = [
       { label: 'coding-agent-bench', sub: '82 scored runs, and the grading bugs', href: '/writing/local-agent-evaluations' },
     ],
     sources: [
-      { label: 'scribe-bench repository', href: SB },
-      { label: 'RESULTS.md', href: `${SB}/blob/main/RESULTS.md` },
-      { label: 'Paper draft (paper/paper.md)', href: `${SB}/blob/main/paper/paper.md` },
-      { label: 'Live copilot (demo/livemic.py)', href: `${SB}/blob/main/demo/livemic.py` },
+      { label: 'The long-form note, with every result', href: '/writing/ambient-clinical-documentation-open-weights' },
     ],
     cta: 'Questions about this work? Get in touch.',
   },

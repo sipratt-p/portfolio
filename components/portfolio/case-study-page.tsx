@@ -89,7 +89,7 @@ export default function CaseStudyPage({ c }: { c: CaseStudy }) {
         </section>)}
         <section className="source-note" aria-labelledby="sources-h">
           <h2 className="h3" id="sources-h">Sources</h2>
-          <ul className="rel">{c.sources.map(s => <li key={s.href}><a href={s.href} target="_blank" rel="noreferrer"><span>{s.label}</span><span className="arr out" aria-hidden="true">↗</span></a></li>)}</ul>
+          <ul className="rel">{c.sources.map(s => <li key={s.href}>{s.href.startsWith('/') ? <a href={s.href}><span>{s.label}</span><span className="arr in" aria-hidden="true">→</span></a> : <a href={s.href} target="_blank" rel="noreferrer"><span>{s.label}</span><span className="arr out" aria-hidden="true">↗</span></a>}</li>)}</ul>
         </section>
         <a className="cta-strip" href={`mailto:${EMAIL}`}><p>{c.cta}</p><span className="btn btn-secondary">{EMAIL}</span></a>
         <p className="footnote">How I write these: numbers link to their source files; drafting is AI-assisted and every result is checked by hand. <a href="/how-i-write">More on method <span className="arr in" aria-hidden="true">→</span></a></p>

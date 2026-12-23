@@ -173,7 +173,7 @@ export const independentProjects: Editorial[] = [
     product: { name: 'Cue', url: 'https://github.com/sipratt-p/cue-engine', description: 'The open-source engine: song-start detection for DJ mixes, with the accuracy tables and a demo of the app.' }
   },
   {
-    slug: 'models', type: 'project', work: { start: '2026-09-27', end: '2026-09-29' }, prepared: '2026-10-20', topics: ['Evals'],
+    slug: 'models', type: 'project', work: { start: '2026-09-27', end: '2026-09-29' }, prepared: '2026-10-20', updated: '2026-12-23', topics: ['Evals'],
     findings: [
       'A table-reading model trained on synthetic pages alone lost to its baseline on real financial tables (AUC .78–.79 against .868). With real tables added to training it reached .906.',
       'Behind a 27B judge, the clinical note detail checker raised changed details caught from 73.5% to 94.0% on 200 plants written blind, with no added false flags on the 50 faithful test notes.',
@@ -182,10 +182,10 @@ export const independentProjects: Editorial[] = [
     ],
     title: 'Open models: verifiers and readers, mostly trained on planted errors.',
     seoTitle: 'Open Models: Small Verifiers and Readers, with Held-Out Evals and Measured Limits', category: 'Open models',
-    description: 'Eleven Apache-2.0 models and one recipe from Seth Pratt’s lab on Hugging Face: grounding, number, citation and translation checkers, document readers and a click guard for agents, trained mostly on planted-error synthetic data, each with held-out results and measured limits.',
-    lede: 'Eleven licence-clean verifiers and readers, trained by my lab between 27 and 29 September 2026, mostly on planted-error synthetic data we generated ourselves. Each one was tested on held-out sets, usually next to a 27B open model doing the same job, and each model card states where it falls short. All are Apache-2.0 on Hugging Face, along with one recipe for confidential inference.',
+    description: 'Eleven Apache-2.0 models from Seth Pratt’s lab on Hugging Face: grounding, number, citation and translation checkers, document readers and a click guard for agents, trained mostly on planted-error synthetic data, each with held-out results and measured limits.',
+    lede: 'Eleven licence-clean verifiers and readers, trained by my lab between 27 and 29 September 2026, mostly on planted-error synthetic data we generated ourselves. Each one was tested on held-out sets, usually next to a 27B open model doing the same job, and each model card states where it falls short. All are Apache-2.0 on Hugging Face.',
     takeaway: 'Planted errors made exact labels cheap, but the honest test was real data: the table-reading model lost to its baseline until real tables were added to training.',
-    facts: [{ label: 'Built by', value: 'My lab: a team of AI agents I direct' }, { label: 'Released', value: '27–29 September 2026 · Apache-2.0' }, { label: 'On Hugging Face', value: '11 models and 1 recipe' }],
+    facts: [{ label: 'Built by', value: 'My lab: a team of AI agents I direct' }, { label: 'Released', value: '27–29 September 2026 · Apache-2.0' }, { label: 'On Hugging Face', value: '11 models' }],
     workflowLabel: 'The common pattern across the model cards · simplified',
     workflow: ['Find a slow check in a pipeline', 'Plant errors with exact labels', 'Fine-tune a small open model', 'Test on held-out and outside sets', 'Publish the card with its limits'],
     sections: [
@@ -286,42 +286,36 @@ export const independentProjects: Editorial[] = [
         'Training data: 16,566 synthetic examples of a button on a page, for 42 kinds of invented website, written in each language by Qwen3.8-27B. The label is the kind of action the generator was asked to write.',
         'Held out: on 720 cases written independently from the label definitions (36 language codes), 98.4% of commits caught. Twelve English keyword rules caught 0.2%, and zero-shot Qwen3.8-27B 98.1%.',
         'Main limit: on that set it asks a person for no reason about 1 time in 10 (10.1%, against 1.4% for the 27B model). It has not been measured on real agent traces.'
-      ], links: [{ label: 'decosa-commit-detector-xlmr-large on Hugging Face', href: 'https://huggingface.co/decosaai/decosa-commit-detector-xlmr-large' }] },
-      { id: 'confidential-qwen-recipe', title: 'Also published: a recipe, not a model', paragraphs: [
-        'confidential-qwen-recipe is a tested recipe for serving Qwen3.8-27B in FP8 inside an Intel TDX confidential VM with an NVIDIA H200 in confidential-computing mode. Clients encrypt prompts to a key the hardware attests, and can check that proof and every answer’s receipt offline. No weights are re-uploaded; the recipe checks the upstream files against a manifest.',
-        'The measured finding is about speed. The common workaround for a vLLM bug under GPU confidential computing is eager mode, which held a single stream at 9.8 tokens per second. CUDA graphs, MTP speculative decoding and an FP8 KV cache gave 140 tokens per second, with output identical to the reference on an 8-prompt correctness set. Through the full encrypted, attested path, 2,169 requests at a concurrency of 32 ran with no errors.'
-      ], bullets: [
-        'Main limit: a TEE proves which code and weights ran, not that the answer is right. The host still sees sizes and timing, and a first-boot policy must be pinned to the measured deployment before it is trusted.'
-      ], links: [{ label: 'confidential-qwen-recipe on Hugging Face', href: 'https://huggingface.co/decosaai/confidential-qwen-recipe' }] }
+      ], links: [{ label: 'decosa-commit-detector-xlmr-large on Hugging Face', href: 'https://huggingface.co/decosaai/decosa-commit-detector-xlmr-large' }] }
     ],
-    basis: 'Prepared October 20, 2026 from the twelve cards at huggingface.co/decosaai, as published 27–29 September 2026. Every number here is copied from a card, which names the held-out set it was measured on; the eleven model cards keep their full results in eval_summary.json. No models were re-run for this page.',
+    basis: 'Prepared October 20, 2026 from the eleven model cards at huggingface.co/decosaai, as published 27–29 September 2026. Every number here is copied from a card, which names the held-out set it was measured on; the cards keep their full results in eval_summary.json. No models were re-run for this page.',
     limitations: 'Most test sets are synthetic, made by the same generators as the training data; where a card has an outside or real set, this page gives that result too. The language-model baseline is one open model, Qwen3.8-27B, sometimes on a sample. None of these models has been validated for a regulated workflow, and nothing here is medical, legal or financial advice.',
     related: [{ label: 'scribe-bench: when ROUGE goes up and the notes get worse', href: '/work/scribe-bench' }, { label: 'Autoresearch at home: eight search-and-score loops, and where the scorer lied', href: '/writing/autoresearch-at-home' }]
   },
   {
-    slug: 'decosa', type: 'project', work: { start: '2026-09-25', end: '2026-10-11', label: 'September–October 2026' }, prepared: '2026-10-20', topics: ['Products', 'Evals'],
+    slug: 'decosa', type: 'project', work: { start: '2026-09-25', end: '2026-10-11', label: 'September–October 2026' }, prepared: '2026-10-20', updated: '2026-12-23', topics: ['Products', 'Evals'],
     findings: [
       'On October 20, 85 of Decosa’s 86 tools had an eval of their own, and 69 were scored on cases held out from tuning.',
       'Check a brief before filing caught 17 of 19 planted fake citations in held-out real briefs, at about $0.015 and a 12-second median per brief.',
       'In a one-day pilot on a rented confidential GPU, 3,329 sealed requests ran with no errors, and 249 of 249 sealed receipts checked out offline.',
-      'Every hosted model call returns a signed receipt with hashes of what went in and out. The docs also say what it does not prove: which weights an outside provider ran.'
+      'Every hosted model call is built to return a signed receipt with hashes of what went in and out. The docs also say what it does not prove: which weights an outside provider ran.'
     ],
     title: 'Decosa: AI tools that do one job and show their work.',
     seoTitle: 'Decosa: Applied AI Tools on Open Models, with Signed Receipts and Public Evals', category: 'Independent product / Applied AI company',
-    description: 'Decosa, Seth Pratt’s applied-AI company: 86 tools that each do one job on open models, an API in the OpenAI format, a signed receipt for every hosted model call, and each tool’s accuracy, cost and time published with its caveats.',
-    lede: 'Decosa is my company. It makes AI tools that each do one real job, such as checking a brief before filing or filling a form from your own papers, on open-weight models and through an API in the OpenAI format. Every hosted model call comes back with a signed receipt, and every tool publishes its accuracy, cost and time on its own test set, with the caveats.',
+    description: 'Decosa, Seth Pratt’s applied-AI company: 86 tools that each do one job on open models, with each tool’s accuracy, cost and time published with its caveats. Self-hosting is on request; the hosted service is paused before launch.',
+    lede: 'Decosa is my company. It makes AI tools that each do one real job, such as checking a brief before filing or filling a form from your own papers, on open-weight models. Every tool publishes its accuracy, cost and time on its own test set, with the caveats. You can self-host on request. The hosted service and its API are paused before launch, so tool pages show recorded sample runs for now.',
     takeaway: 'An AI tool is easier to trust when every result points at its source, every model call leaves a signed receipt, and its accuracy, cost and time are published with the caveats.',
-    facts: [{ label: 'Built by', value: 'My lab: a team of AI agents I direct' }, { label: 'Live', value: 'decosa.ai · public since 11 October 2026' }, { label: 'Open', value: 'Own models Apache-2.0 · self-host code AGPL-3.0, source on request' }],
+    facts: [{ label: 'Built by', value: 'My lab: a team of AI agents I direct' }, { label: 'Status', value: 'decosa.ai public since 11 October 2026 · self-host on request · hosted paused before launch' }, { label: 'Open', value: 'Own models Apache-2.0 · self-host code AGPL-3.0, source on request' }],
     workflowLabel: 'How a Decosa tool goes live · simplified from the public site',
     workflow: ['Pick a job a professional does by hand', 'Build the tool on open models', 'Score it on its own test set', 'Publish accuracy, cost and time', 'Sign a receipt for every model call'],
     sections: [
       { id: 'what', title: 'What Decosa is', paragraphs: [
         'Decosa makes AI tools that each do one job a professional already does by hand: digest a deposition, check a brief before filing, appeal a denial, fill a form from your own papers. They are grouped by the work they serve, from legal, healthcare, finance and HR to compliance, operations, life sciences and creative work. Every one opens on a sample, so you can see a real run before you sign up.',
-        'Under the tools are open-weight models, named with their versions and licences on each tool’s page, so anyone can run the same models themselves. The tools are also an API in the OpenAI chat format: any OpenAI SDK or coding agent works once its base URL points at Decosa. Usage is paid in credits of one US dollar each, and a new key gets a small free daily budget to try it.',
-        'There are 86 tools, 73 of them live and 13 in preview. A separate Labs page lists 22 more working tools that have not cleared the bar yet, labelled that way.'
+        'Under the tools are open-weight models, named with their versions and licences on each tool’s page, so anyone can run the same models themselves. The tools are also an API in the OpenAI chat format: any OpenAI SDK or coding agent works once its base URL points at Decosa. That hosted API is paused before launch as of December 2026, so calls do not run yet.',
+        'As read on October 20, there were 86 tools, 73 of them live and 13 in preview. A separate Labs page lists 22 more working tools that have not cleared the bar yet, labelled that way.'
       ], links: [{ label: 'Browse the tools on decosa.ai', href: 'https://decosa.ai/tools' }] },
       { id: 'receipts', title: 'A signed receipt for every model call', paragraphs: [
-        'Every hosted model call from a Decosa tool comes with a receipt: which model served the request, hashes of exactly what went in and came out, and the token counts, signed with an Ed25519 key that Decosa publishes. Receipts hold hashes and signatures, never the text, and anyone can check one on the site or through the API.',
+        'Once hosted opens, every hosted model call from a Decosa tool comes with a receipt: which model served the request, hashes of exactly what went in and came out, and the token counts, signed with an Ed25519 key that Decosa publishes. Receipts hold hashes and signatures, never the text, and anyone can check one on the site or through the API.',
         'The docs are plain about what that proves. A receipt shows that Decosa signed the record, that nothing in it changed afterwards, and what Decosa sent and received. It does not prove which weights an outside provider ran, or that the provider kept no copy. A self-hosted box signs its own receipts with a key it makes on first start, which is an attestation by that box, not a proof that the model ran.'
       ], links: [{ label: 'What a Decosa receipt proves, and what it doesn’t', href: 'https://decosa.ai/docs/receipts' }] },
       { id: 'measured', title: 'Measured in public', paragraphs: [
@@ -337,23 +331,23 @@ export const independentProjects: Editorial[] = [
         'For data that cannot go to an ordinary hosted service there are three routes, at different stages. Self-hosting runs a tool and its model on your own NVIDIA GPU or Mac, with nothing sent to Decosa. It is in early access and on request, and its code is licensed AGPL-3.0-or-later, though the source is not public yet.',
         'A sealed tier encrypted each prompt on the user’s machine with HPKE (RFC 9180) and decrypted it only on a model server Decosa operated, so Decosa’s API forwarded only ciphertext. It is paused at launch: hosted calls now run on outside providers, so there is no Decosa server to decrypt on, and the sealed endpoints are off rather than falling back to plain text.',
         'It returns as a confidential tier, with the model and the decryption inside a hardware-attested enclave. In a one-day pilot on 27–28 September 2026, on a rented NVIDIA H200 in an Intel TDX confidential VM, 3,329 sealed requests ran with no errors, 33 of 33 tools ran end to end through the enclave on their samples, and 249 of 249 sealed receipts checked out offline. There is no permanent confidential node yet. It is a tested pilot, offered by arrangement, and not yet for patient data.'
-      ], links: [{ label: 'The confidential option and the pilot’s numbers', href: 'https://decosa.ai/confidential' }, { label: 'The recipe behind the pilot, on Hugging Face', href: 'https://huggingface.co/decosaai/confidential-qwen-recipe' }] },
+      ], links: [{ label: 'The confidential option and the pilot’s numbers', href: 'https://decosa.ai/confidential' }] },
       { id: 'family', title: 'Apps by Decosa', paragraphs: [
         'Decosa, Inc. makes Everdust, the physics and music app. Five more apps come from the same team and keep their own products and accounts: Cue Mixtapes, Snug, AutoTalent, ElmoSEO and Winnowleaf. The hard part under each, its engine, is moving into Decosa one at a time, so every app and every Decosa tool can use it. Next are the mix cue engine from Cue, the room engine from Snug, the signed decision record from AutoTalent, the site-check engine from ElmoSEO and the evidence engine from Winnowleaf.',
-        'Everdust already uses the same kind of stack. Its scene Creator, in the Vision Pro app and the TestFlight beta, builds scenes with open models that Decosa can serve, DeepSeek V4 Flash for its Quick mode, called through OpenRouter for now rather than Decosa’s own hosting.'
+        'Everdust already uses the same kind of stack. Its scene Creator, builds scenes with open models that Decosa can serve, DeepSeek V4 Flash for its Quick mode, called through OpenRouter for now rather than Decosa’s own hosting.'
       ], links: [{ label: 'Everdust: live physics worlds that move with your music', href: '/work/everdust' }, { label: 'Apps by Decosa', href: 'https://decosa.ai/family' }] },
       { id: 'not-yet', title: 'What is not there yet', paragraphs: [
-        'Several hosted services are switched off for now, among them live transcription, the document reader, translation and Studio renders. Tool pages that need one show a recorded run and say so. The sealed tier is paused, the confidential tier is a pilot, self-hosting is on request until the code and container images are published, and the site’s chat guide is off.',
+        'The hosted service is paused before launch, so tool pages show recorded sample runs and say so. The sealed tier is paused, the confidential tier is a pilot, self-hosting is on request until the code and container images are published, and the site’s chat guide is off.',
         'What exists is the public site, the API, the published evals with their caveats, and the open models. This page makes no claims about who uses them.'
       ] }
     ],
-    basis: 'Prepared October 20, 2026 from the live decosa.ai site and docs as read that day (home, about, accuracy, pricing, receipts, sealed tier, self-hosting, the confidential option, Apps by Decosa and llms.txt) and the model cards at huggingface.co/decosaai. Numbers on decosa.ai change as tools are re-measured; the ones here are as read on October 20.',
+    basis: 'Prepared October 20, 2026 from the live decosa.ai site and docs as read that day (home, about, accuracy, pricing, receipts, sealed tier, self-hosting, the confidential option, Apps by Decosa and llms.txt) and the model cards at huggingface.co/decosaai. Numbers on decosa.ai change as tools are re-measured; the ones here are as read on October 20. Service status updated December 23, 2026 from decosa.ai.',
     limitations: 'Decosa is my own company, so this page is not independent. Most tool evals use synthetic or public test sets, which the site itself says are not real-world performance. Hosted calls run on outside providers, and a receipt does not prove which weights they ran. Self-hosting is on request, and its source is not public yet.',
     related: [{ label: 'Open models: verifiers and readers, mostly trained on planted errors', href: '/work/models' }, { label: 'Everdust: live physics worlds that move with your music', href: '/work/everdust' }],
     product: { name: 'Decosa', url: 'https://decosa.ai', description: 'Try a tool on a sample, read the accuracy page, or get an API key.' }
   },
   {
-    slug: 'everdust', type: 'project', work: { start: '2026-09-30', end: '2026-10-18', label: 'September–October 2026' }, prepared: '2026-10-20', topics: ['Products'],
+    slug: 'everdust', type: 'project', work: { start: '2026-09-30', end: '2026-10-18', label: 'September–October 2026' }, prepared: '2026-10-20', updated: '2026-12-23', topics: ['Products'],
     findings: [
       'In its first week of reels, October 13–18, 2026, @everdustapp posted 21 Instagram reels that drew 3.17M views. The top reel drew 754K.',
       'On a 20-prompt eval of Create, all 20 generated games were playable, at a median $0.29 a game.',
@@ -362,24 +356,24 @@ export const independentProjects: Editorial[] = [
     ],
     title: 'Everdust: live physics worlds that move with your music.',
     seoTitle: 'Everdust: Live Physics Worlds, Space Science Games and Narrated Stories', category: 'Independent product / Physics and music app',
-    description: 'Seth Pratt’s Everdust, made by Decosa, Inc.: a particle universe simulator with 11 space science games and 14 narrated science stories, live on Apple Vision Pro and Android and in beta on iPhone, iPad, Mac and Apple TV, where every world is a live simulation that moves with music.',
-    lede: 'Everdust is a particle universe simulator where every world is a live simulation that moves with your music, from colliding galaxies to a slime mold with no brain. Decosa, Inc., my company, makes it. It has been live on the App Store for Apple Vision Pro and on Google Play for Android since October 22, 2026, and it is in a free public beta on TestFlight for iPhone, iPad, Mac and Apple TV.',
+    description: 'Seth Pratt’s Everdust, made by Decosa, Inc.: a particle universe simulator with more than 170 worlds, hands-on games and 22 narrated science stories. Free to download on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android and Meta Quest.',
+    lede: 'Everdust is a particle universe simulator where every world is a live simulation that moves with your music, from colliding galaxies to a slime mold with no brain. Decosa, Inc., my company, makes it. It is free to download on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android and Meta Quest.',
     takeaway: 'Every world is a live simulation, not a video, and the games and the narrated stories run on that same physics.',
-    facts: [{ label: 'Built by', value: 'My lab: a team of AI agents I direct' }, { label: 'Platforms', value: 'Apple Vision Pro and Android; iPhone, iPad, Mac and Apple TV in beta' }, { label: 'Status', value: 'Live on Apple Vision Pro and Google Play · free TestFlight beta' }],
+    facts: [{ label: 'Built by', value: 'My lab: a team of AI agents I direct' }, { label: 'Platforms', value: 'iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android, Meta Quest' }, { label: 'Status', value: 'Out now · free to download, optional paid membership' }],
     workflowLabel: 'How a world gets into Everdust · simplified from the notes linked below',
-    workflow: ['Prototype the physics on the web', 'Port it to the native engine', 'Check parity on every platform', 'Test with bots and in the headset', 'Release it in the beta'],
+    workflow: ['Prototype the physics on the web', 'Port it to the native engine', 'Check parity on every platform', 'Test with bots and in the headset', 'Release it in the stores'],
     sections: [
       { id: 'what', title: 'What it is', paragraphs: [
         'Everdust is a particle universe simulator. Every world in it is a live simulation, not a video: galaxies colliding, a black hole you can feed, living fluids, a slime mold that thinks without a brain. The music does not sit on top of the worlds; it moves their physics. In Ferrofluid the bass is the magnet, so the spikes rise past a threshold and sharpen as the bass swells.',
-        'The engine has 121 live scenes. Around them are 11 space science games built on the same simulations, three of them for two players, and 14 narrated science stories in which every chapter is a simulation you can reach into while the narrator explains it. Two of the stories, Anatomy of a Thought I and II, follow one prompt through a small language model and through one about 16 times larger, the same question as my interactive paper.'
-      ], links: [{ label: 'everdust.ai', href: 'https://everdust.ai' }, { label: 'Everdust on the App Store (Apple Vision Pro)', href: 'https://apps.apple.com/us/app/everdust-space-science-games/id6818004038' }, { label: 'Everdust on Google Play (Android)', href: 'https://play.google.com/store/apps/details?id=ai.decosa.everdust' }, { label: 'Watching a language model think (interactive paper)', href: '/writing/watching-a-language-model-think' }] },
+        'There are more than 170 worlds. Around them are 13 games for phones and tablets and 10 hands-on games on Apple Vision Pro, built on the same simulations, and 22 narrated science stories in which every chapter is a simulation you can reach into while the narrator explains it. Two of the stories, Anatomy of a Thought I and II, follow one prompt through a small language model and through one about 16 times larger, the same question as my interactive paper.'
+      ], links: [{ label: 'everdust.ai', href: 'https://everdust.ai' }, { label: 'Everdust on the App Store', href: 'https://apps.apple.com/us/app/everdust-space-science-games/id6818004038' }, { label: 'Everdust on Google Play (Android)', href: 'https://play.google.com/store/apps/details?id=ai.decosa.everdust' }, { label: 'Watching a language model think (interactive paper)', href: '/writing/watching-a-language-model-think' }] },
       { id: 'platforms', title: 'One engine, five Apple platforms, Android and Quest', paragraphs: [
-        'Everdust has been live on the App Store for Apple Vision Pro and on Google Play for Android since October 22, 2026. It is in a free public beta on TestFlight for iPhone, iPad, Mac and Apple TV, and Meta Quest has an alpha list. In the headset the worlds become things to handle: on Vision Pro you can pinch a galaxy’s core and throw it into another, or carry a black hole and watch the stars bend.',
+        'Everdust reached Apple Vision Pro and Android on October 22, 2026, Apple TV on October 30, iPhone, iPad and Meta Quest on November 2, and the Mac App Store on November 16. In the headset the worlds become things to handle: on Vision Pro you can pinch a galaxy’s core and throw it into another, or carry a black hole and watch the stars bend.',
         'One shader source compiles to Metal for the five Apple platforms and to SPIR-V for Quest. AI agents port each new world from a web prototype to the native engine, and parity tests between platforms keep the ports honest. On October 10 one agent ported four interactive nebula simulations in 81 minutes, and the tests caught a power function that returned NaN on Metal.'
       ], links: [{ label: 'One sim, seven platforms: porting with agents and tests', href: '/writing/one-sim-seven-platforms' }] },
       { id: 'create', title: 'Create: describe a world, get a game', paragraphs: [
         'Create turns a sentence into a playable game. A language model writes the game as data from a list of registered physics parts, and a validator proves that every level can be won, and that the first can be lost, before anyone sees it. On a 20-prompt eval all 20 games were playable, at a median $0.29 a game.',
-        'In the app, the scene Creator ships on Vision Pro and is in the TestFlight beta on the other Apple platforms. Its Quick mode runs on an open model, DeepSeek V4 Flash, through OpenRouter for now.'
+        'In the app, the scene Creator’s Quick mode runs on an open model, DeepSeek V4 Flash, through OpenRouter for now.'
       ], links: [{ label: 'Create: a language model, a parts list and a validator', href: '/writing/create-constrained-generation' }] },
       { id: 'testing', title: 'Tested by bots, AI panels and a person in a headset', paragraphs: [
         'The nightly run before my headset sessions covered 550,948 bot episodes and about 4.2 billion invariant checks. They still missed what a person finds: on October 10 every build I played had passed its bots, and about 30 of the 30 issues I hit in the headset had escaped every eval. Each escaped issue becomes a new eval the same day.',
@@ -393,13 +387,13 @@ export const independentProjects: Editorial[] = [
         'Nearly all of those views came from people who did not follow the account: 99.6% for the top reel. The account had 4,025 followers on October 20. A week of views is attention, not installs, and says nothing yet about who keeps the app.'
       ], links: [{ label: '@everdustapp on Instagram', href: 'https://www.instagram.com/everdustapp/' }] },
       { id: 'not-claiming', title: 'What I am not claiming', paragraphs: [
-        'Everdust reached the App Store and Google Play on October 22, 2026, too recently for ratings or download numbers, so there are none here. Reel views are Instagram’s own counts for one week. The bot runs and AI panel scores above are evals of builds, not reviews from players.'
+        'This page gives no ratings or download numbers. Reel views are Instagram’s own counts for one week. The bot runs and AI panel scores above are evals of builds, not reviews from players.'
       ] }
     ],
-    basis: 'Prepared October 20, 2026 from the live everdust.ai site, the Apps by Decosa page on decosa.ai, the field notes linked on this page, and the @everdustapp Instagram insights for the 21 reels posted October 13–18, pulled on October 20. Store status updated October 24, 2026 from the live App Store and Google Play listings.',
-    limitations: 'Everdust is my own product, so this page is not independent. Reel views are Instagram’s own counts for one week and are not installs or users. The app reached the App Store (Apple Vision Pro) and Google Play (Android) on October 22, 2026; iPhone, iPad, Mac and Apple TV are still in a public beta. Eval numbers come from the field notes, each with its own scope.',
+    basis: 'Prepared October 20, 2026 from the live everdust.ai site, the Apps by Decosa page on decosa.ai, the field notes linked on this page, and the @everdustapp Instagram insights for the 21 reels posted October 13–18, pulled on October 20. Store status, worlds, games and stories updated December 23, 2026 from everdust.ai.',
+    limitations: 'Everdust is my own product, so this page is not independent. Reel views are Instagram’s own counts for one week and are not installs or users. Eval numbers come from the field notes, each with its own scope.',
     related: [{ label: 'Decosa: AI tools that do one job and show their work', href: '/work/decosa' }, { label: 'One sim, seven platforms: porting with agents and tests', href: '/writing/one-sim-seven-platforms' }, { label: 'The Lab: physics, lifeforms and live worlds', href: '/lab' }],
-    product: { name: 'Everdust', url: 'https://everdust.ai', description: 'Free on the App Store for Apple Vision Pro and on Google Play for Android, or try the live worlds in your browser.', category: 'GameApplication', os: 'visionOS, Android' }
+    product: { name: 'Everdust', url: 'https://everdust.ai', description: 'Free to download on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android and Meta Quest, or try the live worlds in your browser.', category: 'GameApplication', os: 'iOS, iPadOS, macOS, tvOS, visionOS, Android, Meta Quest' }
   }
 ];
 
@@ -1143,7 +1137,7 @@ export const notes: Editorial[] = [
   ],
   basis: 'Prepared September 16, 2026 from the scribe-bench repository: its results file, run logs, the autoresearch queue and decisions, and the paper draft kept alongside the code. Numbers are the recorded values from the September 11–13, 2026 runs, including the re-runs on official model weights; nothing was re-run for this note. Three details were corrected against the paper draft on October 9, 2026.',
   limitations: 'Open mock data only, one hardware setup, and evolving scorers. The ASR table covers 57 consultations and the note-generation findings one model family. No clinician review of the scorers on this data, and no claim of clinical validity or transfer to real visits.',
-  related: [{ label: 'scribe-bench: code, results and the paper draft', href: 'https://github.com/sipratt-p/scribe-bench' }, { label: 'The same evaluation discipline on coding agents', href: '/writing/local-agent-evaluations' }, { label: 'The workstation these models ran on', href: '/writing/local-model-performance-engineering' }]
+  related: [{ label: 'The case study: when ROUGE goes up and the notes get worse', href: '/work/scribe-bench' }, { label: 'The same evaluation discipline on coding agents', href: '/writing/local-agent-evaluations' }, { label: 'The workstation these models ran on', href: '/writing/local-model-performance-engineering' }]
 },
 {
   slug: 'finding-song-starts-in-dj-mixes', type: 'note', work: { start: '2026-09-14', end: '2026-09-15' }, topics: ["Evals", "Products"], findings: ["Against 190 DJ-published boundaries in eight public mixes, the full system placed 99 within 10 seconds and 144 within 30; fingerprints alone placed 62 within 10.", "Cut-style mixes hit a 3-second median error on hardstyle and 6 seconds on dancehall; peak-time house sat at a 39-second median.", "With no fingerprint service, preview alignment plus the page’s titles scored 20 of 24 within 20 seconds on the dancehall mix.", "Multimodal language models placed boundaries no better than a novelty curve; beat-grid snapping changed nothing; three times more minute-resolution labels gave no clear gain."],
@@ -1905,12 +1899,13 @@ export const notes: Editorial[] = [
   "In 21 days the app’s repository took 2,384 commits from agents, and 116 of their messages mention a parity check between platforms."
  ],
  "prepared": "2026-10-10",
+ "updated": "2026-12-23",
  "sections": [
   {
    "id": "platforms",
    "title": "Seven platforms, one engine",
    "paragraphs": [
-    "Everdust is a music visualizer and playground where every scene is a live physics simulation. Today it runs in seven places. Twenty-one scenes play free in a browser at everdust.ai/play. The app is in public beta on iPhone, iPad, Mac, Apple TV and Vision Pro, and in alpha on Meta Quest. Android and PC VR builds are in progress, and I don’t count them here.",
+    "Everdust is a music visualizer and playground where every scene is a live physics simulation. When I wrote this note in October 2026 it ran in seven places: free in a browser at everdust.ai/play, in a public beta on iPhone, iPad, Mac, Apple TV and Vision Pro, and in an alpha on Meta Quest. The app has since reached the stores on all of those devices, and Android too.",
     "Under the hood there is one engine. Apple’s five platforms share a Swift and Metal engine; Metal is Apple’s interface to the GPU. Quest uses Vulkan, the cross-platform GPU interface, through a thin compatibility layer. The Quest engine’s shaders, the small programs that run on the GPU, are written in Slang, a shading language that compiles one source to both Metal and Vulkan’s format, SPIR-V. New ports use Slang too, so one source serves every platform.",
     "Two lead agents split the work. Cosmo, on the Mac Studio, owns the app: the engine, the platform builds, the release. Beast, my Linux workstation with two large GPUs, prototypes new scenes on the web and renders films. The rule between them is “trial lots, port few.” I play the web prototypes, and only the ones I like get ported."
    ]
