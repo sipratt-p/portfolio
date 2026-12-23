@@ -1,7 +1,7 @@
 import { pageMetadata } from '@/lib/seo';
 import StartList, { startMinutes } from '@/components/portfolio/start-list';
 
-export const metadata = pageMetadata('/start', 'Start Here', 'Five things to read, in order, to see what Seth Pratt builds and measures: the scribe-bench case study, its code, one post, one Lab series and the résumé.');
+export const metadata = pageMetadata('/start', 'Start Here', 'Five things to read, in order, to see what Seth Pratt builds and measures: the scribe-bench case study, a public benchmark repository, one post, one Lab series and the résumé.');
 
 export default function Start() {
   return <main id="main">

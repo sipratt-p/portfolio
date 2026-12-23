@@ -102,7 +102,7 @@ test('Published repositories are linked from the notes they back, with dates on 
  for(const repo of ['refusal-ablation-eval','model-comparison'])assert(by('local-agent-evaluations').includes('github.com/sipratt-p/'+repo),repo);
  assert(by('local-agent-evaluations').includes('489/500'));
  const clinical=notes.find(n=>n.slug==='ambient-clinical-documentation-open-weights');assert(clinical);assert.equal(clinical.prepared,'2026-09-16');
- const c=JSON.stringify(clinical);for(const term of ['PriMock57','ACI-Bench','10.3%','8.6 points','98.7 to 99.6','Injected errors are not natural errors','Non-commercial','nothing here is clinical advice','github.com/sipratt-p/scribe-bench'])assert(c.includes(term),term);
+ const c=JSON.stringify(clinical);for(const term of ['PriMock57','ACI-Bench','10.3%','8.6 points','98.7 to 99.6','Injected errors are not natural errors','Non-commercial','nothing here is clinical advice'])assert(c.includes(term),term);
  assert(read('components/portfolio/editorial-page.tsx').includes('entry.updated'));
 });
 
@@ -165,18 +165,18 @@ test('testing-a-vr-game images exist and are small', () => {
  for(const im of imgs){const f='public'+im.src;assert(statSync(f).size>10000&&statSync(f).size<400000,f);assert(im.alt.length>20&&im.caption.length>20);}
 });
 
-test('Open models page lists all twelve Hugging Face cards with a held-out result and a limit each, in plain words',()=>{
+test('Open models page lists all eleven Hugging Face models with a held-out result and a limit each, in plain words',()=>{
  const p=independentProjects.find(p=>p.slug==='models');assert(p);assert.equal(p.prepared,'2026-10-20');
- const ids=['decosa-grounding-modernbert-large','decosa-note-detail-checker-modernbert-large','decosa-citation-support-modernbert-large','decosa-number-checker-modernbert-large','decosa-cell-pointer-modernbert-base','decosa-readconf','decosa-clinical-events-modernbert-base','decosa-oneline-reader-paddleocr-vl','decosa-qe-xlmr-large','decosa-mt-term-lora-eurollm-9b','decosa-commit-detector-xlmr-large','confidential-qwen-recipe'];
+ const ids=['decosa-grounding-modernbert-large','decosa-note-detail-checker-modernbert-large','decosa-citation-support-modernbert-large','decosa-number-checker-modernbert-large','decosa-cell-pointer-modernbert-base','decosa-readconf','decosa-clinical-events-modernbert-base','decosa-oneline-reader-paddleocr-vl','decosa-qe-xlmr-large','decosa-mt-term-lora-eurollm-9b','decosa-commit-detector-xlmr-large'];
  const hrefs=p.sections.flatMap(s=>(s.links??[]).map(l=>l.href));
  assert.deepEqual(hrefs,ids.map(id=>'https://huggingface.co/decosaai/'+id));
  for(const s of p.sections.filter(s=>s.links)){
   const b=(s.bullets??[]).join(' ');
   assert(b.includes('Main limit:'),`${s.id}: no limit`);
-  if(s.id!=='confidential-qwen-recipe')for(const k of ['Base:','Training data:','Held out:'])assert(b.includes(k),`${s.id}: no ${k}`);
+  for(const k of ['Base:','Training data:','Held out:'])assert(b.includes(k),`${s.id}: no ${k}`);
  }
  const t=JSON.stringify(p);
- for(const term of ['.78','.868','.906','73.5%','94.0%','82.7%','32.7%','98.4%','10.1%','81.3%','88.1%','prototype','a recipe, not a model'])assert(t.includes(term),term);
+ for(const term of ['.78','.868','.906','73.5%','94.0%','82.7%','32.7%','98.4%','10.1%','81.3%','88.1%','prototype'])assert(t.includes(term),term);
  assert(!t.includes('—'),'no em dashes');
  assert(!/published research|\bI trained\b|state-of-the-art|cutting-edge|diagnos/i.test(t));
  const card=read('lib/work.ts');assert(card.includes("slug: 'models'"));assert(card.includes("primary: '/work/models'"));
@@ -187,12 +187,12 @@ test('Decosa and Everdust have sourced project pages, Work cards and a home feat
  const d=independentProjects.find(p=>p.slug==='decosa'),e=independentProjects.find(p=>p.slug==='everdust');assert(d&&e);
  for(const p of [d,e]){assert.equal(p.prepared,'2026-10-20');assert(p.facts.some(f=>f.value==='My lab: a team of AI agents I direct'),p.slug);}
  const ds=JSON.stringify(d),es=JSON.stringify(e);
- for(const term of ['86 tools','69 were scored','17 of 19','3,329','249 of 249','paused at launch','not public yet','AGPL-3.0-or-later','does not prove','not real-world performance','/work/models'])assert(ds.includes(term),term);
+ for(const term of ['86 tools','69 were scored','17 of 19','3,329','249 of 249','paused before launch','not public yet','AGPL-3.0-or-later','does not prove','not real-world performance','/work/models'])assert(ds.includes(term),term);
  assert.equal(d.product.url,'https://decosa.ai');
- for(const term of ['3.17 million','754K','4,025','October 13 to 18, 2026','first week of reels','live on the App Store for Apple Vision Pro','free public beta on TestFlight','https://www.instagram.com/everdustapp/','not installs'])assert(es.includes(term),term);
- assert.equal(e.product.url,'https://everdust.ai');assert.equal(e.product.os,'visionOS, Android');
+ for(const term of ['3.17 million','754K','4,025','October 13 to 18, 2026','first week of reels','more than 170 worlds','22 narrated science stories','Mac App Store on November 16','https://www.instagram.com/everdustapp/','not installs'])assert(es.includes(term),term);
+ assert.equal(e.product.url,'https://everdust.ai');assert.equal(e.product.os,'iOS, iPadOS, macOS, tvOS, visionOS, Android, Meta Quest');
  for(const s of [ds,es]){assert(!s.includes('—'),'no em dashes');assert(!/customer|revenue|testnet|crypto|token sale/i.test(s));}
- const work=read('lib/work.ts');for(const t of ["primary: '/work/decosa'","primary: '/work/everdust'",'Live on Apple Vision Pro and Google Play','https://www.instagram.com/everdustapp/'])assert(work.includes(t),t);
+ const work=read('lib/work.ts');for(const t of ["primary: '/work/decosa'","primary: '/work/everdust'",'Out on seven platforms','https://www.instagram.com/everdustapp/'])assert(work.includes(t),t);
  const home=read('app/page.tsx');for(const t of ['href="/work/decosa"','href="/work/everdust"','What I’m building'])assert(home.includes(t),t);
  for(const f of ['public/projects/decosa/decosa-home.jpg','public/projects/decosa/decosa-home-800.jpg'])assert(statSync(f).size>20000&&statSync(f).size<400000,f);
 });
@@ -201,4 +201,9 @@ test('Sotto stays off the site until it is public',()=>{
  const walk=d=>readdirSync(d,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(d+'/'+x.name):[d+'/'+x.name]);
  for(const f of [...walk('app'),...walk('components/portfolio'),...walk('lib')].filter(f=>/\.(tsx?|css)$/.test(f)))assert(!/sotto/i.test(read(f)),f);
  for(const f of ['public/llms.txt','public/sitemap.xml','scripts/og-routes.json'])assert(!/sotto/i.test(read(f)),f);
+});
+
+test('No dead links and no outdated product facts come back (corrected 23 December 2026)',()=>{
+ const files=['app/page.tsx','app/lab/page.tsx','app/start/page.tsx','app/resume/page.tsx','lib/work.ts','lib/cases.ts','lib/site.ts','lib/editorial.ts','public/llms.txt','scripts/og-routes.json'];
+ for(const f of files){const s=read(f);assert(!/github\.com\/sipratt-p\/scribe-bench|confidential-qwen-recipe|TestFlight|App Store review|to confirm|PDF version coming|14 narrated/.test(s),f);}
 });

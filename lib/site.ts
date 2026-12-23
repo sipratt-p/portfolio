@@ -25,7 +25,7 @@ export const contacts = [
 /** The reading path on /start. Times are honest estimates and add up to about 18 minutes. */
 export const startHere = [
   { n: '01', label: 'The flagship case study: scribe-bench', prefix: '', href: '/work/scribe-bench', minutes: 9, external: false },
-  { n: '02', label: 'scribe-bench on GitHub', prefix: 'The repo:', href: 'https://github.com/sipratt-p/scribe-bench', minutes: 2, external: true },
+  { n: '02', label: 'coding-agent-bench on GitHub', prefix: 'The repo:', href: 'https://github.com/sipratt-p/coding-agent-bench', minutes: 2, external: true },
   { n: '03', label: 'The same answer scored 17/100, then 97/100', prefix: 'One post:', href: '/writing/local-agent-evaluations', minutes: 4, external: false },
   { n: '04', label: 'Strange Attractors, from the Lab', prefix: 'One visual piece:', href: '/lab/strange-attractors', minutes: 2, external: false },
   { n: '05', label: 'Résumé', prefix: '', href: '/resume', minutes: 1, external: false },

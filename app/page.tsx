@@ -125,8 +125,7 @@ export default function Home() {
             </div>
             <div className="card-foot">
               <SmartLink href="/work/scribe-bench">Case study</SmartLink>
-              <SmartLink href="https://github.com/sipratt-p/scribe-bench">Code</SmartLink>
-              <SmartLink href="https://github.com/sipratt-p/scribe-bench/blob/main/paper/paper.md">Paper draft</SmartLink>
+              <SmartLink href="/writing/ambient-clinical-documentation-open-weights">Every result</SmartLink>
             </div>
           </article>
           <article className="card flagship flag-paper hoverable" data-reveal="">
@@ -175,7 +174,7 @@ export default function Home() {
             <div className="card-body">
               <div className="card-row"><p className="kicker">My company · decosa.ai</p><span className="date">Oct 2026</span></div>
               <h3 className="h2 card-title"><a href="/work/decosa">Decosa: AI tools that do one job and show their work</a></h3>
-              <p className="body">86 tools on open models, from checking a brief before filing to filling a form from your own papers, and an API in the OpenAI format. Every hosted model call comes back with a signed receipt, and every tool publishes its accuracy, cost and time.</p>
+              <p className="body">86 tools on open models, from checking a brief before filing to filling a form from your own papers, and an API in the OpenAI format. Every tool publishes its accuracy, cost and time. You can self-host on request; the hosted service is paused before launch.</p>
               <dl className="result">
                 <div><dt>Measured</dt><dd><span className="num">69</span> of <span className="num">86</span> tools scored on held-out cases</dd></div>
                 <div><dt>Brief check</dt><dd><span className="num">17</span> of <span className="num">19</span> planted fake citations caught, held out</dd></div>
@@ -192,7 +191,7 @@ export default function Home() {
             <div className="card-body">
               <div className="card-row"><p className="kicker">My app · Everdust</p><span className="date">Oct 2026</span></div>
               <h3 className="h2 card-title"><a href="/work/everdust">Everdust: live physics worlds that move with your music</a></h3>
-              <p className="body">A particle universe simulator with 11 space science games and 14 narrated science stories, live on Apple Vision Pro and Google Play, with iPhone, iPad, Mac and Apple TV in a free TestFlight beta.</p>
+              <p className="body">A particle universe simulator with more than 170 worlds, hands-on games and 22 narrated science stories. Free to download on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android and Meta Quest.</p>
               <dl className="result">
                 <div><dt>Reels</dt><dd><span className="num">3.17M</span> views on 21 reels in its first week (Oct 13–18, 2026)</dd></div>
                 <div><dt>Top reel</dt><dd><span className="num">754K</span> views</dd></div>
@@ -266,7 +265,7 @@ export default function Home() {
             <a className="btn btn-secondary" href="/lab">Enter the Lab <span className="arr in" aria-hidden="true">→</span></a>
             <a className="btn btn-secondary" href="/lab#live">Try it live <span className="arr in" aria-hidden="true">→</span></a>
           </div>
-          <p>Space and maths pieces run in your browser or in Vision Pro. Most of the Lab lives in Everdust, a particle universe simulator, live on Apple Vision Pro and Android (iPhone, iPad, Mac and Apple TV are in App Store review). <SmartLink href={EVERDUST}>everdust.ai</SmartLink></p>
+          <p>Space and maths pieces run in your browser or in Vision Pro. Most of the Lab lives in Everdust, a particle universe simulator, out now on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android and Meta Quest. <SmartLink href={EVERDUST}>everdust.ai</SmartLink></p>
         </div>
       </div>
     </section>

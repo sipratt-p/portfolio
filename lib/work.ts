@@ -15,26 +15,26 @@ export const workItems: WorkItem[] = [
     summary: 'An open benchmark for ambient clinical documentation: seven speech recognizers, note generation, a LoRA fine-tune and a claim-level verifier, on open mock consultations.',
     chips: ['ROUGE-L +8.6', '+0.11 misattributions/note', 'verifier 98.7–99.6%'],
     primary: '/work/scribe-bench',
-    links: [{ label: 'Case study', href: '/work/scribe-bench' }, { label: 'Code', href: 'https://github.com/sipratt-p/scribe-bench' }],
+    links: [{ label: 'Case study', href: '/work/scribe-bench' }, { label: 'Every result', href: '/writing/ambient-clinical-documentation-open-weights' }],
   },
   {
     slug: 'models', title: 'Open models: verifiers and readers, mostly trained on planted errors', topics: ['Evals'], date: '2026-09', kicker: 'Evals · Synthetic data',
     summary: 'Eleven Apache-2.0 models on Hugging Face for checking notes, tables, citations, translations and agent clicks. Each has held-out results, a 27B baseline where there is one, and its measured limits.',
-    chips: ['11 models + 1 recipe', 'details caught 73.5% → 94.0%'],
+    chips: ['11 open models', 'details caught 73.5% → 94.0%'],
     primary: '/work/models',
     links: [{ label: 'The models', href: '/work/models' }, { label: 'Hugging Face', href: 'https://huggingface.co/decosaai' }],
   },
   {
     slug: 'decosa', title: 'Decosa: AI tools that do one job and show their work', topics: ['Products', 'Evals'], date: '2026-10', kicker: 'Products · My company',
-    summary: 'My applied-AI company: 86 tools on open models and an API in the OpenAI format, with a signed receipt for every hosted model call and each tool’s accuracy, cost and time published with its caveats.',
-    chips: ['86 tools · 69 scored held out', 'a signed receipt per model call'],
+    summary: 'My applied-AI company: 86 tools on open models, with each tool’s accuracy, cost and time published with its caveats. Self-host on request; the hosted service is paused before launch.',
+    chips: ['86 tools · 69 scored held out', 'self-host on request'],
     primary: '/work/decosa',
     links: [{ label: 'Project', href: '/work/decosa' }, { label: 'decosa.ai', href: 'https://decosa.ai' }, { label: 'Open models', href: '/work/models' }],
   },
   {
     slug: 'everdust', title: 'Everdust', topics: ['Products'], date: '2026-10', kicker: 'Products · Shipped',
-    summary: 'A particle universe simulator, 11 space science games and 14 narrated science stories, live on Apple Vision Pro and Android and in beta on iPhone, iPad, Mac and Apple TV, where every world is a live simulation. In its first week of reels, October 13–18, 2026, 21 Instagram reels drew 3.17M views.',
-    chips: ['Live on Apple Vision Pro and Google Play', 'free TestFlight beta for iPhone, iPad, Mac, Apple TV', '3.17M reel views in week one'],
+    summary: 'A particle universe simulator with more than 170 worlds, hands-on games and 22 narrated science stories, where every world is a live simulation. Free to download on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android and Meta Quest. In its first week of reels, October 13–18, 2026, 21 Instagram reels drew 3.17M views.',
+    chips: ['Out on seven platforms', 'free to download', '3.17M reel views in week one'],
     primary: '/work/everdust',
     links: [{ label: 'Project', href: '/work/everdust' }, { label: 'everdust.ai', href: 'https://everdust.ai' }, { label: 'App Store', href: 'https://apps.apple.com/us/app/everdust-space-science-games/id6818004038' }, { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=ai.decosa.everdust' }, { label: 'Instagram', href: 'https://www.instagram.com/everdustapp/' }, { label: 'The Lab', href: '/lab' }],
   },
@@ -58,7 +58,7 @@ export const workItems: WorkItem[] = [
     chips: ['speaker labels 99.71%', '0/419 wrong EHR fields', '~$0.07 per visit'],
     primary: '/work/scribe-bench#copilot',
     note: 'Synthetic visits only; no real patients.',
-    links: [{ label: 'In the case study', href: '/work/scribe-bench#copilot' }, { label: 'Open copilot code', href: 'https://github.com/sipratt-p/scribe-bench' }],
+    links: [{ label: 'In the case study', href: '/work/scribe-bench#copilot' }],
   },
   {
     slug: 'serving-kits', title: 'Serving 100B+ open models on two workstation GPUs', topics: ['Inference'], date: '2026-09', kicker: 'Inference',
@@ -127,7 +127,7 @@ export const workItems: WorkItem[] = [
 
 /** The "Shipped" row on the home page. */
 export const shipped = [
-  { name: 'Everdust', status: 'Live on Apple Vision Pro and Google Play', body: 'A particle universe simulator and space science games, free on Vision Pro and Android. iPhone, iPad, Mac and Apple TV are in a free beta.', href: 'https://everdust.ai', linkLabel: 'everdust.ai', stores: [{ label: 'App Store', href: 'https://apps.apple.com/us/app/everdust-space-science-games/id6818004038' }, { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=ai.decosa.everdust' }] },
+  { name: 'Everdust', status: 'Out on seven platforms', body: 'A particle universe simulator and space science games. Free to download on iPhone, iPad, Mac, Apple TV, Vision Pro, Android and Quest.', href: 'https://everdust.ai', linkLabel: 'everdust.ai', stores: [{ label: 'App Store', href: 'https://apps.apple.com/us/app/everdust-space-science-games/id6818004038' }, { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=ai.decosa.everdust' }] },
   { name: 'Create', status: '20/20 playable in our eval', body: 'Describe a world, get a playable simulation, for about $0.29 a game.', href: 'https://everdust.ai', linkLabel: 'everdust.ai' },
   { name: 'ElmoSEO', status: 'Live, with paying customers', body: 'An SEO service built for AI search.', href: 'https://elmoseo.com', linkLabel: 'elmoseo.com' },
   { name: 'Winnowleaf', status: 'Live', body: 'Pick a goal and see which supplements have the strongest research, in plain words.', href: 'https://winnowleaf.com', linkLabel: 'winnowleaf.com' },

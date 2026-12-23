@@ -10,18 +10,20 @@ async function source(path) {
 const [{independentProjects,notes},{SITE_URL},{caseStudies},{labSeries},{workItems}]=await Promise.all([source('lib/editorial.ts'),source('lib/seo.ts'),source('lib/cases.ts'),source('lib/lab.ts'),source('lib/work.ts')]);
 // Pages rebuilt in the October 2026 redesign carry its date; notes carry their own.
 const REDESIGN='2026-10-09';
+// Pages whose facts and links were corrected in December 2026.
+const FACTS='2026-12-23';
 // lastmod = the latest real edit; pubDate and sort = when the work's main result was produced.
 const workDate=n=>n.work?.end??n.prepared??'2026-09-05';
 const noteDate=n=>[n.updated,n.prepared,workDate(n)].filter(Boolean).sort().at(-1);
 const latest=dates=>dates.sort().at(-1);
 const routes=[
- ['/',REDESIGN],['/start',REDESIGN],['/work',REDESIGN],['/work/archive',REDESIGN],
- ...caseStudies.map(c=>[`/work/${c.slug}`,REDESIGN]),
+ ['/',FACTS],['/start',FACTS],['/work',FACTS],['/work/archive',REDESIGN],
+ ...caseStudies.map(c=>[`/work/${c.slug}`,c.slug==='scribe-bench'?FACTS:REDESIGN]),
  ...independentProjects.map(p=>[`/work/${p.slug}`,latest([noteDate(p),REDESIGN])]),
- ['/lab',REDESIGN],...labSeries.map(s=>[`/lab/${s.slug}`,REDESIGN]),
+ ['/lab',FACTS],...labSeries.map(s=>[`/lab/${s.slug}`,REDESIGN]),
  ['/writing',latest(notes.map(noteDate).concat(REDESIGN))],
  ...notes.map(n=>[`/writing/${n.slug}`,latest([noteDate(n),REDESIGN])]),
- ['/about',REDESIGN],['/resume',REDESIGN],['/how-i-write',REDESIGN],
+ ['/about',REDESIGN],['/resume',FACTS],['/how-i-write',REDESIGN],
 ];
 const paths=routes.map(r=>r[0]);
 if(new Set(paths).size!==paths.length)throw new Error('Duplicate sitemap route');
@@ -33,7 +35,7 @@ await writeFile('public/robots.txt',`# Allow crawling so page-level noindex can 
 const byDate=[...notes].sort((a,b)=>workDate(b).localeCompare(workDate(a)));
 const llms=`# Seth Pratt
 
-> Applied AI Product Leader, currently on NVIDIA's GenAI platform. Seth builds AI systems and measures what they actually do: open benchmarks for clinical scribes and coding agents, small verifier models trained on planted-error synthetic data, large open models served on workstation GPUs, and physics simulations at 100 million particles, built with a small studio of AI agents across five machines.
+> Applied AI Product Leader, currently on NVIDIA's GenAI platform. Seth builds AI systems and measures what they actually do: benchmarks for clinical scribes and coding agents, small verifier models trained on planted-error synthetic data, large open models served on workstation GPUs, and physics simulations at 100 million particles, built with a small studio of AI agents across five machines.
 
 Every number on the site links to the file it came from. Negative results and retractions are kept. Contact: sipratt@gmail.com.
 

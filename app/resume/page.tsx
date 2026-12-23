@@ -13,7 +13,7 @@ const independent = [
   { t: 'coding-agent-bench', d: '82 scored runs of local models and agent harnesses; found and fixed a grading bug that scored an answer 17/100 (the same answer, re-scored, got 97/100), and measured a 25 to 40 point harness effect on one model.', href: '/writing/local-agent-evaluations' },
   { t: 'Serving kits', d: 'Recipes for 100B+ open models on 2× RTX PRO 6000 and a Mac Studio: NVFP4/FP8, offload, MTP speculative decoding.', href: '/writing/local-model-performance-engineering' },
   { t: 'Confidential Research Platform', d: 'A local, encrypted AI assistant with private search, tested end to end with packet captures; 584 tests.', href: '/writing/private-local-ai-assistant' },
-  { t: 'Shipped products', d: 'Decosa (decosa.ai: 86 AI tools on open models, each with published accuracy and a signed receipt per model call), Everdust (live on Apple Vision Pro and Google Play; free TestFlight beta for iPhone, iPad, Mac and Apple TV), Create, ElmoSEO (live, paying customers), Cue, AutoTalent, Winnowleaf.', href: '/work' },
+  { t: 'Shipped products', d: 'Decosa (decosa.ai: 86 AI tools on open models with published accuracy; self-host on request, hosted service paused before launch), Everdust (out now on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android and Meta Quest), Create, ElmoSEO (live, paying customers), Cue, AutoTalent, Winnowleaf.', href: '/work' },
 ];
 
 export default function Resume() {
@@ -25,14 +25,12 @@ export default function Resume() {
       <div className="actions" style={{ marginTop: 24 }}>
         <SmartLink className="btn btn-sm btn-secondary" href={LINKEDIN}>LinkedIn</SmartLink>
         <SmartLink className="btn btn-sm btn-secondary" href={GITHUB}>GitHub</SmartLink>
-        {/* TODO(content): add a PDF version (public/resume.pdf) and link it here. Until then, plain text, not a button-shaped pill. */}
-        <span className="tiny pending">PDF version coming</span>
       </div>
     </header>
     <section className="wrap" style={{ paddingBottom: 'var(--section)' }}>
       <div className="resume-grid">
         <h2>Summary</h2>
-        <div className="prose"><p>Applied AI product leader, currently on NVIDIA’s GenAI platform, with a decade of product work at NVIDIA, Lyft, Intuit, Meta and Visa. Outside work I build and measure AI systems: open benchmarks for clinical scribes and coding agents, small verifier models trained on planted-error synthetic data, large open models served on workstation GPUs, and a small studio of AI agents across five machines.</p></div>
+        <div className="prose"><p>Applied AI product leader, currently on NVIDIA’s GenAI platform, with a decade of product work at NVIDIA, Lyft, Intuit, Meta and Visa. Outside work I build and measure AI systems: benchmarks for clinical scribes and coding agents, small verifier models trained on planted-error synthetic data, large open models served on workstation GPUs, and a small studio of AI agents across five machines.</p></div>
       </div>
       <div className="resume-grid">
         <h2>Experience</h2>
@@ -55,8 +53,7 @@ export default function Resume() {
       </div>
       <div className="resume-grid">
         <h2>Education</h2>
-        {/* TODO(content): confirm degree and year; UC Berkeley is from the public LinkedIn profile. */}
-        <div className="prose"><p>University of California, Berkeley <span className="todo-flag">degree and year to confirm</span></p></div>
+        <div className="prose"><p>University of California, Berkeley</p></div>
       </div>
     </section>
   </main>;
