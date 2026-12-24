@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "PORTFOLIO_PUBLIC_INDEXING=true npm run build",
+  "buildCommand": "NEXT_PUBLIC_POSTHOG_KEY=phc_pKnP9i3YZR8BqY7Ley9NQvdDLZvdD3m3mBCtmkPYUWPc PORTFOLIO_PUBLIC_INDEXING=true npm run build",
   "outputDirectory": "dist/client",
   "framework": null,
   "cleanUrls": true,

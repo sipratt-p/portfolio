@@ -1,6 +1,7 @@
 import { pageMetadata } from '@/lib/seo';
 import SmartLink from '@/components/portfolio/smart-link';
 import { career } from '@/lib/portfolio';
+import { papers } from '@/lib/papers';
 import PageHead from '@/components/portfolio/page-head';
 import { EMAIL, LINKEDIN, GITHUB, ORCID } from '@/lib/site';
 
@@ -16,6 +17,12 @@ const independent = [
   { t: 'Confidential Research Platform', d: 'A local, encrypted AI assistant with private search, tested end to end with packet captures; 584 tests.', href: '/writing/private-local-ai-assistant' },
   { t: 'Shipped products', d: 'Decosa (decosa.ai: 86 AI tools on open models with published accuracy; self-host on request, hosted service paused before launch), Everdust (out now on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android and Meta Quest), Create, ElmoSEO (live, paying customers), Cue, AutoTalent, Winnowleaf.', href: '/work' },
 ];
+
+// On a paper's own page the result answers the question in its heading. Here it has to stand by itself.
+const paperLine: Record<string, string> = {
+  'approval-gates': 'An approval check for agents that write to business software. Tested blind in mock apps, it let 100 of 102 planned saves through and nothing unapproved. The first version was just as safe but let only 18 of 116 through.',
+  'grader-red-team': 'Attack runs against the graders of two computer-use training environments, before any training. The first graders paid for wrong work in 27.5% and 23.8% of them. After the fixes, they paid for none.',
+};
 
 export default function Resume() {
   return <main id="main">
@@ -38,6 +45,16 @@ export default function Resume() {
           <p className="r">{c.role}</p>
           <p className="d">{c.detail}</p>
         </div>)}</div>
+      </div>
+      <div className="resume-grid">
+        <h2>Papers</h2>
+        <div>{papers.filter(p => p.kind !== 'Dataset').map(p => <div className="job" key={p.slug}>
+          <h3><a href={`/papers/${p.slug}`}>{p.formal}</a></h3>
+          <p className="r">{p.kind}, {p.date.slice(0, 4)}. <SmartLink href={`https://doi.org/${p.doi}`}>doi.org/{p.doi}</SmartLink></p>
+          <p className="d">{paperLine[p.slug] ?? p.answer}</p>
+        </div>)}
+          <p className="d" style={{ marginTop: 24 }}>All on Zenodo with their limits stated. None is peer reviewed.</p>
+        </div>
       </div>
       <div className="resume-grid">
         <h2>Independent work</h2>

@@ -31,7 +31,10 @@ test('Every event says which site it is from and carries no search words, other 
 test('PostHog runs in memory only, without recordings, automatic capture, flags or profiles', () => {
   for (const s of ["persistence: 'memory'", "person_profiles: 'never'", 'respect_dnt: true', 'autocapture: false', 'disable_session_recording: true', 'disable_surveys: true', 'advanced_disable_flags: true', 'disable_external_dependency_loading: true', "api_host: '/ingest'"]) assert(root.includes(s), s);
   assert(root.includes('if (!KEY || started) return;')); assert(root.includes('asksNotToBeTracked()'));
-  assert(!/phc_/.test(root + read('vercel.json') + read('README.md')), 'no key in the repository');
+  // The project key is public by design (every visitor's browser gets it). It stands once, in the build command. Never a personal key.
+  assert(!/ph[cx]_/.test(root + read('README.md')), 'no key in the code');
+  assert(!/phx_/.test(read('vercel.json')), 'no personal key'); assert.equal((read('vercel.json').match(/phc_/g) || []).length, 1);
+  assert.match(JSON.parse(read('vercel.json')).buildCommand, /^NEXT_PUBLIC_POSTHOG_KEY=phc_[A-Za-z0-9]+ PORTFOLIO_PUBLIC_INDEXING=true npm run build$/);
   const rw = JSON.parse(read('vercel.json')).rewrites; assert.deepEqual(rw, [{ source: '/ingest/:path(.*)', destination: 'https://us.i.posthog.com/:path' }]);
   for (const t of ['No cookies', 'PostHog', '?team=1', 'Do Not Track', 'IP address']) assert(read('app/privacy/page.tsx').includes(t), t);
 });

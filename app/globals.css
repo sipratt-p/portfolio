@@ -548,7 +548,7 @@ dialog.detail::backdrop{background:rgba(5,4,16,.86)}
 .resume-grid > div{max-width:46em}
 .job + .job{margin-top:24px}
 .job-top{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap}
-.job-top h3{font-size:var(--fs-lg)}
+.job-top h3,.job > h3{font-size:var(--fs-lg)}
 .job-top .y{font-family:var(--sans);font-size:var(--fs-ui);color:var(--muted);font-variant-numeric:tabular-nums}
 .job .r{font-family:var(--sans);font-weight:600;font-size:var(--fs-ui)}
 .job .d{margin-top:4px;color:var(--muted)}
