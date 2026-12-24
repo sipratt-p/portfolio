@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: 'Seth Pratt builds AI systems and measures what they actually do: clinical-scribe and coding-agent benchmarks, open models on workstation GPUs, and physics at 100 million particles.',
   robots: { index: indexingEnabled, follow: indexingEnabled },
   alternates: { types: { 'application/rss+xml': '/rss.xml' } },
-  icons:{icon:[{url:'/favicon-sp-192.png',type:'image/png',sizes:'192x192'},{url:'/favicon.ico?v=sp-20260905',sizes:'16x16 32x32 48x48'},{url:'/favicon-sp-32.png',type:'image/png',sizes:'32x32'},{url:'/favicon-sp.svg',type:'image/svg+xml',sizes:'any'}],shortcut:'/favicon.ico?v=sp-20260905',apple:[{url:'/apple-touch-icon.png',sizes:'180x180',type:'image/png'}]}
+  icons:{icon:[{url:'/favicon-sp-192.png',type:'image/png',sizes:'192x192'},{url:'/favicon.ico?v=sp-20261223',sizes:'16x16 32x32 48x48'},{url:'/favicon-sp-32.png',type:'image/png',sizes:'32x32'},{url:'/favicon-sp.svg',type:'image/svg+xml',sizes:'any'}],shortcut:'/favicon.ico?v=sp-20261223',apple:[{url:'/apple-touch-icon.png',sizes:'180x180',type:'image/png'}]}
 };
 export const viewport: Viewport = { themeColor: '#090c18', colorScheme: 'dark light' };
 // Keep this public ownership tag: Google rechecks it after initial verification.

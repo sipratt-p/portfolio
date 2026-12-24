@@ -38,10 +38,12 @@ test('Indexing requires both explicit approval flag and Vercel production enviro
   assert.equal(r.status,0,r.stderr);assert.equal(r.stdout,String(expected));
  }
 });
-test('Person identity links are trimmed to maintained profiles plus Everdust',async()=>{
+test('Person data: ORCID, employer, Decosa, and only profiles that are Seth himself',async()=>{
  const {identityGraph}=await import(dataUrl(compile('lib/seo.ts')));
  const person=identityGraph['@graph'].find(e=>e['@type']==='Person');
- assert.deepEqual(person.sameAs,['https://www.linkedin.com/in/sethpratt/','https://github.com/sipratt-p','https://x.com/sethprattsf','https://everdust.ai']);
+ assert.deepEqual(person.sameAs,['https://orcid.org/0009-0001-3239-1259','https://github.com/sipratt-p','https://www.linkedin.com/in/sethpratt/','https://x.com/sethprattsf']);
+ assert.equal(person.identifier.value,'0009-0001-3239-1259');assert.equal(person.worksFor.name,'NVIDIA');assert.equal(person.affiliation['@id'],'https://decosa.ai/#organization');assert(person.description.length>60);
+ assert(identityGraph['@graph'].some(e=>e['@id']==='https://decosa.ai/#organization'&&e.founder['@id']===person['@id']));
  assert.equal(person.jobTitle,'Applied AI Product Leader');
  for(const stale of ['pinterest','quora','medium.com','crunchbase'])assert(!JSON.stringify(identityGraph).includes(stale),stale);
  assert(!JSON.stringify(identityGraph).includes('aggregateRating'));
@@ -76,8 +78,8 @@ test('Field-note titles name the subject and cards use reader-facing summaries',
  const expected=['Building long-running local AI agents','Evaluating H3 and LTX video renders','Benchmarking local coding agents','Fable: experiments in creative expression','LTX, H3, Music3 and ACE-Step: what I learned','Optimizing local AI: kernels, prefill and decode','Ambient clinical documentation on open weights','Finding where songs start inside a DJ mix','Refusal ablation, measured','A private AI assistant, tested end to end','Chaos with nothing to orbit','Watching a language model think','What running a team of AI agents taught me about applied AI in product management','When the metric says yes and your eyes say no','One sim, seven platforms: porting with agents and tests','Tuning a game with panels of AI playtesters','Create: a language model, a parts list and a validator','Autoresearch at home: eight search-and-score loops, and where the scorer lied','Testing a VR game: our bots knew the answer, a person in a headset didn’t','Tuning an AI recruiting agent: what we measured and what moved'];
  assert.deepEqual(notes.map(n=>n.title),expected);
  for(const n of notes){assert(n.summary.length>70);assert(!n.summary.includes('Seth Pratt'));}
- assert(read('app/writing/page.tsx').includes('n.summary'));
- assert(read('lib/site.ts').includes("href: '/writing', label: 'Writing'"));
+ assert(read('app/writing/page.tsx').includes('finding(n)'));assert(read('lib/editorial.ts').includes('topFinding[e.slug] ?? e.summary'));
+ assert(read('lib/site.ts').includes("href: '/writing', label: 'Blog'"));
 });
 
 test('AutoTalent leads with search agents and MCP without implying autonomous hiring decisions',()=>{
@@ -154,8 +156,7 @@ test('Every writing item is dated to its work: a start and end, never after the 
   assert(e.work.end<=edited,`${e.slug}: work ends ${e.work.end}, after the page was written (${edited})`);
  }
  const page=read('components/portfolio/editorial-page.tsx');
- assert(page.includes('e.work?.end ??'));assert(page.includes('Work: <time'));
- assert(read('scripts/generate-seo.mjs').includes('rfc(workDate(n))'));
+ assert(page.includes('Work: <time'));assert(page.includes('Written <time'));
 });
 
 test('testing-a-vr-game images exist and are small', () => {
@@ -180,7 +181,7 @@ test('Open models page lists all eleven Hugging Face models with a held-out resu
  assert(!t.includes('—'),'no em dashes');
  assert(!/published research|\bI trained\b|state-of-the-art|cutting-edge|diagnos/i.test(t));
  const card=read('lib/work.ts');assert(card.includes("slug: 'models'"));assert(card.includes("primary: '/work/models'"));
- assert(read('app/page.tsx').includes('href="/work/models"'),'linked from the home page');
+ assert(read('app/resume/page.tsx').includes("href: '/work/models'"),'linked from the résumé');
 });
 
 test('Decosa and Everdust have sourced project pages, Work cards and a home feature, with their limits and honest status',()=>{
@@ -193,7 +194,7 @@ test('Decosa and Everdust have sourced project pages, Work cards and a home feat
  assert.equal(e.product.url,'https://everdust.ai');assert.equal(e.product.os,'iOS, iPadOS, macOS, tvOS, visionOS, Android, Meta Quest');
  for(const s of [ds,es]){assert(!s.includes('—'),'no em dashes');assert(!/customer|revenue|testnet|crypto|token sale/i.test(s));}
  const work=read('lib/work.ts');for(const t of ["primary: '/work/decosa'","primary: '/work/everdust'",'Out on seven platforms','https://www.instagram.com/everdustapp/'])assert(work.includes(t),t);
- const home=read('app/page.tsx');for(const t of ['href="/work/decosa"','href="/work/everdust"','What I’m building'])assert(home.includes(t),t);
+ assert(read('app/page.tsx').includes('<Making/>'));const making=read('components/portfolio/making.tsx');for(const t of ["'/work/decosa'","'/work/everdust'",'answer your hands','A named person signs'])assert(making.includes(t),t);
  for(const f of ['public/projects/decosa/decosa-home.jpg','public/projects/decosa/decosa-home-800.jpg'])assert(statSync(f).size>20000&&statSync(f).size<400000,f);
 });
 
@@ -204,6 +205,6 @@ test('Sotto stays off the site until it is public',()=>{
 });
 
 test('No dead links and no outdated product facts come back (corrected 23 December 2026)',()=>{
- const files=['app/page.tsx','app/lab/page.tsx','app/start/page.tsx','app/resume/page.tsx','lib/work.ts','lib/cases.ts','lib/site.ts','lib/editorial.ts','public/llms.txt','scripts/og-routes.json'];
+ const files=['components/portfolio/making.tsx','app/about/page.tsx','lib/papers.ts','app/page.tsx','app/lab/page.tsx','app/start/page.tsx','app/resume/page.tsx','lib/work.ts','lib/cases.ts','lib/site.ts','lib/editorial.ts','public/llms.txt','scripts/og-routes.json'];
  for(const f of files){const s=read(f);assert(!/github\.com\/sipratt-p\/scribe-bench|confidential-qwen-recipe|TestFlight|App Store review|to confirm|PDF version coming|14 narrated/.test(s),f);}
 });

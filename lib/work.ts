@@ -124,12 +124,3 @@ export const workItems: WorkItem[] = [
     links: [{ label: 'everdust.ai', href: 'https://everdust.ai' }, { label: 'Notes', href: '/writing/create-constrained-generation' }],
   },
 ];
-
-/** The "Shipped" row on the home page. */
-export const shipped = [
-  { name: 'Everdust', status: 'Out on seven platforms', body: 'A particle universe simulator and space science games. Free to download on iPhone, iPad, Mac, Apple TV, Vision Pro, Android and Quest.', href: 'https://everdust.ai', linkLabel: 'everdust.ai', stores: [{ label: 'App Store', href: 'https://apps.apple.com/us/app/everdust-space-science-games/id6818004038' }, { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=ai.decosa.everdust' }] },
-  { name: 'Create', status: '20/20 playable in our eval', body: 'Describe a world, get a playable simulation, for about $0.29 a game.', href: 'https://everdust.ai', linkLabel: 'everdust.ai' },
-  { name: 'ElmoSEO', status: 'Live, with paying customers', body: 'An SEO service built for AI search.', href: 'https://elmoseo.com', linkLabel: 'elmoseo.com' },
-  { name: 'Winnowleaf', status: 'Live', body: 'Pick a goal and see which supplements have the strongest research, in plain words.', href: 'https://winnowleaf.com', linkLabel: 'winnowleaf.com' },
-  { name: 'Cue', status: 'iOS app + open engine', body: 'A mixtape app, and an open engine that finds where songs start in DJ mixes.', href: 'https://github.com/sipratt-p/cue-engine', linkLabel: 'cue-engine' },
-] as const;
