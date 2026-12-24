@@ -5,6 +5,7 @@ import Footer from '@/components/portfolio/footer';
 import MediaCoordinator from '@/components/portfolio/media-coordinator';
 import { SITE_URL, identityGraph, indexingEnabled } from '@/lib/seo';
 import JsonLd from '@/components/portfolio/json-ld';
+import AnalyticsRoot from '@/components/analytics/AnalyticsRoot';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: 'Seth Pratt: AI agent research, Decosa and Everdust', template: '%s | Seth Pratt' },
@@ -20,5 +21,5 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return <html lang="en" className="dark" suppressHydrationWarning><head><meta name="google-site-verification" content={googleSiteVerification}/><script src="/theme-init.js"/>
     <link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossOrigin=""/>
     <link rel="preload" href="/fonts/literata.woff2" as="font" type="font/woff2" crossOrigin=""/>
-  </head><body><a href="#main" className="skip">Skip to content</a><JsonLd data={identityGraph}/><Header/><MediaCoordinator/>{children}<Footer/></body></html>;
+  </head><body><a href="#main" className="skip">Skip to content</a><JsonLd data={identityGraph}/><Header/><MediaCoordinator/>{children}<Footer/><AnalyticsRoot/></body></html>;
 }

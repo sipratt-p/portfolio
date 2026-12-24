@@ -5,7 +5,7 @@ import { useState } from 'react';
 export default function CopyButton({ text, label, select = 'bib' }: { text: string; label: string; select?: string }) {
   const [said, setSaid] = useState('');
   async function copy() {
-    try { await navigator.clipboard.writeText(text); setSaid('Copied'); }
+    try { await navigator.clipboard.writeText(text); setSaid('Copied'); dispatchEvent(new Event('sp:cite')); }
     catch {
       const el = document.getElementById(select);
       if (el) getSelection()?.selectAllChildren(el);
