@@ -21,7 +21,7 @@ const top = note('testing-a-vr-game');
 const posts = ['watching-a-language-model-think', 'autoresearch-at-home', 'local-agent-evaluations', 'running-a-team-of-ai-agents'].map(note);
 
 const sections = [
-  { label: 'Papers', line: '4, with data and code', href: '/papers', color: '--c1' },
+  { label: 'Papers', line: '4, each with a DOI', href: '/papers', color: '--c1' },
   { label: 'Blog', line: `${notes.length} posts`, href: '/writing', color: '--c2' },
   { label: 'Work', line: 'Everdust, Decosa and more', href: '#making', color: '--c3' },
   { label: 'Lab', line: 'physics you can watch', href: '#lab', color: '--c4' },

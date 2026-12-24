@@ -28,8 +28,8 @@ export const caseStudies: CaseStudy[] = [
     slug: 'scribe-bench', crumb: 'Evals',
     h1: ['When ROUGE goes up and the notes ', 'get worse', ''],
     seoTitle: 'scribe-bench: When ROUGE Goes Up and Clinical Notes Get Worse',
-    description: 'scribe-bench, an open benchmark for ambient clinical documentation: a LoRA fine-tune raised ROUGE-L by 8.6 points while misattributions rose and follow-up recall fell; a claim verifier caught 98.7–99.6% of injected errors.',
-    subtitle: ['scribe-bench', 'an open benchmark for ambient clinical documentation', 'Sep 2026', '9 min read'],
+    description: 'scribe-bench, a benchmark for ambient clinical documentation: a LoRA fine-tune raised ROUGE-L by 8.6 points while misattributions rose and follow-up recall fell; a claim verifier caught 98.7–99.6% of injected errors.',
+    subtitle: ['scribe-bench', 'a benchmark for ambient clinical documentation', 'Sep 2026', '9 min read'],
     published: '2026-09-16', readMinutes: 9,
     findings: [
       'A one-epoch LoRA raised ROUGE-L by 8.6 points [7.2, 10.0] on 120 ACI-Bench encounters, while misattributions rose by 0.11 per note and follow-up recall fell from 97.4% to 92.9%.',

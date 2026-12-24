@@ -12,7 +12,7 @@ export const workTopics: WorkTopic[] = ['Evals', 'Agents', 'Inference', 'Product
 export const workItems: WorkItem[] = [
   {
     slug: 'scribe-bench', flagship: true, title: 'scribe-bench: when ROUGE goes up and the notes get worse', topics: ['Evals'], date: '2026-09', kicker: 'Flagship · Evals',
-    summary: 'An open benchmark for ambient clinical documentation: seven speech recognizers, note generation, a LoRA fine-tune and a claim-level verifier, on open mock consultations.',
+    summary: 'A benchmark for ambient clinical documentation: seven speech recognizers, note generation, a LoRA fine-tune and a claim-level verifier, on open mock consultations.',
     chips: ['ROUGE-L +8.6', '+0.11 misattributions/note', 'verifier 98.7–99.6%'],
     primary: '/work/scribe-bench',
     links: [{ label: 'Case study', href: '/work/scribe-bench' }, { label: 'Every result', href: '/writing/ambient-clinical-documentation-open-weights' }],
