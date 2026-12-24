@@ -1,5 +1,5 @@
 // The Work index: every piece of evidence, filterable by topic. Self-contained (no runtime imports).
-export type WorkTopic = 'Evals' | 'Agents' | 'Inference' | 'Products';
+export type WorkTopic = 'Computer use' | 'Evals' | 'Agents' | 'Inference' | 'Products';
 export type WorkLink = { label: string; href: string };
 export type WorkItem = {
   slug: string; title: string; topics: WorkTopic[]; date: string; kicker: string;
@@ -7,12 +7,47 @@ export type WorkItem = {
   status?: string; flagship?: boolean; note?: string;
 };
 
-export const workTopics: WorkTopic[] = ['Evals', 'Agents', 'Inference', 'Products'];
+export const workTopics: WorkTopic[] = ['Computer use', 'Evals', 'Agents', 'Inference', 'Products'];
 
 export const workItems: WorkItem[] = [
   {
+    slug: 'approval-checks', title: 'Approval checks for AI agents that write', topics: ['Computer use', 'Evals'], date: '2026-12', kicker: 'Computer use · Paper',
+    summary: 'A last check before an agent saves anything in business software: compare everything about to be sent with the plan. It let correct work through and nothing unapproved, in mock apps.',
+    chips: ['100 of 102 planned saves', '0 unapproved'],
+    primary: '/papers/approval-gates',
+    links: [{ label: 'The paper', href: '/papers/approval-gates' }, { label: 'DOI', href: 'https://doi.org/10.5281/zenodo.25511618' }],
+  },
+  {
+    slug: 'grader-red-team', title: 'Attacking the grader before training the agent', topics: ['Computer use', 'Evals'], date: '2026-12', kicker: 'Computer use · Paper',
+    summary: 'Agents in training are paid by a grader. I attacked two of them first, a web app and a tax form. They paid for wrong work in about a quarter of attack runs, and after the fixes in none.',
+    chips: ['27.5% → 0 on the web app', '23.8% → 0 on the tax form'],
+    primary: '/papers/grader-red-team',
+    links: [{ label: 'The paper', href: '/papers/grader-red-team' }, { label: 'DOI', href: 'https://doi.org/10.5281/zenodo.25511146' }],
+  },
+  {
+    slug: 'decosa-cu', title: 'decosa-cu: a browser engine that stops before the commit', topics: ['Computer use', 'Agents'], date: '2026-09', kicker: 'Computer use · Open source',
+    summary: 'An open-source engine for web agents. It drives a browser with any OpenAI-compatible model, and a click that pays, sends, deletes or signs waits for a person. A small open model helps spot those clicks.',
+    chips: ['Apache-2.0', 'works with local models'],
+    primary: 'https://github.com/sethclawd-prog/decosa-cu',
+    links: [{ label: 'Code', href: 'https://github.com/sethclawd-prog/decosa-cu' }, { label: 'The commit detector', href: '/work/models#commit-detector' }],
+  },
+  {
+    slug: 'agent-browsers', title: 'A swarm of agents, each with its own browser', topics: ['Computer use', 'Agents'], date: '2026-12', kicker: 'Computer use · Agents',
+    summary: 'How my agents went from taking turns on my screen to working side by side in headless browsers and a virtual Mac, and what that does for output.',
+    chips: ['4 browsers in 1.4 s', '36 side by side on the busiest day'],
+    primary: '/writing/agents-with-their-own-browsers',
+    links: [{ label: 'The post', href: '/writing/agents-with-their-own-browsers' }],
+  },
+  {
+    slug: 'fresh-eyes', title: 'AI testers with fresh eyes', topics: ['Computer use', 'Evals'], date: '2026-11', kicker: 'Computer use · Product testing',
+    summary: 'After every fix, an agent that has never seen the app picks up a phone, a headset or a TV remote and tries to use it. Each round shows what a first-time user would meet.',
+    chips: ['iPhone: 12 touches → 4', 'Apple TV: 14 presses → 2'],
+    primary: '/writing/ai-testers-with-fresh-eyes',
+    links: [{ label: 'The post', href: '/writing/ai-testers-with-fresh-eyes' }],
+  },
+  {
     slug: 'scribe-bench', flagship: true, title: 'scribe-bench: when ROUGE goes up and the notes get worse', topics: ['Evals'], date: '2026-09', kicker: 'Flagship · Evals',
-    summary: 'An open benchmark for ambient clinical documentation: seven speech recognizers, note generation, a LoRA fine-tune and a claim-level verifier, on open mock consultations.',
+    summary: 'A benchmark for ambient clinical documentation: seven speech recognizers, note generation, a LoRA fine-tune and a claim-level verifier, on open mock consultations.',
     chips: ['ROUGE-L +8.6', '+0.11 misattributions/note', 'verifier 98.7–99.6%'],
     primary: '/work/scribe-bench',
     links: [{ label: 'Case study', href: '/work/scribe-bench' }, { label: 'Every result', href: '/writing/ambient-clinical-documentation-open-weights' }],
@@ -34,9 +69,9 @@ export const workItems: WorkItem[] = [
   {
     slug: 'everdust', title: 'Everdust', topics: ['Products'], date: '2026-10', kicker: 'Products · Shipped',
     summary: 'A particle universe simulator with more than 170 worlds, hands-on games and 22 narrated science stories, where every world is a live simulation. Free to download on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android and Meta Quest. In its first week of reels, October 13–18, 2026, 21 Instagram reels drew 3.17M views.',
-    chips: ['Out on seven platforms', 'free to download', '3.17M reel views in week one'],
+    chips: ['Out on seven platforms', '2,000+ people a month', '4.6 stars, 15 ratings', '3.17M reel views in week one'],
     primary: '/work/everdust',
-    links: [{ label: 'Project', href: '/work/everdust' }, { label: 'everdust.ai', href: 'https://everdust.ai' }, { label: 'App Store', href: 'https://apps.apple.com/us/app/everdust-space-science-games/id6818004038' }, { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=ai.decosa.everdust' }, { label: 'Instagram', href: 'https://www.instagram.com/everdustapp/' }, { label: 'The Lab', href: '/lab' }],
+    links: [{ label: 'Project', href: '/work/everdust' }, { label: 'everdust.ai', href: 'https://everdust.ai' }, { label: 'App Store', href: 'https://apps.apple.com/us/app/everdust-space-science-games/id6818004038' }, { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=ai.decosa.everdust' }, { label: 'Instagram', href: 'https://www.instagram.com/everdustapp/' }, { label: 'TikTok', href: 'https://www.tiktok.com/@everdustapp' }, { label: 'The Lab', href: '/lab' }],
   },
   {
     slug: 'video-evals', title: 'When the lip-sync score picked the worse take', topics: ['Evals', 'Agents'], date: '2026-08', kicker: 'Evals · Video',
@@ -124,12 +159,3 @@ export const workItems: WorkItem[] = [
     links: [{ label: 'everdust.ai', href: 'https://everdust.ai' }, { label: 'Notes', href: '/writing/create-constrained-generation' }],
   },
 ];
-
-/** The "Shipped" row on the home page. */
-export const shipped = [
-  { name: 'Everdust', status: 'Out on seven platforms', body: 'A particle universe simulator and space science games. Free to download on iPhone, iPad, Mac, Apple TV, Vision Pro, Android and Quest.', href: 'https://everdust.ai', linkLabel: 'everdust.ai', stores: [{ label: 'App Store', href: 'https://apps.apple.com/us/app/everdust-space-science-games/id6818004038' }, { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=ai.decosa.everdust' }] },
-  { name: 'Create', status: '20/20 playable in our eval', body: 'Describe a world, get a playable simulation, for about $0.29 a game.', href: 'https://everdust.ai', linkLabel: 'everdust.ai' },
-  { name: 'ElmoSEO', status: 'Live, with paying customers', body: 'An SEO service built for AI search.', href: 'https://elmoseo.com', linkLabel: 'elmoseo.com' },
-  { name: 'Winnowleaf', status: 'Live', body: 'Pick a goal and see which supplements have the strongest research, in plain words.', href: 'https://winnowleaf.com', linkLabel: 'winnowleaf.com' },
-  { name: 'Cue', status: 'iOS app + open engine', body: 'A mixtape app, and an open engine that finds where songs start in DJ mixes.', href: 'https://github.com/sipratt-p/cue-engine', linkLabel: 'cue-engine' },
-] as const;

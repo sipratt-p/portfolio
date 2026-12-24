@@ -58,11 +58,11 @@ function Lens({ d }: { d: Data }) {
     <p className="tiny river-key">Words after “{tokText(m.tokens[m.promptLen - 1])}” were written by the model itself (greedy decoding). A solid outline means the guess has settled on the model’s final answer for good.</p>
     <div className="river-detail">
       <div>
-        <p className="eyebrow">After “…{m.tokens.slice(Math.max(0, pos - 3), pos + 1).join('')}”, layer {L} guesses</p>
+        <p className="label-line">After “…{m.tokens.slice(Math.max(0, pos - 3), pos + 1).join('')}”, layer {L} guesses</p>
         <ol className="river-top">{top.map(([w, p]) => <li key={w + p}><Tok t={w}/><span className="guess-bar thin" aria-hidden="true"><span style={{ width: `${Math.max(1, p * 100)}%` }}/></span><span className="mono small">{pct(p)}</span></li>)}</ol>
       </div>
       <div className="river-chart" ref={cref}>
-        <p className="eyebrow">Probability of the final answer, “{tokText(fin)}”, at each layer</p>
+        <p className="label-line">Probability of the final answer, “{tokText(fin)}”, at each layer</p>
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Line chart: the probability of ${tokText(fin)} by layer. ${st !== null ? `It settles at layer ${st} of ${m.layers}.` : ''}`}>
           {[0, 0.5, 1].map(v => <g key={v}><line className="grid" x1={pl} x2={W - pr} y1={ys(v)} y2={ys(v)}/><text className="axis" x={pl - 6} y={ys(v) + 4} textAnchor="end">{v * 100}%</text></g>)}
           {Array.from({ length: Math.floor(m.layers / (m.layers > 40 ? 16 : 7)) + 1 }, (_, i) => i * (m.layers > 40 ? 16 : 7)).map(l => <text key={l} className="axis" x={xs(l)} y={H - 8} textAnchor="middle">{l}</text>)}

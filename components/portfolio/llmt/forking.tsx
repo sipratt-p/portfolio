@@ -40,7 +40,7 @@ function Explorer({ d, base }: { d: Data; base: string }) {
   const followGreedy = () => { const nx = kids[cur].find(k => d.nodes[k].g); if (nx !== undefined) go(nx); };
   const prefix = path.slice(1).map(k => d.nodes[k].t).join('');
   return <div className="fork">
-    <p className="fork-q small"><span className="eyebrow">The question</span> {d.prompt}</p>
+    <p className="fork-q small"><span className="label-line">The question</span> {d.prompt}</p>
     <div className="fork-path" aria-label="Path so far">
       <button type="button" className={'fork-crumb' + (cur === 0 ? ' on' : '')} onClick={() => go(0)}>start</button>
       {path.slice(1).map(k => <button type="button" key={k} className={'fork-crumb' + (k === cur ? ' on' : '')} onClick={() => go(k)} aria-label={`Go back to “${tokText(d.nodes[k].t)}”`}><Tok t={d.nodes[k].t}/></button>)}
@@ -50,7 +50,7 @@ function Explorer({ d, base }: { d: Data; base: string }) {
       <div className="fork-left">
         <p className="fork-count"><strong>{node.n.toLocaleString('en-US')}</strong> of {d.samples.toLocaleString('en-US')} replies {cur === 0 ? 'start here' : <>begin “{prefix.trim()}”</>}</p>
         {node.top ? <>
-          <p className="eyebrow">The model’s exact odds for the next word{node.h > 0 ? ` · ${node.h.toFixed(2)} bits of uncertainty` : ''}</p>
+          <p className="label-line">The model’s exact odds for the next word{node.h > 0 ? ` · ${node.h.toFixed(2)} bits of uncertainty` : ''}</p>
           <ol className="fork-odds">
             {node.top.map(([t, p]) => { const k = childByTok.get(t);
               return <li key={t}>
@@ -64,12 +64,12 @@ function Explorer({ d, base }: { d: Data; base: string }) {
         {!node.top && kids[cur].length > 0 && <ol className="fork-odds">{kids[cur].map(k => <li key={k}><button type="button" onClick={() => go(k)}><Tok t={d.nodes[k].t}/><span className="mono small">{d.nodes[k].n} replies</span></button></li>)}</ol>}
         {kids[cur].length === 0 && <p className="small">The replies split into single paths from here.</p>}
         <div className="fork-actions">
-          {kids[cur].some(k => d.nodes[k].g) && <button type="button" className="llmt-btn" onClick={followGreedy}>Follow the model’s likeliest word →</button>}
+          {kids[cur].some(k => d.nodes[k].g) && <button type="button" className="llmt-btn" onClick={followGreedy}>Follow the model’s likeliest word</button>}
           <button type="button" className="llmt-btn ghost" onClick={() => setRoll(r => r + 1)}>Show other replies</button>
         </div>
       </div>
       <div className="fork-right">
-        <p className="eyebrow">Where the {node.n.toLocaleString('en-US')} replies below this point end up</p>
+        <p className="label-line">Where the {node.n.toLocaleString('en-US')} replies below this point end up</p>
         <div className="fork-mix" role="img" aria-label={node.m.map((v, i) => `${d.ideas[i]} ${pct(v / mixTotal, 0)}`).join(', ')}>
           {node.m.map((v, i) => v > 0 && <span key={i} className={`s${i + 1}`} style={{ flexGrow: v }}/>)}
         </div>

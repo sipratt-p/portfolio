@@ -28,7 +28,7 @@ function Layers({ d }: { d: Data }) {
   const y = (v: number) => pt + (1 - v) * (H - pt - pb);
   const l = hi !== null ? d.layers[hi] : d.overall;
   return <div className="lc-layers" ref={wref}>
-    <p className="eyebrow">Where each layer’s attention goes (8,192-token passage, 511 reading positions)</p>
+    <p className="label-line">Where each layer’s attention goes (8,192-token passage, 511 reading positions)</p>
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Stacked bars per layer. Overall: ${pct(d.overall.sink, 0)} on the first token, ${pct(d.overall.recent, 0)} on the last 15 tokens, ${pct(d.overall.mid, 0)} 16 to 255 back, ${pct(d.overall.far, 0)} 256 or more back.`}>
       {[0, 0.5, 1].map(v => <g key={v}><line className="grid" x1={pl} x2={W - pr} y1={y(v)} y2={y(v)}/><text className="axis" x={pl - 6} y={y(v) + 4} textAnchor="end">{v * 100}%</text></g>)}
       {d.layers.map((L, i) => { let acc = 0; return <g key={i} className={hi === i ? 'hi' : ''} onMouseEnter={() => setHi(i)} onMouseLeave={() => setHi(null)}>
@@ -59,7 +59,7 @@ function Strip({ d }: { d: Data }) {
         </select>
       </label>
     </div>
-    <p className="eyebrow">Attention from the moment it must say the number, across all 8,192 tokens</p>
+    <p className="label-line">Attention from the moment it must say the number, across all 8,192 tokens</p>
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${row.label}: ${pct(onNeedle, 0)} of its attention lands on the planted fact, ${d.detail.needleDist.toLocaleString('en-US')} tokens back; ${pct(row.sink, 0)} on the first token.`}>
       <line className="grid" x1={0} x2={W} y1={H - pb} y2={H - pb}/>
       {row.v.map((v, i) => i > 0 && v > 0 && <rect key={i} className={'bar ' + (Math.abs(i - d.strip.needleBin) <= 1 ? 's2' : 's1')} x={i * bw} y={y(v)} width={Math.max(1, bw - 0.6)} height={H - pb - y(v)}/>)}
@@ -76,7 +76,7 @@ function Strip({ d }: { d: Data }) {
 function Lens({ d }: { d: Data }) {
   const rows = d.lens.filter(l => l.layer >= 16 && l.layer <= 24);
   return <div className="lc-lens">
-    <p className="eyebrow">When does the number appear? The logit lens at the answer position</p>
+    <p className="label-line">When does the number appear? The logit lens at the answer position</p>
     <ol className="lc-lens-row">{rows.map(l => <li key={l.layer} className={l.pDigit > 0.5 ? 'got' : ''}>
       <span className="mono tiny">L{l.layer}</span><span className="lc-lens-tok">{l.top.replace(/^ /, '') || '␣'}</span><span className="mono tiny">{pct(l.p, 0)}</span>
     </li>)}</ol>
@@ -86,7 +86,7 @@ function Lens({ d }: { d: Data }) {
 
 function Grid({ title, cols, rows, note }: { title: string; cols: string[]; rows: { label: string; cells: { text: string; v: number; bad?: boolean }[] }[]; note?: string }) {
   return <div className="lc-grid">
-    <p className="eyebrow">{title}</p>
+    <p className="label-line">{title}</p>
     <div className="llmt-table-wrap" tabIndex={0} role="region" aria-label={title}>
       <table className="lc-t"><thead><tr><th scope="col"/>{cols.map(c => <th key={c} scope="col">{c}</th>)}</tr></thead>
         <tbody>{rows.map(r => <tr key={r.label}><th scope="row">{r.label}</th>{r.cells.map((c, i) => <td key={i} className={c.bad ? 'bad' : ''} style={{ ['--v' as string]: String(c.v) }}><span>{c.text}</span></td>)}</tr>)}</tbody>

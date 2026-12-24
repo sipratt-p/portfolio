@@ -1,5 +1,5 @@
-// Research signal for applied-AI research roles: synthetic data, post-training and benchmark method are visible on the
-// home page, About and the résumé, and every number added here comes from a public source with its conditions.
+// Research signal for applied-AI research roles: synthetic data, post-training and benchmark method are visible on
+// About, the résumé and llms.txt (the home page leads with the papers since December 2026), and every number added here comes from a public source with its conditions.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -21,8 +21,8 @@ test('The coding-agent note shows harness, sampling and engine effects from the 
   assert(!t.includes('—'), 'no em dashes in the new section');
 });
 
-test('Synthetic data and the open models are on the home page, About and the résumé', () => {
-  assert(read('app/page.tsx').includes('train small verifier models on synthetic data'));
+test('Synthetic data and the open models are on About and the résumé; the papers lead the home page', () => {
+  assert(read('app/page.tsx').includes('I publish papers on how AI agents get graded and stopped.'));
   assert(read('app/about/page.tsx').includes('train small verifier models on planted-error synthetic data'));
   const cv = read('app/resume/page.tsx');
   for (const term of ["href: '/work/models'", 'planted-error synthetic data', '73.5% to 94.0%', 'Synthetic data and training', '25 to 40 point harness effect'])

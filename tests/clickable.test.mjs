@@ -67,8 +67,6 @@ test('“Try it live” tiles: everdust.ai/play only, space and maths only, ligh
     let i = 2, w = 0; while (i < buf.length) { const m = buf[i + 1], len = buf.readUInt16BE(i + 2); if (m >= 0xc0 && m <= 0xc3) { w = buf.readUInt16BE(i + 7); break; } i += 2 + len; }
     assert.equal(w, 800, `${f} is ${w} px wide`);
   }
-  const tile = read('components/portfolio/lab-label.tsx');
-  assert(tile.includes("target: '_blank', rel: 'noopener'"), 'live tiles open in a new tab with rel=noopener');
   for (const f of [...walk('app'), ...walk('components/portfolio'), ...walk('lib')]) assert(!/everdust\.ai\/(play\/thumbs|_next)/.test(read(f)), `${f} hotlinks an everdust.ai image`);
 });
 
@@ -83,7 +81,7 @@ test('Built pages: every Lab piece opens the detail dialog from its tile, row or
       const run = p.about.match(/[A-Za-z0-9 ,.-]{24,}/)?.[0];   // a stretch of the description that survives escaping
       assert(run && html.includes(run), `${s.slug}: ${p.id}'s description is not in the page`);
     }
-    for (const p of s.live ?? []) assert(html.includes(`href="${liveHref(p.slug)}" target="_blank" rel="noopener"`), `${s.slug}: live tile ${p.slug}`);
+    for (const p of s.live ?? []) assert(html.includes(`href="${liveHref(p.slug)}?utm_source=sethpratt.com&amp;utm_medium=portfolio" target="_blank" rel="noopener"`), `${s.slug}: live tile ${p.slug}`);
   }
 });
 
@@ -101,6 +99,15 @@ test('Built pages: every card, tile and row is one link stretched over its whole
     assert(!/<div class="cta-strip"/.test(html), `${f}: a CTA strip is not a link`);
   }
   assert(cards > 60, `only ${cards} cards found`);   // guards against the pattern silently matching nothing
+  // The newer cards and rows (papers, posts, products) use one `.whole` link that covers its positioned parent.
+  const count = (f, re) => (read(`dist/client/${f}.html`).match(re) || []).length;
+  assert.equal(count('index', /class="whole"/g), 1 + 3 + 1 + 4 + 2 + 3);   // papers, posts, products, apps
+  assert.equal(count('papers', /class="whole"/g), 5);
+  assert.equal(count('writing', /class="whole"/g), notes.length);
+  const css = read('app/globals.css');
+  assert(!/\.ever \.txt\{[^}]*position/.test(css), 'the text box would keep the Everdust link to itself');
+  assert(/\.whole::after\{content:"";position:absolute;inset:0/.test(css));
+  for (const c of ['feature', 'recs > li', 'top-post', 'posts li', 'ever,.deco', 'apps li', 'all li']) assert(new RegExp(`\\.${c.replace(/[.]/g, '\\.')}\\{[^}]*position:relative`).test(css), c);
 });
 
 const BASE = process.env.SITE_BASE, PW = process.env.PLAYWRIGHT_MODULE;
@@ -119,7 +126,7 @@ test('In a browser: clicking a card’s image or empty area opens its detail, pa
     // Click a point inside an element: its image, or an empty corner of its body.
     const pointIn = async (loc, where) => {
       await loc.scrollIntoViewIfNeeded();
-      const media = where === 'image' ? await loc.locator('.media').first().boundingBox().catch(() => null) : null;
+      const media = where === 'image' && await loc.locator('.media').count() ? await loc.locator('.media').first().boundingBox() : null;
       const b = media ?? await loc.boundingBox();
       return where === 'image' ? { x: b.x + b.width * 0.72, y: b.y + b.height * 0.35 } : { x: b.x + b.width - 14, y: b.y + b.height - 10 };
     };
@@ -156,35 +163,40 @@ test('In a browser: clicking a card’s image or empty area opens its detail, pa
     await go('/lab/strange-attractors#aizawa'); await page.waitForTimeout(200);
     check(await page.evaluate(() => document.querySelector('dialog[open]')?.dataset.piece) === 'aizawa', 'deep link #aizawa did not open its detail');
     // 3. Cards elsewhere: image or empty area goes where the card says.
-    await navigates('/', '.band .tile', 'image', '/lab/strange-attractors#discoveries-ii', 'home Lab tile');
+    await navigates('/', '.tiles .big', 'image', '/lab/strange-attractors#discoveries-ii', 'home Lab tile');
     check(await page.evaluate(() => document.querySelector('dialog[open]')?.dataset.piece) === 'discoveries-ii', 'home Lab tile did not land on an open detail');
-    await navigates('/', '.cards3 .card', 'corner', '/writing/autoresearch-at-home', 'home supporting card');
-    await navigates('/', '.proof-cards .story', 'corner', '/writing/running-a-team-of-ai-agents', 'home story card');
-    await navigates('/', '.flag-paper', 'image', '/writing/watching-a-language-model-think', 'home paper flagship');
-    await navigates('/', '.flagship', 'image', '/work/scribe-bench', 'home flagship card');
-    await navigates('/', '.ship', 'corner', 'https://everdust.ai', 'home shipped card');
+    await navigates('/', '.feature', 'corner', '/papers/approval-gates', 'home lead paper');
+    await navigates('/', '.recs > li', 'corner', '/papers/grader-red-team', 'home paper row');
+    await navigates('/', '.top-post', 'image', '/writing/ai-testers-with-fresh-eyes', 'home lead post');
+    await navigates('/', '.posts li', 'corner', '/writing/agents-with-their-own-browsers', 'home post');
+    await navigates('/', '.ever', 'image', 'https://everdust.ai/?utm_source=sethpratt.com', 'home Everdust card');
+    await navigates('/', '.deco', 'corner', 'https://decosa.ai/?utm_source=sethpratt.com', 'home Decosa card');
+    await navigates('/', '.apps li', 'corner', 'https://everdust.ai/apps', 'home app');
+    await navigates('/papers', '.recs > li', 'corner', '/papers/', 'Papers row');
+    await navigates('/work', '.ever', 'image', '/work/everdust', 'Work Everdust card');
+    await navigates('/work', '.deco', 'corner', '/work/decosa', 'Work Decosa card');
     await navigates('/lab', '.series-grid .card', 'image', '/lab/strange-attractors', 'Lab series card');
     await navigates('/lab', '.everdust', 'image', 'https://everdust.ai', 'Lab Everdust card');
     await navigates('/lab', '.tiles5 .tile', 'image', 'https://everdust.ai/play/', 'Lab live tile');
     await navigates('/lab', '.tiles4 .tile', 'corner', '/writing/chaos-with-nothing-to-orbit', 'Lab recent tile');
     await navigates('/lab/cosmos', '.live-tile', 'image', 'https://everdust.ai/play/galaxy-collision', 'Cosmos live tile');
-    await navigates('/about', '.good .card', 'corner', '/work/scribe-bench', 'About card');
-    await navigates('/work', '.work-card', 'corner', '/work/scribe-bench', 'Work card');
+    await navigates('/about', '.good-list .card', 'corner', '/work/scribe-bench', 'About card');
+    await navigates('/work', '.work-card', 'corner', '/papers/approval-gates', 'Work card');
     await navigates('/work', '.archive-row', 'corner', '/work/archive', 'Work archive row');
-    await navigates('/writing', '.note-row', 'corner', '/writing/', 'Writing row');
+    await navigates('/writing', '.all li', 'corner', '/writing/', 'Blog row');
     await navigates('/work/scribe-bench', '.side-card.soft', 'corner', '/start', 'Case “New here?” card');
     // 4. Sweep: no dead spot inside anything that looks like a card or row, on every page we touched.
-    for (const p of ['/', '/lab', ...labSeries.map(s => '/lab/' + s.slug), '/about', '/work', '/writing', '/work/scribe-bench', '/writing/chaos-with-nothing-to-orbit', '/resume']) {
+    for (const p of ['/', '/papers', '/lab', ...labSeries.map(s => '/lab/' + s.slug), '/about', '/work', '/writing', '/work/scribe-bench', '/writing/chaos-with-nothing-to-orbit', '/resume']) {
       await go(p);
       const dead = await page.evaluate(async () => {
         const out = [];
-        for (const el of document.querySelectorAll('main .card, main .more-row, main .hero-fig, main .side-card.soft, main .archive-row, main a.cta-strip, main .post, main .note-row')) {
+        for (const el of document.querySelectorAll('main .card, main .more-row, main .hero-fig, main .side-card.soft, main .archive-row, main a.cta-strip, main .feature, main .recs > li, main .top-post, main .posts li, main .ever, main .deco, main .apps li, main .tiles a, main .all li')) {
           if (el.closest('dialog')) continue;
           el.scrollIntoView({ block: 'center' }); await new Promise(r => setTimeout(r, 20));
           const r = el.getBoundingClientRect();
           for (const [fx, fy] of [[.5, .5], [.15, .2], [.85, .2], [.15, .85], [.85, .85]]) {
             const x = r.left + r.width * fx, y = r.top + r.height * fy;
-            if (y < 80 || y > innerHeight - 4 || x < 0 || x > innerWidth) continue;
+            if (y < 4 || y > innerHeight - 4 || x < 0 || x > innerWidth) continue;
             const hit = document.elementFromPoint(x, y);
             if (hit && el.contains(hit) && !hit.closest('a[href],button')) out.push(`${el.className.split(' ').slice(0, 3).join('.')} "${el.textContent.trim().slice(0, 40)}" at ${fx},${fy}`);
           }
@@ -195,6 +207,23 @@ test('In a browser: clicking a card’s image or empty area opens its detail, pa
     }
     check(errors.length === 0, 'page errors: ' + errors.join(' | '));
     await ctx.close();
+
+    // 4b. The painting: still with reduced motion; otherwise it moves, the button stops it, and nothing on the page shifts.
+    const pixels = p => p.evaluate(() => document.querySelector('canvas.painting').toDataURL().length + ':' + document.querySelector('canvas.painting').toDataURL().slice(-4000));
+    for (const [reducedMotion, viewport] of [['reduce', { width: 1360, height: 900 }], ['no-preference', { width: 1360, height: 900 }], ['no-preference', { width: 390, height: 844 }]]) {
+      const pc = await browser.newContext({ viewport, reducedMotion }); const pp = await pc.newPage();
+      await pp.addInitScript(() => { window.__cls = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
+      await pp.goto(BASE + '/', { waitUntil: 'networkidle' }); await pp.waitForTimeout(3000);
+      const name = `painting, ${viewport.width} px, ${reducedMotion}`, a = await pixels(pp); await pp.waitForTimeout(700);
+      check((a === await pixels(pp)) === (reducedMotion === 'reduce'), `${name}: ${reducedMotion === 'reduce' ? 'moves' : 'does not move'}`);
+      check(await pp.evaluate(() => window.__cls) < 0.02, `${name}: layout shift ${await pp.evaluate(() => window.__cls)}`);
+      if (reducedMotion !== 'reduce') {
+        await pp.locator('.pause').click(); await pp.waitForTimeout(150); const b = await pixels(pp); await pp.waitForTimeout(700);
+        check(b === await pixels(pp), `${name}: still moves after Pause`);
+        check(await pp.locator('.pause').textContent() === 'Let it move', `${name}: button label`);
+      }
+      await pc.close();
+    }
 
     // 5. Keyboard: Enter opens, Tab stays inside, Escape returns focus to the tile.
     const kctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -218,6 +247,10 @@ test('In a browser: clicking a card’s image or empty area opens its detail, pa
     check(fit && fit.left >= 0 && fit.right <= 390 && fit.top >= 0 && fit.bottom <= 844 && fit.sw <= 390, `dialog does not fit 390 px: ${JSON.stringify(fit)}`);
     await mp.locator('dialog[open] [data-close]').tap(); await mp.waitForTimeout(200);
     check(await mp.evaluate(() => !document.querySelector('dialog[open]')), 'Close did not close on a phone');
+    for (const p of ['/', '/papers', '/papers/approval-gates', '/papers/navier-stokes-swirl', '/writing', '/writing/watching-a-language-model-think', '/work', '/work/scribe-bench', '/work/archive', '/lab', '/about', '/resume', '/privacy']) {
+      await mp.goto(BASE + p, { waitUntil: 'networkidle' });
+      check(await mp.evaluate(() => document.documentElement.scrollWidth) <= 390, `${p} scrolls sideways at 390 px`);
+    }
     await m.close();
   } finally { await browser.close(); }
   assert.deepEqual(fails, []);

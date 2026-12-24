@@ -37,8 +37,8 @@ test('Shared layout initializes the theme before page content', () => {
   assert(layout.indexOf('src="/theme-init.js"') < layout.indexOf('<body>'));
   assert(layout.includes('suppressHydrationWarning'));
   const header = readFileSync('components/portfolio/header.tsx', 'utf8');
-  // One toggle in the desktop bar and one beside the mobile menu button; they stay in sync.
-  assert.equal((header.match(/<ThemeToggle\/>/g) || []).length, 2);
+  assert.equal((header.match(/<ThemeToggle\/>/g) || []).length, 1);
+  assert(layout.includes('<html lang="en" className="dark"'), 'dark without JavaScript too');
   const toggle = readFileSync('components/portfolio/theme-toggle.tsx', 'utf8');
   assert(toggle.includes('MutationObserver'));
   assert(toggle.includes('aria-label="Dark mode"'));
@@ -54,7 +54,7 @@ test('Career copy includes Seth’s confirmed title and scope', () => {
 });
 
 test('Employer branding uses Meta while preserving historical employment context', () => {
-  const home = readFileSync('app/page.tsx', 'utf8');
+  const home = readFileSync('app/about/page.tsx', 'utf8');
   const data = readFileSync('lib/portfolio.ts', 'utf8');
   assert(home.includes('Lyft, Intuit, Meta and Visa'));
   assert(!home.includes('company-word'), 'no fake text-logo strip');

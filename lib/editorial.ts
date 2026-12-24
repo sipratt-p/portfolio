@@ -23,7 +23,7 @@ export type Section = {
 /** A silent, seamless loop in public/media/writing/llm-thought/loops/<id>.mp4 (+ .webp poster, .flashgate.json). */
 export type LoopMeta = { id: string; title: string; caption: string; alt: string; width: number; height: number; seconds: number };
 export type FigureId = 'guess' | 'map' | 'river' | 'attention' | 'forking' | 'search' | 'longctx';
-export type Topic = 'Evals' | 'Agents' | 'Inference' | 'Products' | 'Lab' | 'Creative';
+export type Topic = 'Computer use' | 'Evals' | 'Agents' | 'Inference' | 'Products' | 'Lab' | 'Creative';
 export type Editorial = {
   slug: string; type: 'project' | 'note'; title: string; seoTitle: string;
   category: string; description: string; summary?: string; lede: string; takeaway: string;
@@ -34,12 +34,12 @@ export type Editorial = {
   heroLoop?: LoopMeta;
   sourceTitle?: string; disclosure?: string;
   prepared?: string; updated?: string;
-  /** When the underlying work happened (ISO dates). `end` is the sort and publication date; `label` overrides the displayed range. */
+  /** When the underlying work happened (ISO dates), shown next to the writing date. `label` overrides the displayed range. */
   work?: { start: string; end: string; label?: string };
   sections: Section[]; basis: string; limitations: string;
   related: ReadingLink[];
   /** The product a project page is about. `category` and `os` feed its JSON-LD (default: a web app in a browser). */
-  product?: { name: string; url: string; description: string; category?: string; os?: string };
+  product?: { name: string; url: string; description: string; category?: string; os?: string; id?: string; free?: boolean; sameAs?: string[] };
   /** "What I found": 3–5 measured bullets shown before the body. */
   findings?: string[];
   /** Writing index filters. */
@@ -349,6 +349,8 @@ export const independentProjects: Editorial[] = [
   {
     slug: 'everdust', type: 'project', work: { start: '2026-09-30', end: '2026-10-18', label: 'September–October 2026' }, prepared: '2026-10-20', updated: '2026-12-23', topics: ['Products'],
     findings: [
+      'More than 2,000 people use Everdust each month: 2,111 in the 30 days to December 22, 2026. everdust.ai gets about 3,000 visitors a month.',
+      'It is rated 4.6 out of 5 on the US App Store, from 15 ratings so far.',
       'In its first week of reels, October 13–18, 2026, @everdustapp posted 21 Instagram reels that drew 3.17M views. The top reel drew 754K.',
       'On a 20-prompt eval of Create, all 20 generated games were playable, at a median $0.29 a game.',
       'One agent ported four interactive nebula simulations from the web to the native engine in 81 minutes, and the headless Mac test passed on its first run.',
@@ -359,7 +361,7 @@ export const independentProjects: Editorial[] = [
     description: 'Seth Pratt’s Everdust, made by Decosa, Inc.: a particle universe simulator with more than 170 worlds, hands-on games and 22 narrated science stories. Free to download on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android and Meta Quest.',
     lede: 'Everdust is a particle universe simulator where every world is a live simulation that moves with your music, from colliding galaxies to a slime mold with no brain. Decosa, Inc., my company, makes it. It is free to download on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android and Meta Quest.',
     takeaway: 'Every world is a live simulation, not a video, and the games and the narrated stories run on that same physics.',
-    facts: [{ label: 'Built by', value: 'My lab: a team of AI agents I direct' }, { label: 'Platforms', value: 'iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android, Meta Quest' }, { label: 'Status', value: 'Out now · free to download, optional paid membership' }],
+    facts: [{ label: 'Built by', value: 'My lab: a team of AI agents I direct' }, { label: 'Platforms', value: 'iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android, Meta Quest' }, { label: 'People', value: 'More than 2,000 a month · 4.6 on the US App Store (15 ratings)' }, { label: 'Status', value: 'Out now · free to download, optional paid membership' }],
     workflowLabel: 'How a world gets into Everdust · simplified from the notes linked below',
     workflow: ['Prototype the physics on the web', 'Port it to the native engine', 'Check parity on every platform', 'Test with bots and in the headset', 'Release it in the stores'],
     sections: [
@@ -382,18 +384,24 @@ export const independentProjects: Editorial[] = [
       { id: 'lab', title: 'Where the Lab lives', paragraphs: [
         'Most of the pieces in my Lab live in Everdust: the strange attractors our own search found, the simulated nebulae, the black holes and the artificial life. The space and maths pieces also run in a browser at everdust.ai/play, and the engine renders seamless 4K physics loops for stages, streams and edits.'
       ], links: [{ label: 'The Lab', href: '/lab' }, { label: 'Try the live pieces on everdust.ai/play', href: 'https://everdust.ai/play' }] },
+      { id: 'people', title: 'Who uses it', paragraphs: [
+        'In the 30 days to December 22, 2026, 2,111 people used the app. Android is the largest group, then iPhone and iPad, then Meta Quest and Apple Vision Pro. The count leaves out my own devices, testers and store reviewers.',
+        'The website, everdust.ai, had 2,857 visitors in the 29 days to December 22. It uses no cookies, so someone who comes back on another day counts again.',
+        'On the US App Store the app has 4.6 out of 5, from 15 ratings. Google Play shows more than 1,000 downloads.'
+      ], links: [{ label: 'Everdust on the App Store', href: 'https://apps.apple.com/us/app/everdust-space-science-games/id6818004038' }, { label: 'Everdust on Google Play (Android)', href: 'https://play.google.com/store/apps/details?id=ai.decosa.everdust' }] },
       { id: 'reels', title: 'The first week of reels', paragraphs: [
         'In its first week of reels, from October 13 to 18, 2026, the @everdustapp Instagram account posted 21 reels that drew 3.17 million views. The most watched, the second part of a series on how the continents moved, drew 754K. Four reels passed 400K: that one, the first parts of two “2×” what-if series (671K and 578K), and the first continents reel (461K).',
         'Nearly all of those views came from people who did not follow the account: 99.6% for the top reel. The account had 4,025 followers on October 20. A week of views is attention, not installs, and says nothing yet about who keeps the app.'
-      ], links: [{ label: '@everdustapp on Instagram', href: 'https://www.instagram.com/everdustapp/' }] },
+      ], links: [{ label: '@everdustapp on Instagram', href: 'https://www.instagram.com/everdustapp/' }, { label: '@everdustapp on TikTok', href: 'https://www.tiktok.com/@everdustapp' }, { label: '@everdustfilms on TikTok, for the story films', href: 'https://www.tiktok.com/@everdustfilms' }, { label: '@everdustai on YouTube', href: 'https://www.youtube.com/@everdustai' }] },
       { id: 'not-claiming', title: 'What I am not claiming', paragraphs: [
-        'This page gives no ratings or download numbers. Reel views are Instagram’s own counts for one week. The bot runs and AI panel scores above are evals of builds, not reviews from players.'
+        '15 ratings is a small number, and people who use the app in a month are not all still using it the next. Reel views are Instagram’s own counts for one week. The bot runs and AI panel scores above are evals of builds, not reviews from players.'
       ] }
     ],
-    basis: 'Prepared October 20, 2026 from the live everdust.ai site, the Apps by Decosa page on decosa.ai, the field notes linked on this page, and the @everdustapp Instagram insights for the 21 reels posted October 13–18, pulled on October 20. Store status, worlds, games and stories updated December 23, 2026 from everdust.ai.',
+    basis: 'Prepared October 20, 2026 from the live everdust.ai site, the Apps by Decosa page on decosa.ai, the field notes linked on this page, and the @everdustapp Instagram insights for the 21 reels posted October 13–18, pulled on October 20. Store status, worlds, games and stories updated December 23, 2026 from everdust.ai. App users and website visitors come from our own PostHog analytics, and the rating and downloads from the public store pages, all read on December 23, 2026.',
     limitations: 'Everdust is my own product, so this page is not independent. Reel views are Instagram’s own counts for one week and are not installs or users. Eval numbers come from the field notes, each with its own scope.',
     related: [{ label: 'Decosa: AI tools that do one job and show their work', href: '/work/decosa' }, { label: 'One sim, seven platforms: porting with agents and tests', href: '/writing/one-sim-seven-platforms' }, { label: 'The Lab: physics, lifeforms and live worlds', href: '/lab' }],
-    product: { name: 'Everdust', url: 'https://everdust.ai', description: 'Free to download on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android and Meta Quest, or try the live worlds in your browser.', category: 'GameApplication', os: 'iOS, iPadOS, macOS, tvOS, visionOS, Android, Meta Quest' }
+    product: { name: 'Everdust', url: 'https://everdust.ai', description: 'Free to download on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android and Meta Quest, or try the live worlds in your browser.', category: 'GameApplication', os: 'iOS, iPadOS, macOS, tvOS, visionOS, Android, Meta Quest',
+      id: '/#app', free: true, sameAs: ['https://www.wikidata.org/wiki/Q141846721', 'https://apps.apple.com/us/app/everdust-space-science-games/id6818004038', 'https://www.instagram.com/everdustapp/', 'https://www.tiktok.com/@everdustapp', 'https://www.youtube.com/@everdustai'] }
   }
 ];
 
@@ -3226,5 +3234,816 @@ export const notes: Editorial[] = [
    "href": "/writing/running-a-team-of-ai-agents"
   }
  ]
+},
+// November and December 2026, dated to the work. Written December 23, 2026.
+{
+ "slug": "agents-with-their-own-browsers",
+ "work": {
+  "start": "2026-11-17",
+  "end": "2026-12-22"
+ },
+ "type": "note",
+ "prepared": "2026-12-23",
+ "topics": [
+  "Computer use",
+  "Agents",
+  "Products"
+ ],
+ "title": "A swarm of AI agents, each with its own browser",
+ "seoTitle": "A Swarm of AI Agents, Each With Its Own Browser",
+ "category": "Field note / Computer use",
+ "summary": "How my agents went from taking turns on my screen to working side by side in browsers I never see, and what that does for output.",
+ "description": "Four headless browsers start in 1.4 seconds and none shows on screen. How Seth Pratt’s AI agents use computers side by side, and what it does for output.",
+ "lede": "My AI agents used to take turns in my browser, on my screen, while I was trying to work. Now each agent gets a browser of its own that I never see. Four of them start in 1.4 seconds, and I keep my computer.",
+ "takeaway": "Give every agent its own browser and its own logins for the job. Then adding an agent costs memory, not your screen or anyone else’s turn.",
+ "facts": [
+  {
+   "label": "Period",
+   "value": "November 17 – December 22, 2026"
+  },
+  {
+   "label": "Machines",
+   "value": "Linux workstation + Mac Studio + a spare Mac mini"
+  },
+  {
+   "label": "Tools",
+   "value": "browser-harness, headless Chrome, Playwright, Cua Driver, agent-browser"
+  }
+ ],
+ "workflowLabel": "What an agent does when its job needs a website",
+ "workflow": [
+  "Starts a browser of its own",
+  "Gets only the logins the job needs",
+  "Works in tabs it opened itself",
+  "Asks me before anything public",
+  "Closes the browser, and the logins are gone"
+ ],
+ "findings": [
+  "Four headless browsers started together in 1.4 seconds and loaded four different sites in 5.4 seconds. The number of windows on my screen didn’t change.",
+  "On December 22 an average of 36 agents worked side by side on one workstation, for 22 hours. On an ordinary day it is about four.",
+  "In one run on December 14, seven helpers did more than five hours of work in 84 minutes.",
+  "Browsers are now the easy part to multiply. App builds, usage quota and my own review set the pace."
+ ],
+ "sections": [
+  {
+   "id": "turns",
+   "title": "Taking turns didn’t scale",
+   "paragraphs": [
+    "I run a team of AI agents on my own machines: two leads that plan, and helpers they start for single jobs. A lot of those jobs need a browser. Checking a store page, reading a dashboard, trying a web app the way a customer would.",
+    "At first they all used mine. One agent could hold the browser at a time, the rest waited, and windows kept jumping in front of whatever I was doing. On November 18 I told them my computer was “borderline unusable right now with all the agents taking turns.”",
+    "Sharing also has a safety problem. Two agents in one browser can end up in each other’s tabs. A lock prevents that, but a lock is just another queue."
+   ],
+   "links": [
+    {
+     "label": "What running a team of AI agents taught me",
+     "href": "/writing/running-a-team-of-ai-agents"
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "title": "Three steps to a browser each",
+   "paragraphs": [
+    "We got there in three moves, each one fixing what the last one left."
+   ],
+   "table": {
+    "caption": "How the agents’ browsers changed",
+    "headers": [
+     "From",
+     "Where the browser ran",
+     "Agents at once",
+     "My screen"
+    ],
+    "rows": [
+     [
+      "Before November 18",
+      "My own Chrome, behind a lock",
+      "One",
+      "Busy"
+     ],
+     [
+      "November 18",
+      "Chrome on a spare Mac mini",
+      "One",
+      "Free"
+     ],
+     [
+      "December 12",
+      "A headless Chrome per agent",
+      "As many as memory allows",
+      "Free"
+     ]
+    ]
+   },
+   "after": [
+    "Headless means the browser runs without drawing a window. It is still a full Chrome: pages load, buttons click, screenshots work.",
+    "Each agent starts its own copy, by name. I sign in once, in my normal browser. A new copy gets only the logins its job needs, keeps them in memory, and loses them when it stops."
+   ]
+  },
+  {
+   "id": "cost",
+   "title": "What a browser costs",
+   "paragraphs": [
+    "Very little. In the test on December 12, four copies started together in 1.4 seconds. Each loaded a different page and took a screenshot, all within 5.4 seconds. There were 71 windows on my screen before, during and after.",
+    "A copy with a simple page open needs about 0.4 GB of memory, and one with a mail inbox about 1 GB. All four together took 1.6 GB. On a machine with plenty of memory, that isn’t what limits you.",
+    "Agents made about thirty of these browsers in the first eleven days, twenty of them on December 22 alone."
+   ]
+  },
+  {
+   "id": "native",
+   "title": "Apps that aren’t web pages",
+   "paragraphs": [
+    "Some work happens in ordinary Mac apps, and there is no headless mode for those. So that work gets a computer of its own: a virtual Mac with no display, where an agent sees and clicks through Cua Driver, an open-source tool. It starts from cold in 18 seconds, and nothing appears on my real desktop.",
+    "Apple allows two virtual Macs per computer, so this part doesn’t multiply the way browsers do.",
+    "The newest piece is agent-browser, an open-source command-line tool that gives each agent its own named session. We added it on December 16. That is too recent for numbers."
+   ],
+   "links": [
+    {
+     "label": "Cua Driver on GitHub",
+     "href": "https://github.com/trycua/cua"
+    },
+    {
+     "label": "agent-browser on GitHub",
+     "href": "https://github.com/vercel-labs/agent-browser"
+    }
+   ]
+  },
+  {
+   "id": "output",
+   "title": "What it does for output",
+   "paragraphs": [
+    "The plain gain is time. On December 14 seven helpers prepared and tested fifteen office jobs. Six of them reported how long they had worked, and that alone adds up to just over five hours. The clock on the wall moved 84 minutes.",
+    "I also counted, from the logs, how many agents were at work in every ten-minute stretch on the workstation. On most days it is about four, which adds up to some 50 hours of agent work. On December 22 it was 36, and 802 hours."
+   ],
+   "image": {
+    "src": "/media/writing/agents-with-their-own-browsers/agents-per-day.svg",
+    "alt": "Bar chart of the average number of agents working at the same time on each day from November 17 to December 22. Most days show two to five. December 21 and 22 reach 36.",
+    "caption": "Average number of agents at work at the same time, by day, on the Linux workstation. Days without a bar had no agents at work.",
+    "width": 760,
+    "height": 360
+   },
+   "after": [
+    "Across both machines that is more than 7,700 helper agents since October. By the tool’s own count, the Mac’s agents took 1.2 million actions between September 1 and December 14: commands, file edits, searches and clicks.",
+    "More agents don’t help everywhere. Compiling an app takes so much memory that only two builds may run at once. And I can only review so much in a day."
+   ]
+  },
+  {
+   "id": "rules",
+   "title": "House rules for a swarm with browsers",
+   "paragraphs": [
+    "These are short, and every agent that gets a browser gets them too."
+   ],
+   "bullets": [
+    "One agent, one browser. Name it after the job, and close it when the job is done.",
+    "Touch only the tabs you opened. Check the address before you read, click or close anything.",
+    "Take only the logins the job needs. Never print them or save them.",
+    "Passwords, codes and permission prompts are for me. An agent that meets one stops and asks.",
+    "Anything public, paid or permanent waits for my yes."
+   ],
+   "takeaway": "The browser is the easy half. The rules are what let me look away."
+  },
+  {
+   "id": "not-shown",
+   "title": "What this doesn’t show",
+   "paragraphs": [
+    "Agent hours aren’t person hours. They include waiting for a model to answer, and some of the work was redone later. I have no version of these months without agents to compare with, so I can’t give you a multiple.",
+    "An agent counts as at work in a ten-minute stretch if it did at least one thing in it, which rounds up. The start-up times come from one test on one Mac with a lot of memory."
+   ]
+  }
+ ],
+ "basis": "Counted on December 23, 2026 from the agents’ own logs: files on the Linux workstation from November 17 on, Claude Code’s activity totals on the Mac up to December 14, the number of helper logs on both machines, and the saved results of the browser test on December 12. Older logs had been cleaned up, so the totals are lower bounds.",
+ "limitations": "One person’s set-up on two machines. The counts measure activity, not quality. AI agents ran the browser test and helped count and draft this post under my direction.",
+ "related": [
+  {
+   "label": "What running a team of AI agents taught me",
+   "href": "/writing/running-a-team-of-ai-agents"
+  },
+  {
+   "label": "AI testers with fresh eyes: from 12 touches to 4",
+   "href": "/writing/ai-testers-with-fresh-eyes"
+  },
+  {
+   "label": "Can you stop an agent’s wrong moves without blocking the right ones?",
+   "href": "/papers/approval-gates"
+  }
+ ]
+},
+{
+ "slug": "ai-testers-with-fresh-eyes",
+ "work": {
+  "start": "2026-11-08",
+  "end": "2026-11-29"
+ },
+ "type": "note",
+ "prepared": "2026-12-23",
+ "topics": [
+  "Computer use",
+  "Evals",
+  "Products"
+ ],
+ "title": "AI testers with fresh eyes: from 12 touches to 4",
+ "seoTitle": "AI Testers With Fresh Eyes: From 12 Touches to 4",
+ "category": "Field note / Product testing",
+ "summary": "Every round, an AI agent that has never seen the app picks up the phone. In two rounds, a new user’s first flight went from 12 touches to 4.",
+ "description": "AI agents that had never seen our app tested it like new users. In two rounds, reaching a nebula on iPhone went from 12 touches to 4, and a missing Saturn got fixed.",
+ "lede": "After every fix, I hand Everdust to an AI agent that has never seen it, with a few goals and no instructions. In two rounds the first flight into a nebula on iPhone went from 12 touches to 4. The same testers found a problem that every automated check had passed, and it was fixed within the hour.",
+ "takeaway": "An AI agent can only be new to your app once. Use a fresh one after every fix, and it will show you what a first-time user sees.",
+ "facts": [
+  {
+   "label": "Period",
+   "value": "November 8 – 29, 2026"
+  },
+  {
+   "label": "Runs",
+   "value": "26, each with a new tester"
+  },
+  {
+   "label": "Devices",
+   "value": "Android phone and Quest headset; iPhone, Apple TV and Vision Pro in simulators"
+  }
+ ],
+ "workflowLabel": "One round of fresh-eyes testing",
+ "workflow": [
+  "A new agent gets screenshots and basic controls",
+  "It gets a short list of goals",
+  "Every action is logged",
+  "Agents fix what stopped it",
+  "A different new agent tries again"
+ ],
+ "findings": [
+  "On iPhone, a new user needed 12 touches to fly into a wonder such as a nebula. After one round of changes a new tester needed 7, and after a second round 4.",
+  "On November 24 a tester reached Saturn and found an empty sky, 20 minutes after an automated check had reported “all arrived, 0 problems”. Thirty-four minutes later the next tester saw the planet.",
+  "On Apple TV, turning on the mode that drifts through space by itself went from 14 button presses to 2."
+ ],
+ "sections": [
+  {
+   "id": "new",
+   "title": "A tester who knows nothing",
+   "paragraphs": [
+    "In October I wrote about testing a VR game. Our bots passed every build, and then I put on the headset and got lost within minutes. The bots already knew what to do. A new owner doesn’t.",
+    "So from November 8, builds of Everdust also went to AI agents that had never seen it. A tester gets screenshots, a few basic controls such as tap, swipe and back, and a short list of goals. “Find out what is in your own sky tonight.” “Fly into the Heart Nebula.” It gets no code, no documents and no hints.",
+    "After a fix, a new agent starts from zero, because the old one now knows the way. That is something you can’t do with people for long: you run out of people who are new."
+   ],
+   "links": [
+    {
+     "label": "Testing a VR game: our bots knew the answer, a person in a headset didn’t",
+     "href": "/writing/testing-a-vr-game"
+    }
+   ]
+  },
+  {
+   "id": "touches",
+   "title": "From 12 touches to 4",
+   "paragraphs": [
+    "The clearest gain was on iPhone. The goal was to open the app for the first time and fly into a wonder, one of the nebulae and star clusters in the night sky."
+   ],
+   "table": {
+    "caption": "Actions a new tester needed",
+    "headers": [
+     "Goal",
+     "Before",
+     "After"
+    ],
+    "rows": [
+     [
+      "iPhone: fly into a wonder",
+      "12 touches",
+      "7, then 4"
+     ],
+     [
+      "Android: reach Saturn",
+      "Not found in 11 actions",
+      "6 actions"
+     ],
+     [
+      "Apple TV: turn on the drifting mode",
+      "14 presses",
+      "2 presses"
+     ]
+    ]
+   },
+   "after": [
+    "The Apple TV number is helped by a pop-up on first launch that says which button to press. That is partly the point: the tester had shown us how hard that button was to find."
+   ]
+  },
+  {
+   "id": "saturn",
+   "title": "The evening Saturn was missing",
+   "paragraphs": [
+    "On November 24 an automated check on a real Android phone flew to Saturn, Jupiter, Pluto and the Sun and reported “all arrived, 0 problems”. About 20 minutes later a fresh tester flew to Saturn, then to Jupiter. Both times it found the title and no planet.",
+    "The cause was a good idea in the wrong place. The app put each planet where it really is in the sky that night. If you point your phone at Saturn and fly to it, you are already facing it. If you come from search, Saturn may be behind you, and that evening Jupiter was below the horizon.",
+    "Now a planet you reach through search appears in front of you. Thirty-four minutes after the empty sky, a third tester got the rebuilt app, reached Saturn in 6 actions, and saw it."
+   ],
+   "image": {
+    "src": "/media/writing/ai-testers-with-fresh-eyes/jupiter-before-after.webp",
+    "alt": "Two phone screens titled Jupiter. On the left the sky below the title is black and empty. On the right a large striped Jupiter fills the screen.",
+    "caption": "Jupiter as the tester found it on November 24, and in the next day’s build on the same phone.",
+    "width": 1480,
+    "height": 1180
+   }
+  },
+  {
+   "id": "search",
+   "title": "A small button that did a lot",
+   "paragraphs": [
+    "The first tester that evening never got to Saturn at all. Search listed three things with Saturn in the name, and none of them was labelled as the trip through the night sky. The agents added one button, “Saturn · Fly in”.",
+    "The next tester found it at once. That is also how the missing planet came to light: until the button existed, no newcomer had got that far."
+   ],
+   "image": {
+    "src": "/media/writing/ai-testers-with-fresh-eyes/saturn-search.webp",
+    "alt": "Two phone search screens for the word Saturn. The left one lists three results. The right one has an extra button above them reading Saturn, Fly in.",
+    "caption": "Search before and after the first fix.",
+    "width": 1480,
+    "height": 867
+   }
+  },
+  {
+   "id": "checks",
+   "title": "What the automated check gained",
+   "paragraphs": [
+    "The check had read the app’s own log. Had the app reached the scene? Were frames being drawn? Any errors? All of that was fine. The scene was running perfectly behind the viewer’s back.",
+    "A test later that evening showed how to close the gap. Looking down, away from the planet, the picture had 0 bright pixels and the old check still said PASS. After the fix the same view had 18,296. Counting bright pixels is crude, but it answers the question nobody had asked: is there a planet in the picture?",
+    "I keep both. The check covers four worlds in a few minutes and never gets bored. The tester only tries what it is asked to try, but it looks at the screen before it says it has arrived."
+   ],
+   "takeaway": "Let the automated check ask whether the software worked, and a newcomer ask whether a person would see anything."
+  },
+  {
+   "id": "not-shown",
+   "title": "What this doesn’t show",
+   "paragraphs": [
+    "There was one tester per version, or two at most, so these are examples and not rates. If 12 touches became 4, a luckier tester may be part of it. One goal got slower: for a returning user, finding tonight’s sky went from 2 touches to 5, partly because of where the previous goal had left the tester.",
+    "An AI agent isn’t a person. It sees still pictures and can’t turn around in a room. I haven’t compared these testers with real people yet."
+   ]
+  }
+ ],
+ "basis": "From the saved logs of 26 test runs of Everdust between November 8 and 29, 2026: the actions, the screenshots and the notes written after each run. One run was cut off by a crash and one was void because its taps never reached the app.",
+ "limitations": "Everdust is my own product. AI agents did the testing, the checking and the fixing, and no people took part in these runs. The actions were counted from the logs.",
+ "related": [
+  {
+   "label": "Testing a VR game: our bots knew the answer, a person in a headset didn’t",
+   "href": "/writing/testing-a-vr-game"
+  },
+  {
+   "label": "A swarm of AI agents, each with its own browser",
+   "href": "/writing/agents-with-their-own-browsers"
+  },
+  {
+   "label": "Everdust: live physics worlds that move with your music",
+   "href": "/work/everdust"
+  }
+ ]
+},
+{
+ "slug": "tiny-model-beats-hand-written-rules",
+ "work": {
+  "start": "2026-11-12",
+  "end": "2026-11-14"
+ },
+ "type": "note",
+ "prepared": "2026-12-23",
+ "topics": [
+  "Evals",
+  "Creative",
+  "Lab"
+ ],
+ "title": "A 1.25 MB model beat our hand-written rules, ten out of ten",
+ "seoTitle": "A 1.25 MB Model Beat Our Rules, Ten Out of Ten",
+ "category": "Field note / Small models",
+ "summary": "A model smaller than a phone photo writes levels for a rhythm game. In the final blind test it was picked over a hand-written rule program every time.",
+ "description": "A model smaller than a phone photo now writes better rhythm game levels than our hand-written rules: ten wins out of ten in a blind test, after 268 seconds of training.",
+ "lede": "A model smaller than most phone photos writes levels for a rhythm game I’m working on. In the final blind test it was picked over our hand-written rule program ten times out of ten. A day earlier a model of the same size had lost every comparison.",
+ "takeaway": "The model didn’t get bigger. It got a better teacher and a better way to turn its output into a level. Check those two before you add parameters.",
+ "facts": [
+  {
+   "label": "Period",
+   "value": "November 12 – 14, 2026"
+  },
+  {
+   "label": "Model",
+   "value": "601,000 parameters, 1.25 MB"
+  },
+  {
+   "label": "Training",
+   "value": "268 seconds"
+  }
+ ],
+ "workflowLabel": "How the model came to write better levels",
+ "workflow": [
+  "A rule program writes thousands of levels",
+  "The weak ones are dropped",
+  "The small model learns from the rest",
+  "It writes several drafts of a new level",
+  "A score picks one, and a blind reviewer compares"
+ ],
+ "findings": [
+  "In the final blind test the model won all ten comparisons, including all four on two songs it had never met.",
+  "It is the same size as the first version, which lost all six of its comparisons the day before: 601,000 parameters.",
+  "Training on the improved levels took 268 seconds."
+ ],
+ "sections": [
+  {
+   "id": "writers",
+   "title": "Two ways to write a level",
+   "paragraphs": [
+    "In the game, notes fly toward you in time with the music and you hit them with both hands. Some you hold. Sometimes you lean out of the way of a wall. A level is a long list of notes: when each one comes, where, for which hand, and which way you swing.",
+    "The first writer is an ordinary program. It listens to a song, finds the beat, the sections and the loud parts, and places notes by rules written by hand. By November it was at its ninth version.",
+    "The second writer is a model that takes up 1.25 MB. It fills in a level one sixteenth note at a time. It learned from levels the rule program had made for 265 openly licensed songs. No levels from other games were used. Hard limits in the code stop it from asking for the impossible, such as hitting a new note with a hand that is still holding the last one."
+   ]
+  },
+  {
+   "id": "round-one",
+   "title": "What the first round taught us",
+   "paragraphs": [
+    "For each song a fresh AI reviewer got pictures of the levels with the names replaced by shuffled letters. It didn’t know how any of them were made. It ranked them for an easy and a hard setting and had to point at the bars it was judging.",
+    "In that first round the rules won all six comparisons. The easy conclusion would have been that the model was too small."
+   ]
+  },
+  {
+   "id": "better",
+   "title": "Same size, better teacher",
+   "paragraphs": [
+    "Instead, the agents used the newest rule program as the teacher. It wrote 4,240 levels, 2,170 were kept, and training took 268 seconds.",
+    "They also changed how a level gets built from the model’s output. A repeated phrase now keeps its rhythm but not its exact layout. Quiet and loud parts differ more. The model writes several drafts, and a score based on 13 design rules picks one.",
+    "It took some tuning. Two checks along the way still went to the rules. Then the agents froze the model and ran the final test."
+   ],
+   "image": {
+    "src": "/media/writing/tiny-model-beats-hand-written-rules/blind-comparisons.svg",
+    "alt": "Dot chart of blind comparisons. The first model won 0 of 6, the tuned one 1 of 6, two checks while tuning 1 of 4 each, the final test 10 of 10, and a live version 20 of 32.",
+    "caption": "Every blind comparison between the model and the rules, in order. The two checks while tuning used other songs and earlier versions.",
+    "width": 480,
+    "height": 412
+   }
+  },
+  {
+   "id": "final",
+   "title": "Ten out of ten",
+   "paragraphs": [
+    "The final test had five songs, each at two settings. Three were the songs from round one. The other two had been kept sealed until then. The model won all ten comparisons, including all four on the new songs.",
+    "You can see why in the picture. After the big moment in this song, the rules mostly place notes you only point at. The reviewer wrote that moments like this “feel like rests”. The model keeps both hands busy there, and the reviewer chose it."
+   ],
+   "image": {
+    "src": "/media/writing/tiny-model-beats-hand-written-rules/same-song.webp",
+    "alt": "Two rows of a level chart for the same ten seconds of music. The model fills the section after the drop with arrows for both hands. The rules use hollow diamonds and a wall there.",
+    "caption": "The same ten seconds of one song on the hard setting, as the reviewer saw it. Time runs left to right; circles are the left hand, squares the right. Song: “How Exciting” by Revolution Void, CC BY 3.0.",
+    "width": 1400,
+    "height": 936
+   }
+  },
+  {
+   "id": "live",
+   "title": "Writing while the song plays",
+   "paragraphs": [
+    "On November 14 the agents built a live version. It writes the level while the song is still playing and hears only about 12 seconds ahead. On eight new songs, each judged twice, it was chosen in 20 of 32 comparisons with a live version of the rules. That is a good start, though chance could explain it.",
+    "The model that hears the whole song first is still the better writer. It was preferred over the live one in 11 of 16."
+   ],
+   "takeaway": "Before making a model bigger, look at what it was taught and at what happens to its output."
+  },
+  {
+   "id": "not-shown",
+   "title": "What this doesn’t show",
+   "paragraphs": [
+    "No person has played these levels yet. The judges were AI agents looking at pictures, so they can see repetition, gaps and awkward jumps, but they can’t feel a swing. A play test with people is next.",
+    "Eight of the ten wins were “slightly” and two “clearly”, and no reviewer said either level matched the best games of this kind. It is five songs. If the two writers were equally good, a sweep of five would happen about 3 times in 100.",
+    "The winner is also a mix: a small model, inside hand-written limits, with a hand-written score choosing the draft. Which of the changes helped most wasn’t tested."
+   ]
+  }
+ ],
+ "basis": "From the saved training reports and blind reviews of November 12 to 14, 2026: the number of levels made and kept, the training time, each reviewer’s choice, and the pictures the reviewers saw.",
+ "limitations": "The game is mine and isn’t released. AI agents did the building, the training and the judging. The numbers are from five songs in the final test and eight in the live one.",
+ "related": [
+  {
+   "label": "Tuning a game with AI playtesters",
+   "href": "/writing/tuning-a-game-with-ai-playtesters"
+  },
+  {
+   "label": "When the metric says yes",
+   "href": "/writing/when-the-metric-says-yes"
+  },
+  {
+   "label": "The Lab",
+   "href": "/lab"
+  }
+ ]
+},
+{
+ "slug": "chatgpt-one-in-ten-to-seven",
+ "work": {
+  "start": "2026-10-26",
+  "end": "2026-11-16"
+ },
+ "type": "note",
+ "prepared": "2026-12-23",
+ "topics": [
+  "Products",
+  "Evals"
+ ],
+ "title": "ChatGPT went from 1 in 10 questions to 7 in two weeks",
+ "seoTitle": "ChatGPT Went From 1 in 10 Questions to 7",
+ "category": "Field note / AI search",
+ "summary": "How often AI answer engines bring up our app when nobody mentions its name, measured with the same ten questions in every round.",
+ "description": "In two weeks ChatGPT went from bringing up our space app in 1 of 10 general questions to 7 of 10. How we measured it, and the simple habits I’d keep.",
+ "lede": "On October 26 I asked ChatGPT ten questions a stranger might ask about space apps. It brought up Everdust, my own app, in one of them. Two weeks later it was seven. By November 16, asked for a black hole game on Android, it put us first in two tries out of three.",
+ "takeaway": "People ask an AI for an app the way they used to ask a search engine. You can measure whether yours comes up, with ten plain questions and the patience to ask them again.",
+ "facts": [
+  {
+   "label": "Period",
+   "value": "October 26 – November 16, 2026"
+  },
+  {
+   "label": "Questions",
+   "value": "10 general ones, the same every round"
+  },
+  {
+   "label": "Engines compared",
+   "value": "ChatGPT and Brave, three tries per question"
+  }
+ ],
+ "workflowLabel": "One round of asking",
+ "workflow": [
+  "Ask ten questions without the app’s name",
+  "Ask each one three times, logged out",
+  "Count what the majority says",
+  "Save every answer",
+  "Improve the site, then ask again"
+ ],
+ "findings": [
+  "ChatGPT brought up the app or its website in 1 of 10 general questions on October 26, 2 on November 2, 4 on November 6 and 7 on November 9.",
+  "For “black hole physics game for Android”, it listed the app first, first and third in three tries on November 16. A week earlier it was second, second and fourth.",
+  "Asked about Everdust by name, all eight engines knew what it was."
+ ],
+ "sections": [
+  {
+   "id": "asked",
+   "title": "What we asked",
+   "paragraphs": [
+    "We wrote ten questions that a stranger might ask, without the app’s name in them. “Galaxy simulator app.” “Black hole physics game for Android.” “Best space apps for Apple Vision Pro.” We put the same ten to several engines, along with four questions that did use the name.",
+    "ChatGPT and Brave were asked three times per question, logged out, and the majority counted. The other engines were asked once per question in each round. So ChatGPT and Brave are the two I trust to compare over time."
+   ]
+  },
+  {
+   "id": "rise",
+   "title": "One, two, four, seven",
+   "paragraphs": [
+    "ChatGPT’s count rose in every round. An answer counts if it names the app or uses our site as a source."
+   ],
+   "image": {
+    "src": "/media/writing/chatgpt-one-in-ten-to-seven/counts.svg",
+    "alt": "Line chart from 26 October to 9 November. ChatGPT rises from 1 to 2 to 4 to 7 of ten questions. Brave stays at 2 of ten.",
+    "caption": "The same ten questions in four rounds.",
+    "width": 480,
+    "height": 330
+   },
+   "after": [
+    "Six of the seven answers listed the app by name. The seventh used our website as a source and recommended other apps, and I’ll come back to that one.",
+    "Brave stayed at 2 throughout. On November 9, Gemini and Claude brought us up in none of the ten. So this is a ChatGPT story so far, and there is room to grow in the others."
+   ]
+  },
+  {
+   "id": "honest",
+   "title": "Honest guides get read",
+   "paragraphs": [
+    "In those weeks we added pages, improved our guides and released new versions of the app. The guides compare apps, including other people’s, and say plainly which one is ours.",
+    "ChatGPT reads them. Asked for an alternative to a well-known simulator where you place every planet yourself, it used our guide as a source and recommended five other apps. They were the first five in our own list, with the top two swapped.",
+    "That is fair. Our guide says our app has ready-made worlds rather than a sandbox where you place every object. For the black hole question, where the app does fit, it came out first. An assistant that trusts your page to say who should pick something else may also trust it when you are the right pick."
+   ]
+  },
+  {
+   "id": "news",
+   "title": "A press release is a short visit",
+   "paragraphs": [
+    "On November 12 we sent out a paid press release about the night sky feature. Within about five hours, three answers that hadn’t named us before did, and all three cited the release or a copy of it.",
+    "Four days later one of the three still named us. It is a small sample, but I’d put the effort into pages that stay."
+   ]
+  },
+  {
+   "id": "again",
+   "title": "What I would do again",
+   "paragraphs": [
+    "The method is simple, and it works for any product."
+   ],
+   "bullets": [
+    "Write ten questions a stranger would ask, without your product’s name.",
+    "Ask the same words every time, more than once, logged out.",
+    "Save every answer. Our own summary once said “first in all three tries”. The saved answers said first, first and third.",
+    "Write for the question, and say who your product is not for."
+   ],
+   "takeaway": "The better question than “how do we rank higher in that answer?” is “do we belong in it?”"
+  },
+  {
+   "id": "not-shown",
+   "title": "What this doesn’t show",
+   "paragraphs": [
+    "It doesn’t show what worked. The site and the app changed all through these weeks, ChatGPT may have changed too, and there was no second site left alone for comparison. I have a before and an after, and no cause.",
+    "We asked while logged out, and people who are logged in may see different answers. Being named also isn’t the same as being chosen."
+   ]
+  }
+ ],
+ "basis": "From the saved answers of six rounds between October 26 and November 16, 2026, collected by AI agents. The chart uses the four rounds in which all ten general questions were asked of ChatGPT and Brave.",
+ "limitations": "This is about marketing my own product. The counts come from ten questions and two engines asked three times each. Other engines were asked once per question.",
+ "related": [
+  {
+   "label": "Everdust: live physics worlds that move with your music",
+   "href": "/work/everdust"
+  },
+  {
+   "label": "AI testers with fresh eyes: from 12 touches to 4",
+   "href": "/writing/ai-testers-with-fresh-eyes"
+  },
+  {
+   "label": "When the metric says yes",
+   "href": "/writing/when-the-metric-says-yes"
+  }
+ ]
+},
+{
+ "slug": "eleven-digits-in-one-night",
+ "work": {
+  "start": "2026-10-25",
+  "end": "2026-10-26"
+ },
+ "type": "note",
+ "prepared": "2026-12-23",
+ "topics": [
+  "Lab"
+ ],
+ "title": "We matched a published fluid solution to 11 digits in one night",
+ "seoTitle": "A Published Fluid Solution, Matched to 11 Digits",
+ "category": "Field note / Numerical maths",
+ "summary": "Two solutions from a 2025 paper on how smooth flows can sharpen to a point, found again overnight with a method that is more than 300 years old.",
+ "description": "In one night, AI agents and Newton’s method found two published solutions of a simplified fluid equation again: one to 11 digits, the other to at least 8.",
+ "lede": "In one night, AI agents working for me found two published solutions of a simplified fluid equation again. One matched to 11 digits and the other to at least 8. The tool was Newton’s method, which is more than 300 years old.",
+ "takeaway": "If you already know roughly where an answer is, try the old method first. It gets there fast, and it tells you how far off you still are.",
+ "facts": [
+  {
+   "label": "Period",
+   "value": "The night of October 25 – 26, 2026"
+  },
+  {
+   "label": "Method",
+   "value": "Newton’s method, checked on a second grid"
+  },
+  {
+   "label": "Compared with",
+   "value": "Wang and colleagues, 2025"
+  }
+ ],
+ "workflowLabel": "How the night went",
+ "workflow": [
+  "Start from a rough guess",
+  "Measure how badly it fails the equation",
+  "Use the slope to make a better guess",
+  "Repeat until the digits stop changing",
+  "Check on a different grid"
+ ],
+ "findings": [
+  "The stable solution’s rate came out as 1.180777662898. The published value is 1.1807776628998.",
+  "The first unstable solution matched to at least 8 digits, and turned up by accident on a finer grid.",
+  "The matching numbers were in the log within an hour of starting."
+ ],
+ "sections": [
+  {
+   "id": "curve",
+   "title": "A curve that sharpens to a point",
+   "paragraphs": [
+    "A big open question about fluids is whether a smooth flow can tear itself. Can some quantity grow without limit in a finite time, starting from something perfectly calm and smooth?",
+    "That is very hard to answer for real fluids, so mathematicians also study toy equations. This one lives on a line. A curve is pushed along by a wind, and the wind is computed from the curve itself. For some starting shapes, the curve sharpens into a point in a finite time."
+   ],
+   "image": {
+    "src": "/media/writing/eleven-digits-in-one-night/closing-in.svg",
+    "alt": "Line drawing of a valley-shaped curve at four moments. Its rounded bottom narrows into a sharp point.",
+    "caption": "The stable solution, drawn from our own numbers. The bottom of the valley keeps its shape while it shrinks.",
+    "width": 480,
+    "height": 340
+   }
+  },
+  {
+   "id": "pencil",
+   "title": "Stable, and balanced like a pencil",
+   "paragraphs": [
+    "The special solutions are the ones that keep their shape as they shrink. Each comes with one number, its rate, which says how fast it closes in. Find the shape and the rate together and you have the solution.",
+    "Some are stable: nudge them and they come back, so an ordinary simulation will find them. Others are like a pencil balanced on its tip. A simulation falls off, so you have to look for them directly.",
+    "A 2025 paper by Yongji Wang and colleagues did that for several equations, with neural networks and a high-precision optimizer. I wanted to see whether we could find two of their numbers ourselves."
+   ],
+   "links": [
+    {
+     "label": "Discovery of Unstable Singularities (arXiv)",
+     "href": "https://arxiv.org/abs/2509.14185"
+    }
+   ]
+  },
+  {
+   "id": "digits",
+   "title": "Eleven digits",
+   "paragraphs": [
+    "Newton’s method starts with a guess, measures how badly it fails the equation, and uses the slope of that error to make a better one. When it works, each round roughly doubles the number of correct digits."
+   ],
+   "table": {
+    "caption": "Our rates next to the published ones",
+    "headers": [
+     "Solution",
+     "Our rate",
+     "Published rate",
+     "Match"
+    ],
+    "rows": [
+     [
+      "Stable",
+      "1.180777662898",
+      "1.1807776628998",
+      "11 to 12 digits"
+     ],
+     [
+      "First unstable",
+      "0.6057337011590",
+      "0.6057337012032",
+      "8 to 10 digits"
+     ]
+    ]
+   },
+   "after": [
+    "The second one was a gift. With the line divided into 96 points, the starting guess settled on the stable solution. With 160 points, the very same guess slid away and settled on the unstable one.",
+    "To check, the agents solved each problem again on a different grid and measured the error at 20,000 places in between. They also counted the ways each solution can fall over. The stable one had none and the unstable one had exactly one, as its name promises."
+   ]
+  },
+  {
+   "id": "networks",
+   "title": "Where the neural networks stand",
+   "paragraphs": [
+    "We also gave neural networks about two hours, along four routes, and none of them found the two rates. That isn’t a verdict on the method. The published team used far longer runs and more careful setups, and the neural route is meant for the case where nobody knows the answer yet.",
+    "We had a good starting guess because the paper had already been written. Someone had to find these numbers first."
+   ]
+  },
+  {
+   "id": "keep",
+   "title": "What I keep from it",
+   "paragraphs": [
+    "A small error is not the same as a solution. Two of our networks had small errors and nonsense answers, and they looked fine until we checked the rate they had found.",
+    "A check is worth more when it can be run again. The code was run once more to draw the picture above, and the stable rate came out the same, digit for digit."
+   ],
+   "takeaway": "Known target, one night: the boring method first."
+  },
+  {
+   "id": "not-shown",
+   "title": "What this doesn’t show",
+   "paragraphs": [
+    "This is a check of published numbers and not a new result about fluids. We knew the answers and started close to the first one.",
+    "It also covers only two of them. The paper’s third, even less stable solution didn’t come out, and neither did a profile from another paper for equations closer to a real fluid."
+   ]
+  }
+ ],
+ "basis": "From the run logs of October 25 and 26, 2026, and the published values in arXiv 2509.14185. The stable solution was computed again in December 2026 for the figure, with the same result.",
+ "limitations": "A check of two known values for a simplified equation on a line. AI agents wrote the code and did the runs under my direction. It is not peer reviewed and says nothing about real fluids.",
+ "related": [
+  {
+   "label": "A flow that looked ready to blow up stops at a finite peak",
+   "href": "/papers/navier-stokes-finite-peak"
+  },
+  {
+   "label": "Chaos with nothing to orbit",
+   "href": "/writing/chaos-with-nothing-to-orbit"
+  },
+  {
+   "label": "The Lab",
+   "href": "/lab"
+  }
+ ]
 }
 ];
+
+/** When the page was written. The first six notes and two projects went up together on 5 September 2026. */
+export const written = (e: Editorial) => e.prepared ?? '2026-09-05';
+/** When its facts last changed. */
+export const modified = (e: Editorial) => [e.updated, written(e)].filter(Boolean).sort().at(-1) as string;
+/** The date readers see on a post, and the order of the blog: the day the work ended. The day it was put online stays
+ *  in the structured data and the feed (`written`). */
+export const workDate = (e: Editorial) => e.work?.end ?? written(e);
+export const byWork = (a: Editorial, b: Editorial) =>
+  workDate(b).localeCompare(workDate(a)) || written(b).localeCompare(written(a)) || a.title.localeCompare(b.title);
+
+/** The single most surprising measured result per post, for lists. Falls back to the summary. */
+const topFinding: Record<string, string> = {
+  'agents-with-their-own-browsers': 'Four headless browsers start in 1.4 seconds and none shows on my screen. On the busiest day an average of 36 agents worked side by side.',
+  'ai-testers-with-fresh-eyes': 'In two rounds with fresh AI testers, a new user’s first flight into a nebula went from 12 touches to 4.',
+  'tiny-model-beats-hand-written-rules': 'A 1.25 MB model won ten of ten blind comparisons, a day after a model of the same size had lost all six.',
+  'chatgpt-one-in-ten-to-seven': 'ChatGPT brought up our app in 1 of 10 general questions on October 26 and in 7 of 10 on November 9.',
+  'eleven-digits-in-one-night': 'Newton’s method, more than 300 years old, matched a published fluid solution to 11 digits overnight.',
+  'tuning-autotalent': 'Guessed company filters were removing the best candidates: filtered searches qualified about 2 percent, unfiltered ones 18 percent.',
+  'testing-a-vr-game': 'Every build passed its bots (40 of 40 feature checks, 0 stuck), and about 30 of the 30 issues found in the headset had escaped every eval.',
+  'autoresearch-at-home': 'Two small models searching together marked their answer verified on 40 of 40 maths problems; 16 of those answers were wrong.',
+  'running-a-team-of-ai-agents': 'One request from my phone at 1:03 pm became three finished 4K films, four interactive pages and a tested native port before midnight.',
+  'when-the-metric-says-yes': 'A nebula look-dev scored 0.74 on shape overlap with the photo and still looked like a sock puppet.',
+  'one-sim-seven-platforms': 'Four interactive nebulas went from WebGL to native Metal and Swift in 81 minutes, with zero invalid particles in the tests.',
+  'tuning-a-game-with-ai-playtesters': 'AI testers called the auto-locking throw the best design in the game; a noisy bot and my first headset play found it too easy.',
+  'create-constrained-generation': 'All 20 games generated in the eval were proven winnable and losable before anyone played them, at $0.29 median each.',
+  'watching-a-language-model-think': 'A 3-D map of a model’s vocabulary kept 43% of each word’s true neighbours, and raw attention’s favourite word was never the one that mattered.',
+  'chaos-with-nothing-to-orbit': 'A 7-term strange attractor with no fixed points at all, and an earlier “discovery” we had to retract.',
+  'private-local-ai-assistant': 'The earlier build passed hundreds of unit tests while its Tor mode fetched pages from the real IP address.',
+  'refusal-ablation-measured': 'Leaving the token embedding unedited kept the coding suite at 489/500; the original recipe’s embedding edit dropped it to 400/500.',
+  'finding-song-starts-in-dj-mixes': 'Median song-start error was 3 seconds on hardstyle but 39 seconds on peak-time house, against DJ-published timestamps.',
+  'ambient-clinical-documentation-open-weights': 'A LoRA fine-tune lifted ROUGE-L by 8.6 points while speaker misattributions doubled to tripled.',
+  'local-model-performance-engineering': 'Direct cross-GPU copies mismatched in all 20 recorded trials while the driver reported peer access as available.',
+  'local-agent-evaluations': 'The same final answer scored 17/100, then 97/100 after the extractor was fixed; the model hadn’t changed.',
+  'evaluating-agentic-video': 'All 59 clips passed basic integrity checks, yet 26 were flagged for extraneous speech and 13 for prompt echo.',
+  'creative-ai-tools-autoresearch': 'An early audio-quality heuristic didn’t distinguish an improvement listening made apparent; the evaluator itself needed evaluation.',
+};
+export const finding = (e: Editorial) => topFinding[e.slug] ?? e.summary ?? e.description;

@@ -12,7 +12,7 @@ export default function Toc({ items, label = 'On this page' }: { items: { id: st
     return () => io.disconnect();
   }, [items]);
   return <nav className="toc" aria-label={label}>
-    <p className="eyebrow">{label}</p>
+    <p className="label-line">{label}</p>
     <ol>{items.map(i => <li key={i.id}><a href={'#' + i.id} className={on === i.id ? 'on' : undefined} aria-current={on === i.id ? 'location' : undefined}>{i.title}</a></li>)}</ol>
   </nav>;
 }

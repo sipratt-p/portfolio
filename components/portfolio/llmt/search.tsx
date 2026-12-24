@@ -69,7 +69,7 @@ function Tree({ t, models }: { t: T; models: Data['models'] }) {
   const s = sel !== null ? L.byId.get(sel)! : null;
   const counts = { A: t.nodes.filter(n => n.m === 'A').length, B: t.nodes.filter(n => n.m === 'B').length, pr: t.nodes.filter(n => n.s === 'p').length, fin: t.nodes.filter(n => n.s === 't').length };
   return <div className="st">
-    <p className="small st-q"><span className="eyebrow">Problem #{t.id}</span> {t.q} <strong>Truth: {fmt(t.gold)}.</strong> Search answered <strong>{fmt(t.answer)}</strong> ({t.correct ? 'right' : 'wrong'}).</p>
+    <p className="small st-q"><span className="label-line">Problem #{t.id}</span> {t.q} <strong>Truth: {fmt(t.gold)}.</strong> Search answered <strong>{fmt(t.answer)}</strong> ({t.correct ? 'right' : 'wrong'}).</p>
     <div className="st-svg" ref={wref}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Search tree for problem ${t.id}: ${t.nodes.length - 1} steps over ${L.maxD} waves, ${counts.pr} pruned, ${counts.fin} finished. The chosen path is highlighted.`}>
         {Array.from({ length: L.maxD + 1 }, (_, dd) => <text key={dd} className="axis" x={X(dd)} y={H - 8} textAnchor="middle">{dd === 0 ? 'start' : `step ${dd}`}</text>)}
@@ -87,13 +87,13 @@ function Tree({ t, models }: { t: T; models: Data['models'] }) {
       <span><i className="lg-line faint"/>pruned ({counts.pr})</span>
     </div>
     <div className="st-path">
-      <p className="eyebrow">The chosen path, step by step (tap any dot in the tree to read it)</p>
+      <p className="label-line">The chosen path, step by step (tap any dot in the tree to read it)</p>
       <ol>{gold.filter(n => n.p >= 0).map(n => <li key={n.i}><button type="button" onClick={() => setSel(n.i)} className={sel === n.i ? 'on' : ''}>
         <i className={`lg-dot ${n.m === 'A' ? 's1' : 's2'}`}/><span>{n.x}</span><span className="tiny">{n.m === 'A' ? '1.7B' : '4B'}</span></button></li>)}</ol>
     </div>
     {s && <div className="st-sel small" aria-live="polite"><strong>{s.m === 'A' ? models.A : models.B}</strong> · {STATUS[s.s] ?? s.s} · step score {s.sc.toFixed(2)} · other model’s yes/no check {s.j.toFixed(2)}{s.ar === true ? ' · arithmetic checks out' : s.ar === false ? ' · arithmetic error caught' : ''}<br/>“{s.x}”</div>}
     <div className="st-tally">
-      <p className="eyebrow">What the look-ahead rollouts agreed on, wave by wave</p>
+      <p className="label-line">What the look-ahead rollouts agreed on, wave by wave</p>
       <ol>{t.tally.map(w => { const tot = Object.values(w.t).reduce((a, b) => a + b, 0); const top = Object.entries(w.t).sort((a, b) => b[1] - a[1]).slice(0, 3);
         return <li key={w.w}><span className="mono tiny">wave {w.w}</span>{top.map(([a, c]) => <span key={a} className={'st-chip' + (+a === t.gold ? ' right' : '')}>{fmt(+a)} <span className="mono">{pct(c / tot, 0)}</span></span>)}</li>; })}</ol>
       <p className="tiny">Outlined chip: the true answer. The search never sees the truth; it was checked afterwards.</p>
@@ -106,7 +106,7 @@ function View({ d }: { d: Data }) {
   return <div className="search">
     <Board d={d}/>
     <div className="llmt-controls st-ctl">
-      <p className="eyebrow">Inside one search</p>
+      <p className="label-line">Inside one search</p>
       <Segmented label="Problem" value={ti} onChange={setTi} options={[{ v: 0, label: '#177: right' }, { v: 1, label: '#259: confidently wrong' }]}/>
     </div>
     <Tree t={d.trees[ti]} models={d.models}/>
