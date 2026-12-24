@@ -75,7 +75,7 @@ export default function EditorialPage({ entry }: { entry: Editorial }) {
         <p className="meta byline"><a href="/about">Seth Pratt</a>
           {entry.work && <span>Work: <time dateTime={entry.work.end}>{workRange(entry)}</time></span>}
           <span>Written <time dateTime={date}>{longDate(date)}</time></span>
-          {entry.updated && <span>Updated <time dateTime={entry.updated}>{longDate(entry.updated)}</time></span>}
+          {entry.updated && entry.updated > date && <span>Updated <time dateTime={entry.updated}>{longDate(entry.updated)}</time></span>}
           <span>{readMinutes(entry)} min read</span></p>
       </PageHead>
 

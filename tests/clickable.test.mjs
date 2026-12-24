@@ -105,6 +105,7 @@ test('Built pages: every card, tile and row is one link stretched over its whole
   assert.equal(count('papers', /class="whole"/g), 5);
   assert.equal(count('writing', /class="whole"/g), notes.length);
   const css = read('app/globals.css');
+  assert(!/\.ever \.txt\{[^}]*position/.test(css), 'the text box would keep the Everdust link to itself');
   assert(/\.whole::after\{content:"";position:absolute;inset:0/.test(css));
   for (const c of ['feature', 'recs > li', 'top-post', 'posts li', 'ever,.deco', 'apps li', 'all li']) assert(new RegExp(`\\.${c.replace(/[.]/g, '\\.')}\\{[^}]*position:relative`).test(css), c);
 });

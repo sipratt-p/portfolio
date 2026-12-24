@@ -248,9 +248,9 @@ export const papers: Paper[] = [
       ] },
     ],
     limits: [
-      'That everything runs at once. The scripts are the ones that made the papers’ numbers, but they have not been run again from the unpacked archive, so a path may need a manual fix.',
-      'More than the papers claim. It is numerical evidence only: no blow-up, and no proof that there is none.',
-      'The papers’ own text is not CC BY. The annotated manuscript sources in the record are copyright the author.',
+      'That every script runs as it is. They are the ones that made the papers’ numbers, but they have not been run again from the unpacked archive, so a path may need a manual fix.',
+      'More than the papers claim. The data is numerical evidence: it shows no blow-up, and it doesn’t prove that there is none.',
+      'That everything is CC BY. The annotated manuscript sources in the record are copyright the author, all rights reserved.',
     ],
     bibKey: 'pratt2026nsdata',
     keywords: ['Navier-Stokes equations', 'vorticity growth', 'simulation data'],
@@ -292,5 +292,5 @@ export function bibtex(p: Paper) {
     ['year', `{${p.date.slice(0, 4)}}`], ['month', MONTHS[Number(p.date.slice(5, 7)) - 1]], ['version', `{${p.version}}`],
     ['doi', `{${p.doi}}`], ['url', `{${doiUrl(p)}}`], ['note', `{${p.kind === 'Dataset' ? 'Dataset' : p.kind + ', not peer reviewed'}}`],
   ];
-  return `@${type}{${p.bibKey},\n${rows.map(([k, v]) => `  ${k.padEnd(12)}= ${v}`).join(',\n')}\n}`;
+  return `@${type}{${p.bibKey},\n${rows.map(([k, v]) => `  ${k.padEnd(13)}= ${v}`).join(',\n')}\n}`;
 }

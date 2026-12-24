@@ -25,7 +25,6 @@ export default function Lab() {
             <p>A particle universe simulator and space science games, out now on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android and Meta Quest, where every world is a live simulation that moves with music.</p>
             <div className="card-row">
               <SmartLink className="btn btn-sm above" href={EVERDUST}>everdust.ai</SmartLink>
-              <span className="tiny">Live on Apple Vision Pro and Google Play</span>
             </div>
           </div>
         </article>

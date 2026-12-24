@@ -63,7 +63,7 @@ test('Every record says what it does not show; no journal is named; the withheld
 
 test('BibTeX entries are plain ASCII with the DOI', () => {
   for (const p of papers) {
-    const b = bibtex(p); assert(/^@(techreport|misc)\{pratt2026[a-z]+,\n/.test(b), b); assert(b.includes(`doi         = {${p.doi}}`), b);
+    const b = bibtex(p); assert(/^@(techreport|misc)\{pratt2026[a-z]+,\n/.test(b), b); assert(b.includes(`doi          = {${p.doi}}`), b);
     assert(/^[\x20-\x7e\n]+$/.test(b), `${p.slug}: ${b.match(/[^\x20-\x7e\n]/)?.[0]}`);
     assert.equal((b.match(/\{/g) || []).length, (b.match(/\}/g) || []).length);
   }

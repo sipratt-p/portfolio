@@ -169,9 +169,9 @@ html.dark .hero{color:#fff;background:#0a0e1f}
 
 .make{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px}
 .ever,.deco{position:relative;border-radius:var(--r);overflow:hidden;min-height:520px;display:flex;flex-direction:column}
-.ever{background:#0b0710;color:#fff}
-.ever img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.ever .txt{margin-top:auto;position:relative;background:#0b0710;padding:26px clamp(24px,3vw,40px) 34px}
+.ever{background:#0b0710;color:#fff;isolation:isolate}
+.ever img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.ever .txt{margin-top:auto;background:#0b0710;padding:26px clamp(24px,3vw,40px) 34px}
 .deco{background:var(--c3);color:#fff;padding:clamp(24px,3vw,40px)}
 .make .mk{font-size:var(--h-card);margin-bottom:12px}
 .make .mk a{color:#fff;text-decoration:none}
@@ -462,7 +462,7 @@ table.data.textual :is(th,td){text-align:left}
 .card-body p.label{font-size:var(--fs-ui)}
 .label .t{display:block;color:var(--ink);font-weight:700;font-size:var(--fs-md);text-decoration:none}
 .card:hover .label a.t,.more-row:hover .label a.t,.hero-fig:hover .label a.t{text-decoration:underline;text-decoration-thickness:3px}
-.label .ty::after{content:". "}
+.label .ty::after{content:": "}
 .status,.card-body p.status{font:400 var(--fs-xs)/1.45 var(--sans);color:var(--muted)}
 .everdust{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--surface)}
 .everdust .media{aspect-ratio:auto;min-height:340px;height:100%}
