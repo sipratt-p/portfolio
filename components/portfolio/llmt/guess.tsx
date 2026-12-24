@@ -62,10 +62,10 @@ function Game({ d }: { d: Data }) {
     {done && <div className="guess-after">
       <p className="guess-note">{note}</p>
       <div className="guess-top8" aria-label="The model's eight most likely next tokens">
-        <p className="eyebrow">Its eight most likely next tokens</p>
+        <p className="label-line">Its eight most likely next tokens</p>
         <ol>{r.top.map(([t, p]) => <li key={t}><Tok t={t}/><span className="guess-bar thin" aria-hidden="true"><span style={{ width: `${Math.max(1, (p / r.top[0][1]) * 100)}%` }}/></span><span className="mono small">{pct(p)}</span></li>)}</ol>
       </div>
-      <button type="button" className="llmt-btn" onClick={next}>{i + 1 === rounds.length ? 'Play again' : 'Next prompt'} <span aria-hidden="true">→</span></button>
+      <button type="button" className="llmt-btn" onClick={next}>{i + 1 === rounds.length ? 'Play again' : 'Next prompt'}</button>
     </div>}
   </div>;
 }

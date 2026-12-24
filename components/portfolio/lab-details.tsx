@@ -83,11 +83,11 @@ export default function LabDetails({ series, pieces }: { series: string; pieces:
       <div className="detail-scroll">
         {p.image && <PreviewMedia key={p.id} className="detail-media" image={p.image} alt={p.alt ?? p.title} loop={p.loop} loopSeconds={p.loopSeconds} sizes="(max-width: 960px) 100vw, 920px" hover={false} eager/>}
         <div className={'detail-body' + (p.image ? '' : ' text-only')}>
-          <p className="kicker">{series}</p>
+          <p className="label-line">{series}</p>
           <h2 className="h2" id="lab-detail-h">{p.title}</h2>
-          <p className="label detail-label"><span className="ty">{p.type}</span>&nbsp;<span className="sep" aria-hidden="true">—</span> {p.fact}</p>
-          {p.about && <p className="body detail-about">{p.about}</p>}
-          {p.note && <p className="detail-note"><span className="eyebrow">Honest note</span>{p.note}</p>}
+          <p className="label detail-label"><span className="ty">{p.type}</span> {p.fact}</p>
+          {p.about && <p className="detail-about">{p.about}</p>}
+          {p.note && <p className="detail-note"><span className="label-line">Honest note</span>{p.note}</p>}
           {p.status && <p className="status">{p.status}</p>}
           {links.length > 0 && <div className="detail-links">{links.map(l => <SmartLink key={l.href} className="btn btn-sm btn-secondary" href={l.href}>{l.label}</SmartLink>)}</div>}
         </div>

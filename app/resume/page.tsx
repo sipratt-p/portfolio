@@ -1,7 +1,8 @@
 import { pageMetadata } from '@/lib/seo';
 import SmartLink from '@/components/portfolio/smart-link';
 import { career } from '@/lib/portfolio';
-import { EMAIL, LINKEDIN, GITHUB } from '@/lib/site';
+import PageHead from '@/components/portfolio/page-head';
+import { EMAIL, LINKEDIN, GITHUB, ORCID } from '@/lib/site';
 
 export const metadata = pageMetadata('/resume', 'Résumé', 'Résumé of Seth Pratt, Applied AI Product Leader: product at NVIDIA, Lyft, Intuit, Meta and Visa, and independent work on AI evaluation, agents and inference.');
 
@@ -18,19 +19,17 @@ const independent = [
 
 export default function Resume() {
   return <main id="main">
-    <header className="wrap page-head rise">
-      <p className="eyebrow lined">Résumé</p>
-      <h1 className="h1-page" style={{ marginTop: 16 }}>Seth Pratt</h1>
-      <p className="lead">Applied AI Product Leader · San Francisco · <a className="inline-link" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+    <PageHead title="Seth Pratt" sub={<>Applied AI Product Leader, San Francisco. <a href={`mailto:${EMAIL}`}>{EMAIL}</a></>}>
       <div className="actions" style={{ marginTop: 24 }}>
         <SmartLink className="btn btn-sm btn-secondary" href={LINKEDIN}>LinkedIn</SmartLink>
         <SmartLink className="btn btn-sm btn-secondary" href={GITHUB}>GitHub</SmartLink>
+        <SmartLink className="btn btn-sm btn-secondary" href={ORCID}>ORCID</SmartLink>
       </div>
-    </header>
-    <section className="wrap" style={{ paddingBottom: 'var(--section)' }}>
+    </PageHead>
+    <section className="wrap" style={{ paddingBottom: 100 }}>
       <div className="resume-grid">
         <h2>Summary</h2>
-        <div className="prose"><p>Applied AI product leader, currently on NVIDIA’s GenAI platform, with a decade of product work at NVIDIA, Lyft, Intuit, Meta and Visa. Outside work I build and measure AI systems: benchmarks for clinical scribes and coding agents, small verifier models trained on planted-error synthetic data, large open models served on workstation GPUs, and a small studio of AI agents across five machines.</p></div>
+        <div><p>Applied AI product leader, currently on NVIDIA’s GenAI platform, with a decade of product work at NVIDIA, Lyft, Intuit, Meta and Visa. Outside work I build and measure AI systems: benchmarks for clinical scribes and coding agents, small verifier models trained on planted-error synthetic data, large open models served on workstation GPUs, and a small studio of AI agents across five machines.</p></div>
       </div>
       <div className="resume-grid">
         <h2>Experience</h2>
@@ -43,17 +42,17 @@ export default function Resume() {
       <div className="resume-grid">
         <h2>Independent work</h2>
         <div>{independent.map(i => <div className="job" key={i.t}>
-          <div className="job-top"><h3><a className="inline-link" href={i.href}>{i.t}</a></h3></div>
+          <div className="job-top"><h3><a href={i.href}>{i.t}</a></h3></div>
           <p className="d">{i.d}</p>
         </div>)}</div>
       </div>
       <div className="resume-grid">
         <h2>Tools</h2>
-        <div className="prose"><p>Evaluation: golden sets, LLM judges, claim-level verification, injected-error tests, paired bootstrap. Synthetic data and training: planted-error generators with exact labels, held-out splits by document or seed, encoder and vision-language fine-tunes. Models and serving: vLLM, MLX, NVFP4/FP8, LoRA, speculative decoding. Speech and video: Whisper, diarization, SyncNet, LTX, H3. Agents: Claude Code fleets, MCP. Simulation: CUDA, WebGL/WebXR, Metal.</p></div>
+        <div><p>Evaluation: golden sets, LLM judges, claim-level verification, injected-error tests, paired bootstrap. Synthetic data and training: planted-error generators with exact labels, held-out splits by document or seed, encoder and vision-language fine-tunes. Models and serving: vLLM, MLX, NVFP4/FP8, LoRA, speculative decoding. Speech and video: Whisper, diarization, SyncNet, LTX, H3. Agents: Claude Code fleets, MCP. Simulation: CUDA, WebGL/WebXR, Metal.</p></div>
       </div>
       <div className="resume-grid">
         <h2>Education</h2>
-        <div className="prose"><p>University of California, Berkeley</p></div>
+        <div><p>University of California, Berkeley</p></div>
       </div>
     </section>
   </main>;

@@ -34,12 +34,12 @@ export type Editorial = {
   heroLoop?: LoopMeta;
   sourceTitle?: string; disclosure?: string;
   prepared?: string; updated?: string;
-  /** When the underlying work happened (ISO dates). `end` is the sort and publication date; `label` overrides the displayed range. */
+  /** When the underlying work happened (ISO dates), shown next to the writing date. `label` overrides the displayed range. */
   work?: { start: string; end: string; label?: string };
   sections: Section[]; basis: string; limitations: string;
   related: ReadingLink[];
   /** The product a project page is about. `category` and `os` feed its JSON-LD (default: a web app in a browser). */
-  product?: { name: string; url: string; description: string; category?: string; os?: string };
+  product?: { name: string; url: string; description: string; category?: string; os?: string; id?: string; free?: boolean; sameAs?: string[] };
   /** "What I found": 3–5 measured bullets shown before the body. */
   findings?: string[];
   /** Writing index filters. */
@@ -393,7 +393,8 @@ export const independentProjects: Editorial[] = [
     basis: 'Prepared October 20, 2026 from the live everdust.ai site, the Apps by Decosa page on decosa.ai, the field notes linked on this page, and the @everdustapp Instagram insights for the 21 reels posted October 13–18, pulled on October 20. Store status, worlds, games and stories updated December 23, 2026 from everdust.ai.',
     limitations: 'Everdust is my own product, so this page is not independent. Reel views are Instagram’s own counts for one week and are not installs or users. Eval numbers come from the field notes, each with its own scope.',
     related: [{ label: 'Decosa: AI tools that do one job and show their work', href: '/work/decosa' }, { label: 'One sim, seven platforms: porting with agents and tests', href: '/writing/one-sim-seven-platforms' }, { label: 'The Lab: physics, lifeforms and live worlds', href: '/lab' }],
-    product: { name: 'Everdust', url: 'https://everdust.ai', description: 'Free to download on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android and Meta Quest, or try the live worlds in your browser.', category: 'GameApplication', os: 'iOS, iPadOS, macOS, tvOS, visionOS, Android, Meta Quest' }
+    product: { name: 'Everdust', url: 'https://everdust.ai', description: 'Free to download on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android and Meta Quest, or try the live worlds in your browser.', category: 'GameApplication', os: 'iOS, iPadOS, macOS, tvOS, visionOS, Android, Meta Quest',
+      id: '/#app', free: true, sameAs: ['https://www.wikidata.org/wiki/Q141846721', 'https://apps.apple.com/us/app/everdust-space-science-games/id6818004038'] }
   }
 ];
 
@@ -3228,3 +3229,34 @@ export const notes: Editorial[] = [
  ]
 }
 ];
+
+/** When the page was written. The first six notes and two projects went up together on 5 September 2026. */
+export const written = (e: Editorial) => e.prepared ?? '2026-09-05';
+/** When its facts last changed. */
+export const modified = (e: Editorial) => [e.updated, written(e)].filter(Boolean).sort().at(-1) as string;
+/** Newest writing first; the more recent work first among pages written on the same day. */
+export const byWritten = (a: Editorial, b: Editorial) =>
+  written(b).localeCompare(written(a)) || (b.work?.end ?? '').localeCompare(a.work?.end ?? '') || a.title.localeCompare(b.title);
+
+/** The single most surprising measured result per post, for lists. Falls back to the summary. */
+const topFinding: Record<string, string> = {
+  'tuning-autotalent': 'Guessed company filters were removing the best candidates: filtered searches qualified about 2 percent, unfiltered ones 18 percent.',
+  'testing-a-vr-game': 'Every build passed its bots (40 of 40 feature checks, 0 stuck), and about 30 of the 30 issues found in the headset had escaped every eval.',
+  'autoresearch-at-home': 'Two small models searching together marked their answer verified on 40 of 40 maths problems; 16 of those answers were wrong.',
+  'running-a-team-of-ai-agents': 'One weekly usage limit stopped 18 agents at once; across 21 days, quota ran out before compute or ideas did.',
+  'when-the-metric-says-yes': 'A nebula look-dev scored 0.74 on shape overlap with the photo and still looked like a sock puppet.',
+  'one-sim-seven-platforms': 'Four interactive nebulas went from WebGL to native Metal and Swift in 81 minutes, with zero invalid particles in the tests.',
+  'tuning-a-game-with-ai-playtesters': 'AI testers called the auto-locking throw the best design in the game; a noisy bot and my first headset play found it too easy.',
+  'create-constrained-generation': 'All 20 games generated in the eval were proven winnable and losable before anyone played them, at $0.29 median each.',
+  'watching-a-language-model-think': 'A 3-D map of a model’s vocabulary kept 43% of each word’s true neighbours, and raw attention’s favourite word was never the one that mattered.',
+  'chaos-with-nothing-to-orbit': 'A 7-term strange attractor with no fixed points at all, and an earlier “discovery” we had to retract.',
+  'private-local-ai-assistant': 'The earlier build passed hundreds of unit tests while its Tor mode fetched pages from the real IP address.',
+  'refusal-ablation-measured': 'Leaving the token embedding unedited kept the coding suite at 489/500; the original recipe’s embedding edit dropped it to 400/500.',
+  'finding-song-starts-in-dj-mixes': 'Median song-start error was 3 seconds on hardstyle but 39 seconds on peak-time house, against DJ-published timestamps.',
+  'ambient-clinical-documentation-open-weights': 'A LoRA fine-tune lifted ROUGE-L by 8.6 points while speaker misattributions doubled to tripled.',
+  'local-model-performance-engineering': 'Direct cross-GPU copies mismatched in all 20 recorded trials while the driver reported peer access as available.',
+  'local-agent-evaluations': 'The same final answer scored 17/100, then 97/100 after the extractor was fixed; the model hadn’t changed.',
+  'evaluating-agentic-video': 'All 59 clips passed basic integrity checks, yet 26 were flagged for extraneous speech and 13 for prompt echo.',
+  'creative-ai-tools-autoresearch': 'An early audio-quality heuristic didn’t distinguish an improvement listening made apparent; the evaluator itself needed evaluation.',
+};
+export const finding = (e: Editorial) => topFinding[e.slug] ?? e.summary ?? e.description;

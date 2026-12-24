@@ -251,9 +251,9 @@ function Lists({ m, A, keptL, lost, imp }: { m: Meta; A: Anchor; keptL: number[]
   return <div className="map-score">
     <p className="map-big"><strong>{A.kept} of 15</strong> true neighbours of “{tokText(A.w)}” are also among its 15 nearest points on the map.</p>
     <div className="map-lists">
-      <div><p className="eyebrow">Kept on the map ({keptL.length})</p><p className="tok-list">{keptL.map(t => <span key={t} className="tk s1"><Tok t={m.labels[t]}/></span>)}</p></div>
-      <div><p className="eyebrow">Lost: elsewhere on the map ({lost.length})</p><p className="tok-list">{lost.map(t => <span key={t} className="tk s2"><Tok t={m.labels[t]}/></span>)}</p></div>
-      <div><p className="eyebrow">On the map, not true neighbours ({imp.length})</p><p className="tok-list">{imp.map(t => <span key={t} className="tk s3"><Tok t={m.labels[t]}/></span>)}</p></div>
+      <div><p className="label-line">Kept on the map ({keptL.length})</p><p className="tok-list">{keptL.map(t => <span key={t} className="tk s1"><Tok t={m.labels[t]}/></span>)}</p></div>
+      <div><p className="label-line">Lost: elsewhere on the map ({lost.length})</p><p className="tok-list">{lost.map(t => <span key={t} className="tk s2"><Tok t={m.labels[t]}/></span>)}</p></div>
+      <div><p className="label-line">On the map, not true neighbours ({imp.length})</p><p className="tok-list">{imp.map(t => <span key={t} className="tk s3"><Tok t={m.labels[t]}/></span>)}</p></div>
     </div>
   </div>;
 }
@@ -267,7 +267,7 @@ function Map2D({ m, pts, sel, setSel }: { m: Meta; pts: Pts; sel: number; setSel
   useEffect(() => { const el = wrap.current; if (!el) return; const ro = new ResizeObserver(es => setW(Math.round(es[0].contentRect.width))); ro.observe(el); return () => ro.disconnect(); }, []);
   useEffect(() => {
     const c = cv.current; if (!c) return; const dpr = Math.min(window.devicePixelRatio || 1, 2); c.width = w * dpr; c.height = h * dpr;
-    const g = c.getContext('2d')!; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#05060a'; g.fillRect(0, 0, w, h);
+    const g = c.getContext('2d')!; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#090c18'; g.fillRect(0, 0, w, h);
     const cy = Math.cos(rot.yaw), sy = Math.sin(rot.yaw), cp = Math.cos(rot.pitch), sp = Math.sin(rot.pitch), sc = Math.min(w, h) * 0.46;
     const P = (i: number) => { const [x, y, z] = P3(pts, i); const x1 = cy * x - sy * z, z1 = sy * x + cy * z; return [w / 2 + x1 * sc, h / 2 - (cp * y - sp * z1) * sc]; };
     g.globalCompositeOperation = 'lighter';
