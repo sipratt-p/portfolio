@@ -34,7 +34,7 @@ export const caseStudies: CaseStudy[] = [
     findings: [
       'A one-epoch LoRA raised ROUGE-L by 8.6 points [7.2, 10.0] on 120 ACI-Bench encounters, while misattributions rose by 0.11 per note and follow-up recall fell from 97.4% to 92.9%.',
       'Across seven open speech recognizers, word error rate alone hid how many medical terms each one dropped. The best, MOSS-TD 0.9B, missed 8.4% of medical terms [7.1, 9.7] at a 10.3% word error rate.',
-      'An overnight search over 131 pipeline variants reported +4.2 on held-out visits. On the writer’s official weights the gain was +1.3 [−3.8, +6.2], and plan recall became a measurable loss.',
+      'An overnight search over 131 pipeline variants reported +4.2 on held-out visits. A rerun on an earlier release of the same writer gave +1.3 [−3.8, +6.2], and plan recall became a measurable loss.',
       'A claim-level verifier caught 98.7–99.6% of deliberately injected errors across three splits (2,764 claims), measured on synthetic corruptions only.',
     ],
     meta: [
@@ -74,8 +74,9 @@ export const caseStudies: CaseStudy[] = [
       ] },
       { id: 'search', title: 'An overnight search, and what the gate couldn’t see', blocks: [
         { kind: 'p', text: 'An autoresearch loop tried 131 pipeline variants overnight: recognizer, speaker mapping, prompts, citations, a verifier gate and the writer model. A change had to hold on 20 development visits, then beat the best score on 37 held-out visits, then survive a second judge. Five changes were accepted, and ten development gains failed on held-out.' },
-        { kind: 'p', text: 'The loop reported +4.2 on held-out visits. Re-run with the writer’s official release weights instead of the community build the search had used, the gain shrank to +1.3 [−3.8, +6.2], and two losses became measurable. Roughly three of the four points belonged to the modified build, not the pipeline.' },
-        { kind: 'table', caption: 'Search best minus untuned baseline, 37 held-out visits, official weights', note: 'Judge 1; paired bootstrap 95% CI. From the paper draft, Table 2.', headers: ['Metric', 'Difference', 'Baseline → best'], rows: [
+        { kind: 'p', text: 'The loop reported +4.2 on held-out visits. Rerun with an earlier release of the same writer model, the gain shrank to +1.3 [−3.8, +6.2], and two losses became measurable. So the gain depends on which release writes the notes. The rerun also used different serving software and another weight format, so it can’t say which of these made the difference.' },
+        { kind: 'p', text: 'Correction, December 23, 2026: this page used to say that the search ran on a community-modified build, and blamed that build for most of the gain. An audit of the run logs showed that the search had used the unmodified release. The modified build came later, in the live demo only.' },
+        { kind: 'table', caption: 'Search best minus untuned baseline, 37 held-out visits, rerun on an earlier release of the writer', note: 'Judge 1; paired bootstrap 95% CI. From the paper draft, Table 2.', headers: ['Metric', 'Difference', 'Baseline → best'], rows: [
           ['Term precision', '+2.5 [0.5, 4.5]', '—'],
           ['ROUGE-L', '+1.5 [0.3, 2.6]', '21.8 → 23.2'],
           ['Composite score', '+1.3 [−3.8, 6.2]', '41.0 → 42.3'],
@@ -107,13 +108,13 @@ export const caseStudies: CaseStudy[] = [
       ] },
       { id: 'missed', title: 'What the metric missed', blocks: [
         { kind: 'p', text: 'ROUGE-L rewards notes that read like the reference. The fine-tune learned the reference style, so overlap rose while attribution and follow-ups slipped and citations vanished. A dashboard tracking overlap alone would have shipped it, and an optimizer scored on overlap removed a trust feature on its own.' },
-        { kind: 'p', text: 'The judges have limits too. Two judges rank notes alike (ρ = 0.80) but disagree on the sign of the official-weights difference, and four judges could not agree on who said what: pairwise κ from −0.02 to +0.29, with no note flagged by all four. These evaluations are good for ordering pipelines and catching objective failures, and unsafe as absolute quality claims without clinician calibration.' },
+        { kind: 'p', text: 'The judges have limits too. Two judges rank notes alike (ρ = 0.80) but disagree on the sign of the rerun’s difference, and four judges could not agree on who said what: pairwise κ from −0.02 to +0.29, with no note flagged by all four. These evaluations are good for ordering pipelines and catching objective failures, and unsafe as absolute quality claims without clinician calibration.' },
       ] },
       { id: 'limits', title: 'Limits', blocks: [
         { kind: 'bullets', items: [
           'Mock UK primary-care consultations: 57 recordings, cleaner than clinic audio, with terse reference notes and no chart context.',
           'No clinician has read any note, and the judges are not calibrated against clinicians.',
-          'The search ran on a community-modified writer build; the official-weights re-run is the number to trust.',
+          'The gain depends on the release of the writer model, and the rerun changed the serving software and weight format too.',
           'Verifier recall is on injected errors only. The live view was evaluated as a replay.',
           'Fairness groups are small (3–26 encounters). A quarter of reference plan items were never spoken in the visit.',
         ] },

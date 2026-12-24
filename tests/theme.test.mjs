@@ -18,23 +18,19 @@ function initialize({saved = null, systemDark = false, blocked = false} = {}) {
   return root;
 }
 
-test('Theme follows the system until the visitor chooses a preference', () => {
+test('The site opens dark, whatever the system prefers, until the visitor chooses', () => {
   for (const systemDark of [false, true]) {
     const root = initialize({systemDark});
-    assert.equal(root.classList.dark, systemDark);
-    assert.equal(root.dataset.themePreference, 'system');
+    assert.equal(root.classList.dark, true);
+    assert.equal(root.dataset.themePreference, 'dark');
   }
 });
-test('Saved light/dark choices override the opposite system preference', () => {
+test('Saved light/dark choices win', () => {
   assert.equal(initialize({saved: 'light', systemDark: true}).classList.dark, false);
   assert.equal(initialize({saved: 'dark', systemDark: false}).classList.dark, true);
 });
-test('Invalid or inaccessible storage falls back safely to system dark mode', () => {
-  for (const opts of [{saved: 'invalid'}, {blocked: true}]) {
-    const root = initialize({...opts, systemDark: true});
-    assert.equal(root.classList.dark, true);
-    assert.equal(root.dataset.themePreference, 'system');
-  }
+test('Invalid or inaccessible storage falls back to dark', () => {
+  for (const opts of [{saved: 'invalid'}, {blocked: true}]) assert.equal(initialize(opts).classList.dark, true);
 });
 test('Shared layout initializes the theme before page content', () => {
   const layout = readFileSync('app/layout.tsx', 'utf8');
@@ -48,7 +44,6 @@ test('Shared layout initializes the theme before page content', () => {
   assert(toggle.includes('aria-label="Dark mode"'));
   assert(toggle.includes('aria-pressed={dark}'));
   assert(toggle.includes("localStorage.setItem('sethpratt-theme', preference)"));
-  assert(toggle.includes("system.removeEventListener('change', sync)"));
   assert(toggle.includes("window.removeEventListener('storage', onStorage)"));
 });
 test('Career copy includes Seth’s confirmed title and scope', () => {
