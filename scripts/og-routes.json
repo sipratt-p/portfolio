@@ -2,326 +2,347 @@
  {
   "path": "/",
   "title": "I build AI systems and measure what they actually do.",
-  "em": "measure",
-  "eyebrow": "Applied AI · Evals · Agents · Simulation",
-  "line": "Seth Pratt · Applied AI Product Leader",
-  "portrait": true,
+  "line": "Applied AI product leader at NVIDIA, in San Francisco",
+  "painting": true,
   "key": "home"
  },
  {
-  "path": "/start",
-  "title": "Start here: five things, in reading order",
-  "eyebrow": "Start here",
-  "line": "About 18 minutes, flagship first",
-  "key": "start"
+  "path": "/papers",
+  "title": "Papers",
+  "line": "AI agents, their graders, and a fluid that might have blown up",
+  "kind": "papers",
+  "key": "papers"
+ },
+ {
+  "path": "/papers/approval-gates",
+  "title": "Can you stop an agent’s wrong moves without blocking the right ones?",
+  "line": "Technical report, December 23, 2026. Not peer reviewed.",
+  "kind": "papers",
+  "key": "papers-approval-gates"
+ },
+ {
+  "path": "/papers/grader-red-team",
+  "title": "Can you trick the grader before you train the agent?",
+  "line": "Technical report, December 21, 2026. Not peer reviewed.",
+  "kind": "papers",
+  "key": "papers-grader-red-team"
+ },
+ {
+  "path": "/papers/navier-stokes-finite-peak",
+  "title": "A flow that looked ready to blow up stops at a finite peak",
+  "line": "Preprint, December 1, 2026. Not peer reviewed.",
+  "kind": "papers",
+  "key": "papers-navier-stokes-finite-peak"
+ },
+ {
+  "path": "/papers/navier-stokes-swirl",
+  "title": "More swirl, and the collapse changes shape",
+  "line": "Preprint, December 1, 2026. Not peer reviewed.",
+  "kind": "papers",
+  "key": "papers-navier-stokes-swirl"
+ },
+ {
+  "path": "/papers/navier-stokes-data",
+  "title": "Everything needed to check both fluid papers",
+  "line": "Dataset, December 1, 2026. Not peer reviewed.",
+  "kind": "papers",
+  "key": "papers-navier-stokes-data"
+ },
+ {
+  "path": "/writing",
+  "title": "Blog",
+  "line": "What I measured, what broke, and what I’d check next",
+  "kind": "blog",
+  "key": "writing"
+ },
+ {
+  "path": "/writing/long-running-ai-agents",
+  "title": "Building long-running local AI agents",
+  "line": "How I design task-specific agents that can resume work, recover from failures, and know when to ask for help.",
+  "kind": "blog",
+  "key": "writing-long-running-ai-agents"
+ },
+ {
+  "path": "/writing/evaluating-agentic-video",
+  "title": "Evaluating H3 and LTX video renders",
+  "line": "All 59 clips passed basic integrity checks, yet 26 were flagged for extraneous speech and 13 for prompt echo.",
+  "kind": "blog",
+  "key": "writing-evaluating-agentic-video"
+ },
+ {
+  "path": "/writing/local-agent-evaluations",
+  "title": "Benchmarking local coding agents",
+  "line": "The same final answer scored 17/100, then 97/100 after the extractor was fixed; the model hadn’t changed.",
+  "kind": "blog",
+  "key": "writing-local-agent-evaluations"
+ },
+ {
+  "path": "/writing/fable-creative-experiments",
+  "title": "Fable: experiments in creative expression",
+  "line": "The films, songs, and interactive stories that emerged when I gave an AI collaborator creative freedom on my local hardware.",
+  "kind": "blog",
+  "key": "writing-fable-creative-experiments"
+ },
+ {
+  "path": "/writing/creative-ai-tools-autoresearch",
+  "title": "LTX, H3, Music3 and ACE-Step: what I learned",
+  "line": "An early audio-quality heuristic didn’t distinguish an improvement listening made apparent; the evaluator itself needed evaluation.",
+  "kind": "blog",
+  "key": "writing-creative-ai-tools-autoresearch"
+ },
+ {
+  "path": "/writing/local-model-performance-engineering",
+  "title": "Optimizing local AI: kernels, prefill and decode",
+  "line": "Direct cross-GPU copies mismatched in all 20 recorded trials while the driver reported peer access as available.",
+  "kind": "blog",
+  "key": "writing-local-model-performance-engineering"
+ },
+ {
+  "path": "/writing/ambient-clinical-documentation-open-weights",
+  "title": "Ambient clinical documentation on open weights",
+  "line": "A LoRA fine-tune lifted ROUGE-L by 8.6 points while speaker misattributions doubled to tripled.",
+  "kind": "blog",
+  "key": "writing-ambient-clinical-documentation-open-weights"
+ },
+ {
+  "path": "/writing/finding-song-starts-in-dj-mixes",
+  "title": "Finding where songs start inside a DJ mix",
+  "line": "Median song-start error was 3 seconds on hardstyle but 39 seconds on peak-time house, against DJ-published timestamps.",
+  "kind": "blog",
+  "key": "writing-finding-song-starts-in-dj-mixes"
+ },
+ {
+  "path": "/writing/refusal-ablation-measured",
+  "title": "Refusal ablation, measured",
+  "line": "Leaving the token embedding unedited kept the coding suite at 489/500; the original recipe’s embedding edit dropped it to 400/500.",
+  "kind": "blog",
+  "key": "writing-refusal-ablation-measured"
+ },
+ {
+  "path": "/writing/private-local-ai-assistant",
+  "title": "A private AI assistant, tested end to end",
+  "line": "The earlier build passed hundreds of unit tests while its Tor mode fetched pages from the real IP address.",
+  "kind": "blog",
+  "key": "writing-private-local-ai-assistant"
+ },
+ {
+  "path": "/writing/chaos-with-nothing-to-orbit",
+  "title": "Chaos with nothing to orbit",
+  "line": "A 7-term strange attractor with no fixed points at all, and an earlier “discovery” we had to retract.",
+  "kind": "blog",
+  "key": "writing-chaos-with-nothing-to-orbit"
+ },
+ {
+  "path": "/writing/watching-a-language-model-think",
+  "title": "Watching a language model think",
+  "line": "A 3-D map of a model’s vocabulary kept 43% of each word’s true neighbours, and raw attention’s favourite word was never the one that mattered.",
+  "kind": "blog",
+  "key": "writing-watching-a-language-model-think"
+ },
+ {
+  "path": "/writing/running-a-team-of-ai-agents",
+  "title": "What running a team of AI agents taught me about applied AI in product management",
+  "line": "One weekly usage limit stopped 18 agents at once; across 21 days, quota ran out before compute or ideas did.",
+  "kind": "blog",
+  "key": "writing-running-a-team-of-ai-agents"
+ },
+ {
+  "path": "/writing/when-the-metric-says-yes",
+  "title": "When the metric says yes and your eyes say no",
+  "line": "A nebula look-dev scored 0.74 on shape overlap with the photo and still looked like a sock puppet.",
+  "kind": "blog",
+  "key": "writing-when-the-metric-says-yes"
+ },
+ {
+  "path": "/writing/one-sim-seven-platforms",
+  "title": "One sim, seven platforms: porting with agents and tests",
+  "line": "Four interactive nebulas went from WebGL to native Metal and Swift in 81 minutes, with zero invalid particles in the tests.",
+  "kind": "blog",
+  "key": "writing-one-sim-seven-platforms"
+ },
+ {
+  "path": "/writing/tuning-a-game-with-ai-playtesters",
+  "title": "Tuning a game with panels of AI playtesters",
+  "line": "AI testers called the auto-locking throw the best design in the game; a noisy bot and my first headset play found it too easy.",
+  "kind": "blog",
+  "key": "writing-tuning-a-game-with-ai-playtesters"
+ },
+ {
+  "path": "/writing/create-constrained-generation",
+  "title": "Create: a language model, a parts list and a validator",
+  "line": "All 20 games generated in the eval were proven winnable and losable before anyone played them, at $0.29 median each.",
+  "kind": "blog",
+  "key": "writing-create-constrained-generation"
+ },
+ {
+  "path": "/writing/autoresearch-at-home",
+  "title": "Autoresearch at home: eight search-and-score loops, and where the scorer lied",
+  "line": "Two small models searching together marked their answer verified on 40 of 40 maths problems; 16 of those answers were wrong.",
+  "kind": "blog",
+  "key": "writing-autoresearch-at-home"
+ },
+ {
+  "path": "/writing/testing-a-vr-game",
+  "title": "Testing a VR game: our bots knew the answer, a person in a headset didn’t",
+  "line": "Every build passed its bots (40 of 40 feature checks, 0 stuck), and about 30 of the 30 issues found in the headset had escaped every eval.",
+  "kind": "blog",
+  "key": "writing-testing-a-vr-game"
+ },
+ {
+  "path": "/writing/tuning-autotalent",
+  "title": "Tuning an AI recruiting agent: what we measured and what moved",
+  "line": "Guessed company filters were removing the best candidates: filtered searches qualified about 2 percent, unfiltered ones 18 percent.",
+  "kind": "blog",
+  "key": "writing-tuning-autotalent"
  },
  {
   "path": "/work",
-  "title": "Everything here has a run behind it.",
-  "em": "run",
-  "eyebrow": "Work",
-  "line": "Evals · Agents · Inference · Products",
+  "title": "Work",
+  "line": "Everdust, Decosa, benchmarks and case studies",
+  "kind": "work",
   "key": "work"
  },
  {
   "path": "/work/archive",
   "title": "Earlier product work",
-  "eyebrow": "Work · Archive",
-  "line": "NVIDIA · Lyft · Intuit",
+  "line": "NVIDIA, Lyft and Intuit",
+  "kind": "work",
   "key": "work-archive"
  },
  {
   "path": "/work/scribe-bench",
   "title": "When ROUGE goes up and the notes get worse",
-  "em": "get worse",
-  "eyebrow": "Case study · Evals",
-  "line": "ROUGE-L +8.6 · +0.11 misattributions/note · verifier 98.7–99.6%",
+  "line": "ROUGE-L +8.6, +0.11 misattributions/note, verifier 98.7–99.6%",
+  "kind": "work",
   "key": "work-scribe-bench"
  },
  {
   "path": "/work/video-evals",
   "title": "When the lip-sync score picked the worse take",
-  "em": "worse",
-  "eyebrow": "Case study · Evals",
-  "line": "4 tiers · 54 checks · 26 of 59 clips: extra speech",
+  "line": "4 tiers, 54 checks, 26 of 59 clips: extra speech",
+  "kind": "work",
   "key": "work-video-evals"
  },
  {
   "path": "/work/autotalent",
   "title": "AutoTalent: agentic recruiting",
-  "eyebrow": "Work · Products",
-  "line": "web · CLI · MCP",
+  "line": "web, CLI, MCP",
+  "kind": "work",
   "key": "work-autotalent"
  },
  {
   "path": "/work/drgrey-ai",
   "title": "Winnowleaf: making research easier to inspect",
-  "eyebrow": "Work · Products",
-  "line": "live · evidence grading",
+  "line": "live, evidence grading",
+  "kind": "work",
   "key": "work-drgrey-ai"
  },
  {
   "path": "/work/cue",
   "title": "Cue: skip song by song inside a DJ mix",
-  "eyebrow": "Work · Products",
   "line": "99/190 starts within 10 s",
+  "kind": "work",
   "key": "work-cue"
  },
  {
   "path": "/work/models",
   "title": "Open models: verifiers and readers, mostly trained on planted errors",
-  "eyebrow": "Work · Open models",
-  "line": "11 open models · details caught 73.5% → 94.0%",
+  "line": "11 open models, details caught 73.5% to 94.0%",
+  "kind": "work",
   "key": "work-models"
  },
  {
   "path": "/work/decosa",
   "title": "Decosa: AI tools that do one job and show their work",
-  "eyebrow": "Work · Products",
-  "line": "86 tools · 69 scored held out · self-host on request",
+  "line": "86 tools, 69 scored held out, self-host on request",
+  "kind": "work",
   "key": "work-decosa"
  },
  {
   "path": "/work/everdust",
   "title": "Everdust: live physics worlds that move with your music",
-  "eyebrow": "Work · Products",
-  "line": "Out on seven platforms · free to download · 3.17M reel views in week one",
+  "line": "Out on seven platforms, free to download, 3.17M reel views in week one",
+  "kind": "work",
   "key": "work-everdust"
  },
  {
   "path": "/lab",
-  "title": "The Lab",
-  "em": "Lab",
-  "eyebrow": "Physics, lifeforms and live worlds",
-  "line": "The same measurement habit, pointed at light and gravity",
-  "room": "lab",
+  "title": "Lab",
+  "line": "Physics, chaos and molecules, computed at home",
+  "kind": "lab",
   "image": "attr-discoveries-ii",
   "key": "lab"
  },
  {
   "path": "/lab/strange-attractors",
   "title": "Strange Attractors",
-  "em": "Attractors",
-  "eyebrow": "The Lab · Series 01",
-  "line": "Discoveries II — 84 s seamless loop · 160M particles · 4K60 HDR",
-  "room": "lab",
+  "line": "Discoveries II: 84 s seamless loop, 160M particles, 4K60 HDR",
+  "kind": "lab",
   "image": "attr-discoveries-ii",
   "key": "lab-strange-attractors"
  },
  {
   "path": "/lab/cosmos",
   "title": "Cosmos",
-  "em": "Cosmos",
-  "eyebrow": "The Lab · Series 02",
-  "line": "Galaxy collisions — 34–40M particles · Antennae, Mice, Milky Way + Andromeda",
-  "room": "lab",
+  "line": "Galaxy collisions: 34–40M particles, Antennae, Mice, Milky Way + Andromeda",
+  "kind": "lab",
   "image": "cosmos-galaxy-collisions",
   "key": "lab-cosmos"
  },
  {
   "path": "/lab/life",
   "title": "Life at Every Scale",
-  "em": "Every Scale",
-  "eyebrow": "The Lab · Series 03",
-  "line": "The Power Plant — complexes I–IV and ATP synthase from real PDB structures",
-  "room": "lab",
+  "line": "The Power Plant: complexes I–IV and ATP synthase from real PDB structures",
+  "kind": "lab",
   "image": "molecular-power-plant",
   "key": "lab-life"
  },
  {
   "path": "/lab/inside-the-machine",
   "title": "Inside the Machine",
-  "em": "Machine",
-  "eyebrow": "The Lab · Series 04",
-  "line": "The Click — test accuracy jumps from ~11% to 100% as beads snap onto four rings",
-  "room": "lab",
+  "line": "The Click: test accuracy jumps from ~11% to 100% as beads snap onto four rings",
+  "kind": "lab",
   "image": "machine-click",
   "key": "lab-inside-the-machine"
  },
  {
   "path": "/lab/step-inside",
   "title": "Step Inside",
-  "em": "Inside",
-  "eyebrow": "The Lab · Series 05",
-  "line": "Slower Light — a moonlit garden where light crawls at about 3 m/s, rendered with exact aberration and Doppler",
-  "room": "lab",
+  "line": "Slower Light: a moonlit garden where light crawls at about 3 m/s, rendered with exact aberration and Doppler",
+  "kind": "lab",
   "image": "slower-light",
   "key": "lab-step-inside"
  },
  {
-  "path": "/writing",
-  "title": "Notes with the numbers left in.",
-  "em": "numbers",
-  "eyebrow": "Writing",
-  "line": "Evals · Agents · Inference · Lab",
-  "key": "writing"
- },
- {
-  "path": "/writing/long-running-ai-agents",
-  "title": "Building long-running local AI agents",
-  "eyebrow": "Writing · Aug 2026",
-  "line": "How I design task-specific agents that can resume work, recover from failures, and know when to ask for help.",
-  "key": "writing-long-running-ai-agents"
- },
- {
-  "path": "/writing/evaluating-agentic-video",
-  "title": "Evaluating H3 and LTX video renders",
-  "eyebrow": "Writing · Aug 2026",
-  "line": "In an August 15 sweep, all 59 H3 clips passed basic integrity checks, yet 26 were flagged for extraneous speech and 13 for prompt echo (flags may overlap).",
-  "key": "writing-evaluating-agentic-video"
- },
- {
-  "path": "/writing/local-agent-evaluations",
-  "title": "Benchmarking local coding agents",
-  "eyebrow": "Writing · Sep 2026",
-  "line": "An extractor bug executed an unfinished draft from the reasoning trace: the recorded score was 17/100; re-scoring the identical final-answer bytes produced 97/100.",
-  "key": "writing-local-agent-evaluations"
- },
- {
-  "path": "/writing/fable-creative-experiments",
-  "title": "Fable: experiments in creative expression",
-  "eyebrow": "Writing · Sep 2026",
-  "line": "The films, songs, and interactive stories that emerged when I gave an AI collaborator creative freedom on my local hardware.",
-  "key": "writing-fable-creative-experiments"
- },
- {
-  "path": "/writing/creative-ai-tools-autoresearch",
-  "title": "LTX, H3, Music3 and ACE-Step: what I learned",
-  "eyebrow": "Writing · Sep 2026",
-  "line": "An April 5 LTX set found no transcription errors on an 18-word line and a word error rate of 0.083 on a 22-word line.",
-  "key": "writing-creative-ai-tools-autoresearch"
- },
- {
-  "path": "/writing/local-model-performance-engineering",
-  "title": "Optimizing local AI: kernels, prefill and decode",
-  "eyebrow": "Writing · Aug 2026",
-  "line": "After a system update, direct cross-GPU copies mismatched in all 20 recorded trials while host-staged copies matched in all 20, though the driver reported peer access as available.",
-  "key": "writing-local-model-performance-engineering"
- },
- {
-  "path": "/writing/ambient-clinical-documentation-open-weights",
-  "title": "Ambient clinical documentation on open weights",
-  "eyebrow": "Writing · Sep 2026",
-  "line": "On 57 mock consultations, seven open speech systems had similar word error rates but different medical-term miss rates; the best, MOSS-Transcribe-Diarize 0.9B, missed 8.4% of medical terms at a 10.3% word error rate.",
-  "key": "writing-ambient-clinical-documentation-open-weights"
- },
- {
-  "path": "/writing/finding-song-starts-in-dj-mixes",
-  "title": "Finding where songs start inside a DJ mix",
-  "eyebrow": "Writing · Sep 2026",
-  "line": "Against 190 DJ-published boundaries in eight public mixes, the full system placed 99 within 10 seconds and 144 within 30; fingerprints alone placed 62 within 10.",
-  "key": "writing-finding-song-starts-in-dj-mixes"
- },
- {
-  "path": "/writing/refusal-ablation-measured",
-  "title": "Refusal ablation, measured",
-  "eyebrow": "Writing · Aug 2026",
-  "line": "Ablating per-layer directions on all forty layers, without editing the token embedding, cut refusals from ten or eleven of twelve to zero; the coding suite stayed at 489/500.",
-  "key": "writing-refusal-ablation-measured"
- },
- {
-  "path": "/writing/private-local-ai-assistant",
-  "title": "A private AI assistant, tested end to end",
-  "eyebrow": "Writing · Sep 2026",
-  "line": "The earlier build passed hundreds of unit tests while its Tor mode fetched pages from the real IP address.",
-  "key": "writing-private-local-ai-assistant"
- },
- {
-  "path": "/writing/chaos-with-nothing-to-orbit",
-  "title": "Chaos with nothing to orbit",
-  "eyebrow": "Writing · Oct 2026",
-  "line": "Pruning one term at a time under a strict 64-bit test took the original 15-term system to a 7-term core, and changed its character: the original has ordinary fixed points, the core has none.",
-  "room": "lab",
-  "image": "conch-post",
-  "key": "writing-chaos-with-nothing-to-orbit"
- },
- {
-  "path": "/writing/watching-a-language-model-think",
-  "title": "Watching a language model think",
-  "eyebrow": "Writing · Oct 2026",
-  "line": "In Qwen3-1.7B the answer to “The Colosseum is in…” locks in at layer 21 of 28 (Germany 69% at layer 19, Rome 85.5% at layer 21). Qwen3.8-27B, 16 times larger, decides later, at layer 57 of 64, and never detours through Germany.",
-  "room": "lab",
-  "key": "writing-watching-a-language-model-think"
- },
- {
-  "path": "/writing/running-a-team-of-ai-agents",
-  "title": "What running a team of AI agents taught me about applied AI in product management",
-  "eyebrow": "Writing · Oct 2026",
-  "line": "One request on October 10, an Instagram post of nebula photos I sent at 1:03 pm, became three finished 4K loop films, four interactive pages and a tested native port before midnight. I steered all of it from my phone.",
-  "key": "writing-running-a-team-of-ai-agents"
- },
- {
-  "path": "/writing/when-the-metric-says-yes",
-  "title": "When the metric says yes and your eyes say no",
-  "eyebrow": "Writing · Oct 2026",
-  "line": "A Horsehead Nebula look-dev reached 0.74 shape overlap with the reference photo and matched its overall colour within 2 degrees. It still read as a cartoon sock puppet, so it stayed out of the pack.",
-  "room": "lab",
-  "key": "writing-when-the-metric-says-yes"
- },
- {
-  "path": "/writing/one-sim-seven-platforms",
-  "title": "One sim, seven platforms: porting with agents and tests",
-  "eyebrow": "Writing · Oct 2026",
-  "line": "On October 10 one agent ported four interactive nebula simulations from WebGL to Everdust’s native engine in 81 minutes, from its start to its last commit. The headless Mac test passed on its first run.",
-  "key": "writing-one-sim-seven-platforms"
- },
- {
-  "path": "/writing/tuning-a-game-with-ai-playtesters",
-  "title": "Tuning a game with panels of AI playtesters",
-  "eyebrow": "Writing · Oct 2026",
-  "line": "Over 21 revisions and 46 cold playthroughs, the AI panel’s mean rose from 5.11 to 7.72 and then plateaued around 7.5 to 7.7, short of the 8.5 stop target. A single tester’s run moved by about ±0.5, so late revisions were statistically level.",
-  "key": "writing-tuning-a-game-with-ai-playtesters"
- },
- {
-  "path": "/writing/create-constrained-generation",
-  "title": "Create: a language model, a parts list and a validator",
-  "eyebrow": "Writing · Oct 2026",
-  "line": "On a 20-prompt eval, all 20 generated games were playable. Every first reply fit the schema, 17 passed every check on the first try, and 3 needed their one allowed repair.",
-  "key": "writing-create-constrained-generation"
- },
- {
-  "path": "/writing/autoresearch-at-home",
-  "title": "Autoresearch at home: eight search-and-score loops, and where the scorer lied",
-  "eyebrow": "Writing · Oct 2026",
-  "line": "A GPU search tested 2.5 billion random equation systems for chaos, confirmed 3.08 million and named 8. A 64-bit audit then retracted two of our own finds: one leaked 37 percent of its particles, and one from an earlier search always escaped to infinity.",
-  "key": "writing-autoresearch-at-home"
- },
- {
-  "path": "/writing/testing-a-vr-game",
-  "title": "Testing a VR game: our bots knew the answer, a person in a headset didn’t",
-  "eyebrow": "Writing · Oct 2026",
-  "line": "The nightly run before my sessions covered 16 suites, 550,948 bot episodes and about 4.2 billion invariant checks, in 14 minutes.",
-  "key": "writing-testing-a-vr-game"
- },
- {
-  "path": "/writing/tuning-autotalent",
-  "title": "Tuning an AI recruiting agent: what we measured and what moved",
-  "eyebrow": "Writing · Sep 2026",
-  "line": "Guessed company names were quietly filtering out good candidates: company-filtered searches qualified about 2 percent of profiles, while the same searches without the filter qualified 18 percent.",
-  "key": "writing-tuning-autotalent"
- },
- {
   "path": "/about",
   "title": "About Seth Pratt",
-  "em": "Seth Pratt",
-  "eyebrow": "Applied AI Product Leader",
-  "line": "Evals · agentic building · product judgment",
+  "line": "Applied AI product leader at NVIDIA, in San Francisco",
   "portrait": true,
   "key": "about"
  },
  {
   "path": "/resume",
-  "title": "Résumé",
-  "eyebrow": "Seth Pratt",
-  "line": "NVIDIA · Lyft · Intuit · Meta · Visa",
+  "title": "Seth Pratt: résumé",
+  "line": "NVIDIA, Lyft, Intuit, Meta and Visa",
+  "portrait": true,
   "key": "resume"
+ },
+ {
+  "path": "/start",
+  "title": "Five things, in reading order",
+  "line": "About 18 minutes, the most important first",
+  "key": "start"
  },
  {
   "path": "/how-i-write",
   "title": "How I write these",
-  "em": "these",
-  "eyebrow": "Writing · Method",
   "line": "AI-assisted drafting, every number checked against its source",
   "key": "how-i-write"
+ },
+ {
+  "path": "/privacy",
+  "title": "What this site counts",
+  "line": "No cookies, no recordings, nothing you type",
+  "key": "privacy"
  }
 ]
