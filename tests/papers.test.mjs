@@ -9,7 +9,7 @@ import { transpileModule, ModuleKind, ScriptTarget } from 'typescript';
 const read = p => readFileSync(p, 'utf8');
 const load = async p => import('data:text/javascript;base64,' + Buffer.from(transpileModule(read(p), { compilerOptions: { module: ModuleKind.ESNext, target: ScriptTarget.ES2022 } }).outputText).toString('base64'));
 const { papers, paper, bibtex, shortAnswers } = await load('lib/papers.ts');
-const { notes, independentProjects, written, modified, byWritten } = await load('lib/editorial.ts');
+const { notes, independentProjects, written, modified, byWork, workDate } = await load('lib/editorial.ts');
 const { shortTitles } = await load('lib/seo.ts');
 const walk = dir => readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]);
 const built = existsSync('dist/client/papers.html');
@@ -84,17 +84,17 @@ test('Built paper pages: answer first, not peer reviewed, Scholar tags, structur
   assert(read('dist/client/index.html').includes('None is peer reviewed yet.'));
 });
 
-test('Dates: pages, structured data and the feed carry the day a post was written, not the day the work ended', () => {
+test('Dates: readers see the day the work ended; structured data and the feed carry the day a post was written', () => {
   const by = s => [...notes, ...independentProjects].find(e => e.slug === s);
   assert.equal(written(by('refusal-ablation-measured')), '2026-09-23'); assert.equal(by('refusal-ablation-measured').work.end, '2026-08-21');
   assert.equal(written(by('long-running-ai-agents')), '2026-09-05'); assert.equal(modified(by('local-agent-evaluations')), '2026-10-20');
-  const order = [...notes].sort(byWritten).map(written); assert.deepEqual(order, [...order].sort().reverse());
+  const order = [...notes].sort(byWork).map(workDate); assert.deepEqual(order, [...order].sort().reverse());
   const rss = read('public/rss.xml');
   for (const n of notes) assert(rss.includes(`/writing/${n.slug}</guid><pubDate>${new Date(written(n) + 'T16:00:00Z').toUTCString()}</pubDate>`), n.slug);
   if (built) for (const e of [...notes, ...independentProjects]) {
     const h = read(`dist/client/${e.type === 'note' ? 'writing' : 'work'}/${e.slug}.html`);
     assert(h.includes(`"datePublished":"${written(e)}"`), e.slug);
-    assert(/Work: <time[^>]*>/.test(h) && h.includes(`Written <time dateTime="${written(e)}">`), `${e.slug}: byline`);
+    assert(/Work: <time[^>]*>/.test(h) && !/Written <time/.test(h), `${e.slug}: byline`);
   }
 });
 

@@ -9,6 +9,8 @@ export const ORCID_ID = '0009-0001-3239-1259';
 export const ORCID = `https://orcid.org/${ORCID_ID}`;
 export const X_URL = 'https://x.com/sethprattsf';
 export const EVERDUST = 'https://everdust.ai';
+export const EVERDUST_INSTAGRAM = 'https://www.instagram.com/everdustapp/';
+export const EVERDUST_TIKTOK = 'https://www.tiktok.com/@everdustapp';
 export const DECOSA = 'https://decosa.ai';
 
 /** Each kind of work has one colour everywhere on the site (tokens in app/globals.css). */

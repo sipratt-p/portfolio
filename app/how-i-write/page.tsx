@@ -12,7 +12,7 @@ export default function HowIWrite() {
           <p>Most pages here are drafted with AI assistance, from my experiment logs, results files, wikis and the public repositories. I decide what each page claims, and I edit it. The same is true of the code: a fleet of AI coding agents does much of the building, against specs and gates I write.</p></section>
         <section><h2>Numbers</h2>
           <p>Every number comes from a recorded run, and each page says which files it came from. Where a page and a source disagree, the source wins and the page is corrected; the correction is noted in that page’s sources box. Intervals are reported when the run produced them, and a difference counts only when its interval excludes zero.</p>
-          <p>I don’t re-run experiments for a page unless it says so. “Work” is when the work was done, “Written” is when the page was written, and “Updated” is when its facts changed.</p></section>
+          <p>I don’t re-run experiments for a page unless it says so. The date on a post is when the work was done, not the day I put it online, which is often some weeks later. “Updated” is when its facts changed.</p></section>
         <section><h2>What stays in</h2>
           <ul className="bullets">
             <li>Negative results, retractions and the bugs in my own harnesses.</li>

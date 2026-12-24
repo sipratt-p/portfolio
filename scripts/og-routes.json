@@ -51,7 +51,7 @@
  {
   "path": "/writing",
   "title": "Blog",
-  "line": "What I measured, what broke, and what I’d check next",
+  "line": "What I built, what I measured, and what I’d check next",
   "kind": "blog",
   "key": "writing"
  },
@@ -142,7 +142,7 @@
  {
   "path": "/writing/running-a-team-of-ai-agents",
   "title": "What running a team of AI agents taught me about applied AI in product management",
-  "line": "One weekly usage limit stopped 18 agents at once; across 21 days, quota ran out before compute or ideas did.",
+  "line": "One request from my phone at 1:03 pm became three finished 4K films, four interactive pages and a tested native port before midnight.",
   "kind": "blog",
   "key": "writing-running-a-team-of-ai-agents"
  },
@@ -194,6 +194,41 @@
   "line": "Guessed company filters were removing the best candidates: filtered searches qualified about 2 percent, unfiltered ones 18 percent.",
   "kind": "blog",
   "key": "writing-tuning-autotalent"
+ },
+ {
+  "path": "/writing/agents-with-their-own-browsers",
+  "title": "A swarm of AI agents, each with its own browser",
+  "line": "Four headless browsers start in 1.4 seconds and none shows on my screen. On the busiest day an average of 36 agents worked side by side.",
+  "kind": "blog",
+  "key": "writing-agents-with-their-own-browsers"
+ },
+ {
+  "path": "/writing/ai-testers-with-fresh-eyes",
+  "title": "AI testers with fresh eyes: from 12 touches to 4",
+  "line": "In two rounds with fresh AI testers, a new user’s first flight into a nebula went from 12 touches to 4.",
+  "kind": "blog",
+  "key": "writing-ai-testers-with-fresh-eyes"
+ },
+ {
+  "path": "/writing/tiny-model-beats-hand-written-rules",
+  "title": "A 1.25 MB model beat our hand-written rules, ten out of ten",
+  "line": "A 1.25 MB model won ten of ten blind comparisons, a day after a model of the same size had lost all six.",
+  "kind": "blog",
+  "key": "writing-tiny-model-beats-hand-written-rules"
+ },
+ {
+  "path": "/writing/chatgpt-one-in-ten-to-seven",
+  "title": "ChatGPT went from 1 in 10 questions to 7 in two weeks",
+  "line": "ChatGPT brought up our app in 1 of 10 general questions on October 26 and in 7 of 10 on November 9.",
+  "kind": "blog",
+  "key": "writing-chatgpt-one-in-ten-to-seven"
+ },
+ {
+  "path": "/writing/eleven-digits-in-one-night",
+  "title": "We matched a published fluid solution to 11 digits in one night",
+  "line": "Newton’s method, more than 300 years old, matched a published fluid solution to 11 digits overnight.",
+  "kind": "blog",
+  "key": "writing-eleven-digits-in-one-night"
  },
  {
   "path": "/work",
@@ -261,7 +296,7 @@
  {
   "path": "/work/everdust",
   "title": "Everdust: live physics worlds that move with your music",
-  "line": "Out on seven platforms, free to download, 3.17M reel views in week one",
+  "line": "Out on seven platforms, 2,000+ people a month, 4.6 stars, 15 ratings, 3.17M reel views in week one",
   "kind": "work",
   "key": "work-everdust"
  },

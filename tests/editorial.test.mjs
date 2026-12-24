@@ -8,8 +8,8 @@ const compile = p => transpileModule(read(p),{compilerOptions:{module:ModuleKind
 const dataUrl = code => `data:text/javascript;base64,${Buffer.from(code).toString('base64')}`;
 const {notes,independentProjects} = await import(dataUrl(compile('lib/editorial.ts')));
 test('Original editorial content has sources, limitations, unique slugs and working local relationships',()=>{
- assert.equal(notes.length,20); assert.equal(independentProjects.length,6);
- const all = [...notes,...independentProjects]; assert.equal(new Set(all.map(e=>e.slug)).size,26);
+ assert.equal(notes.length,25); assert.equal(independentProjects.length,6);
+ const all = [...notes,...independentProjects]; assert.equal(new Set(all.map(e=>e.slug)).size,31);
  for(const e of all){
   assert(e.basis.length>100); assert(e.limitations.length>80); assert(e.sections.length>=5);
   const count=e.sections.flatMap(s=>s.paragraphs).join(' ').split(/\s+/).length;assert(count>=280,`${e.slug}: ${count} words`);
@@ -75,7 +75,7 @@ test('Inference post keeps source dates, suite boundaries, upstream credit and m
 });
 
 test('Field-note titles name the subject and cards use reader-facing summaries',()=>{
- const expected=['Building long-running local AI agents','Evaluating H3 and LTX video renders','Benchmarking local coding agents','Fable: experiments in creative expression','LTX, H3, Music3 and ACE-Step: what I learned','Optimizing local AI: kernels, prefill and decode','Ambient clinical documentation on open weights','Finding where songs start inside a DJ mix','Refusal ablation, measured','A private AI assistant, tested end to end','Chaos with nothing to orbit','Watching a language model think','What running a team of AI agents taught me about applied AI in product management','When the metric says yes and your eyes say no','One sim, seven platforms: porting with agents and tests','Tuning a game with panels of AI playtesters','Create: a language model, a parts list and a validator','Autoresearch at home: eight search-and-score loops, and where the scorer lied','Testing a VR game: our bots knew the answer, a person in a headset didn’t','Tuning an AI recruiting agent: what we measured and what moved'];
+ const expected=['Building long-running local AI agents','Evaluating H3 and LTX video renders','Benchmarking local coding agents','Fable: experiments in creative expression','LTX, H3, Music3 and ACE-Step: what I learned','Optimizing local AI: kernels, prefill and decode','Ambient clinical documentation on open weights','Finding where songs start inside a DJ mix','Refusal ablation, measured','A private AI assistant, tested end to end','Chaos with nothing to orbit','Watching a language model think','What running a team of AI agents taught me about applied AI in product management','When the metric says yes and your eyes say no','One sim, seven platforms: porting with agents and tests','Tuning a game with panels of AI playtesters','Create: a language model, a parts list and a validator','Autoresearch at home: eight search-and-score loops, and where the scorer lied','Testing a VR game: our bots knew the answer, a person in a headset didn’t','Tuning an AI recruiting agent: what we measured and what moved','A swarm of AI agents, each with its own browser','AI testers with fresh eyes: from 12 touches to 4','A 1.25 MB model beat our hand-written rules, ten out of ten','ChatGPT went from 1 in 10 questions to 7 in two weeks','We matched a published fluid solution to 11 digits in one night'];
  assert.deepEqual(notes.map(n=>n.title),expected);
  for(const n of notes){assert(n.summary.length>70);assert(!n.summary.includes('Seth Pratt'));}
  assert(read('app/writing/page.tsx').includes('finding(n)'));assert(read('lib/editorial.ts').includes('topFinding[e.slug] ?? e.summary'));
@@ -156,7 +156,7 @@ test('Every writing item is dated to its work: a start and end, never after the 
   assert(e.work.end<=edited,`${e.slug}: work ends ${e.work.end}, after the page was written (${edited})`);
  }
  const page=read('components/portfolio/editorial-page.tsx');
- assert(page.includes('Work: <time'));assert(page.includes('Written <time'));
+ assert(page.includes('Work: <time'));assert(!page.includes('Written <time'),'posts are dated to the work');
 });
 
 test('testing-a-vr-game images exist and are small', () => {

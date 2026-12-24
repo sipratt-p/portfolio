@@ -7,8 +7,8 @@ async function source(path) {
  const code=transpileModule(await readFile(path,'utf8'),{compilerOptions:{module:ModuleKind.ESNext,target:ScriptTarget.ES2022}}).outputText;
  return import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
 }
-const [{byWritten,finding,independentProjects,notes,written},{SITE_URL,ORCID},{caseStudies},{labSeries},{workItems},{papers,doiUrl},{pageDates}]=await Promise.all(['editorial','seo','cases','lab','work','papers','dates'].map(f=>source(`lib/${f}.ts`)));
-const paths=['/','/papers',...papers.map(p=>`/papers/${p.slug}`),'/writing',...[...notes].sort(byWritten).map(n=>`/writing/${n.slug}`),
+const [{byWork,finding,independentProjects,notes,workDate,written},{SITE_URL,ORCID},{caseStudies},{labSeries},{workItems},{papers,doiUrl},{pageDates}]=await Promise.all(['editorial','seo','cases','lab','work','papers','dates'].map(f=>source(`lib/${f}.ts`)));
+const paths=['/','/papers',...papers.map(p=>`/papers/${p.slug}`),'/writing',...[...notes].sort(byWork).map(n=>`/writing/${n.slug}`),
  '/work',...caseStudies.map(c=>`/work/${c.slug}`),...independentProjects.map(p=>`/work/${p.slug}`),'/work/archive',
  '/lab',...labSeries.map(s=>`/lab/${s.slug}`),'/about','/resume','/start','/how-i-write','/privacy'];
 if(new Set(paths).size!==paths.length)throw new Error('Duplicate sitemap route');
@@ -19,7 +19,7 @@ await writeFile('public/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<u
 await writeFile('public/robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
 // llms.txt: a plain summary for AI assistants (llmstxt.org format), papers first.
-const byDate=[...notes].sort(byWritten);
+const byDate=[...notes].sort(byWork);
 const day=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
 const llms=`# Seth Pratt
 
@@ -35,7 +35,7 @@ ${papers.map(p=>`- [${p.plain}](${SITE_URL}/papers/${p.slug}): ${p.kind.toLowerC
 - [Everdust](https://everdust.ai): free app of live simulated galaxies, black holes and nebulae, on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android and Meta Quest. [About the project](${SITE_URL}/work/everdust)
 
 ## Blog
-${byDate.map(n=>`- [${n.title}](${SITE_URL}/writing/${n.slug}) (written ${written(n)}): ${finding(n)}`).join('\n')}
+${byDate.map(n=>`- [${n.title}](${SITE_URL}/writing/${n.slug}) (work done ${workDate(n)}): ${finding(n)}`).join('\n')}
 
 ## Work
 ${caseStudies.map(c=>`- [${c.h1.join('')}](${SITE_URL}/work/${c.slug}): ${c.description}`).join('\n')}
@@ -79,7 +79,7 @@ const og=[
  {path:'/',title:'I build AI systems and measure what they actually do.',line:'Applied AI product leader at NVIDIA, in San Francisco',painting:true},
  {path:'/papers',title:'Papers',line:'AI agents, their graders, and a fluid that might have blown up',kind:'papers'},
  ...papers.map(p=>({path:`/papers/${p.slug}`,title:p.plain,line:`${p.kind}, ${day(p.date)}. Not peer reviewed.`,kind:'papers'})),
- {path:'/writing',title:'Blog',line:'What I measured, what broke, and what I’d check next',kind:'blog'},
+ {path:'/writing',title:'Blog',line:'What I built, what I measured, and what I’d check next',kind:'blog'},
  ...notes.map(n=>({path:`/writing/${n.slug}`,title:n.title,line:finding(n),kind:'blog'})),
  {path:'/work',title:'Work',line:'Everdust, Decosa, benchmarks and case studies',kind:'work'},
  {path:'/work/archive',title:'Earlier product work',line:'NVIDIA, Lyft and Intuit',kind:'work'},

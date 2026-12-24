@@ -25,7 +25,7 @@ const anchors = {
   ...Object.fromEntries(caseStudies.map(c => [`/work/${c.slug}`, ['found', ...c.sections.map(s => s.id)]])),
   ...Object.fromEntries(labSeries.map(s => [`/lab/${s.slug}`, ['found', s.hero.id, ...s.pieces.map(p => p.id), ...s.more.map(p => p.id)]])),
   ...Object.fromEntries([...notes, ...independentProjects].map(n => [`/${n.type === 'note' ? 'writing' : 'work'}/${n.slug}`, ['found', 'source-note', ...n.sections.map(s => s.id)]])),
-  '/work': ['archive', ...workItems.map(w => w.slug), 'evals', 'agents', 'inference', 'products'],
+  '/work': ['archive', ...workItems.map(w => w.slug), 'computer-use', 'evals', 'agents', 'inference', 'products'],
   '/about': ['start', 'about-contact'],
   '/papers': [], ...Object.fromEntries(papers.map(p => [`/papers/${p.slug}`, ['cite']])),
 };

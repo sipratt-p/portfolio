@@ -4,7 +4,7 @@ import Painting from '@/components/portfolio/painting';
 import SmartLink from '@/components/portfolio/smart-link';
 import Making from '@/components/portfolio/making';
 import { longDate, PaperFeature, PaperRows } from '@/components/portfolio/paper-list';
-import { finding, notes, written } from '@/lib/editorial';
+import { finding, notes, workDate } from '@/lib/editorial';
 import { paper } from '@/lib/papers';
 import { img } from '@/lib/lab';
 import { pageDates } from '@/lib/dates';
@@ -17,8 +17,8 @@ const note = (slug: string) => {
   if (!n) throw new Error('missing note ' + slug);
   return n;
 };
-const top = note('testing-a-vr-game');
-const posts = ['watching-a-language-model-think', 'autoresearch-at-home', 'local-agent-evaluations', 'running-a-team-of-ai-agents'].map(note);
+const top = note('ai-testers-with-fresh-eyes');
+const posts = ['agents-with-their-own-browsers', 'tiny-model-beats-hand-written-rules', 'watching-a-language-model-think', 'running-a-team-of-ai-agents'].map(note);
 
 const sections = [
   { label: 'Papers', line: '4, each with a DOI', href: '/papers', color: '--c1' },
@@ -57,15 +57,15 @@ export default function Home() {
 
     <section className="blog" id="blog">
       <div className="wrap">
-        <div className="sec-h"><h2>Blog</h2><p>What I measured, what broke, and what I’d check next.</p><a href="/writing">All {notes.length} posts</a></div>
+        <div className="sec-h"><h2>Blog</h2><p>What I built, what I measured, and what I’d check next.</p><a href="/writing">All {notes.length} posts</a></div>
         <div className="blog-g">
           <article className="top-post">
-            <img src="/media/writing/testing-a-vr-game/orrery-cockpit.webp" width="1200" height="675" loading="lazy" decoding="async" alt="A brass cockpit in the VR game Orrery, with glowing rings on both sides"/>
+            <img src="/media/writing/ai-testers-with-fresh-eyes/planets.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Two phone screens side by side, one filled by a striped Jupiter, the other showing Saturn and its rings"/>
             <h3><a className="whole" href={`/writing/${top.slug}`}>{top.title}</a></h3>
             <p>{finding(top)}</p>
           </article>
           <ul className="posts">{posts.map(n => <li key={n.slug}>
-            <div className="meta"><time dateTime={written(n)}>{longDate(written(n))}</time></div>
+            <div className="meta"><time dateTime={workDate(n)}>{longDate(workDate(n))}</time></div>
             <h3><a className="whole" href={`/writing/${n.slug}`}>{n.title}</a></h3>
             <p>{finding(n)}</p>
           </li>)}</ul>

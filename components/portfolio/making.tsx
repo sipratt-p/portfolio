@@ -1,4 +1,4 @@
-import { DECOSA, EVERDUST } from '@/lib/site';
+import { DECOSA, EVERDUST, EVERDUST_INSTAGRAM, EVERDUST_TIKTOK } from '@/lib/site';
 import SmartLink, { link, NewTab } from './smart-link';
 
 const apps = [
@@ -17,11 +17,11 @@ export default function Making({ projects = false, Heading = 'h3' }: { projects?
         <img src="/images/home/kerr.webp" width="1200" height="675" loading="lazy" decoding="async" alt="A black hole with a glowing ring of gas, simulated live in Everdust"/>
         <div className="txt">
           <Heading className="mk"><a className="whole" {...link(everdust)}>Everdust: a universe you can touch<NewTab href={everdust}/></a></Heading>
-          <p>Galaxies, black holes and nebulae that run as live simulations and answer your hands and your music. Free to download on iPhone, iPad, Mac, Apple TV, Vision Pro, Android and Meta Quest.</p>
-          <div className="links">{projects && <a href="/work/everdust">How it was made</a>}<SmartLink className="" href={EVERDUST}>Get the app</SmartLink><SmartLink className="" href={EVERDUST + '/play'}>Try it in your browser</SmartLink></div>
+          <p>Galaxies, black holes and nebulae that run as live simulations and answer your hands and your music. Free to download on iPhone, iPad, Mac, Apple TV, Vision Pro, Android and Meta Quest. More than 2,000 people use it each month, and it has 4.6 stars on the US App Store (15 ratings).</p>
+          <div className="links">{projects && <a href="/work/everdust">How it was made</a>}<SmartLink className="" href={EVERDUST}>Get the app</SmartLink><SmartLink className="" href={EVERDUST + '/play'}>Try it in your browser</SmartLink><SmartLink className="" href={EVERDUST_INSTAGRAM}>Instagram</SmartLink><SmartLink className="" href={EVERDUST_TIKTOK}>TikTok</SmartLink></div>
         </div>
       </article>
-      <article className="deco" id={projects ? 'decosa' : undefined} data-topics={projects ? 'Products Evals' : undefined}>
+      <article className="deco" id={projects ? 'decosa' : undefined} data-topics={projects ? 'Products|Evals' : undefined}>
         <Heading className="mk"><a className="whole" {...link(decosa)}>Decosa: finished work, checked by code<NewTab href={decosa}/></a></Heading>
         <p>Professional paperwork on open AI models, on a machine you control.</p>
         <ol>
