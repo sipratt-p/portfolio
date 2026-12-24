@@ -1135,7 +1135,7 @@ export const notes: Editorial[] = [
       'This is a non-commercial study to understand the problem space. It is not a product, and nothing here is clinical advice.'
     ] }
   ],
-  basis: 'Prepared September 16, 2026 from the scribe-bench repository: its results file, run logs, the autoresearch queue and decisions, and the paper draft kept alongside the code. Numbers are the recorded values from the September 11–13, 2026 runs, including the re-runs on official model weights; nothing was re-run for this note. Three details were corrected against the paper draft on October 9, 2026.',
+  basis: 'Prepared September 16, 2026 from the scribe-bench repository: its results file, run logs, the autoresearch queue and decisions, and the paper draft kept alongside the code. Numbers are the recorded values from the September 11–13, 2026 runs, including the reruns on an earlier release of the writer model; nothing was re-run for this note. Three details were corrected against the paper draft on October 9, 2026.',
   limitations: 'Open mock data only, one hardware setup, and evolving scorers. The ASR table covers 57 consultations and the note-generation findings one model family. No clinician review of the scorers on this data, and no claim of clinical validity or transfer to real visits.',
   related: [{ label: 'The case study: when ROUGE goes up and the notes get worse', href: '/work/scribe-bench' }, { label: 'The same evaluation discipline on coding agents', href: '/writing/local-agent-evaluations' }, { label: 'The workstation these models ran on', href: '/writing/local-model-performance-engineering' }]
 },
