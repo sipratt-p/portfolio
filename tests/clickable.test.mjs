@@ -167,8 +167,8 @@ test('In a browser: clicking a card’s image or empty area opens its detail, pa
     check(await page.evaluate(() => document.querySelector('dialog[open]')?.dataset.piece) === 'discoveries-ii', 'home Lab tile did not land on an open detail');
     await navigates('/', '.feature', 'corner', '/papers/approval-gates', 'home lead paper');
     await navigates('/', '.recs > li', 'corner', '/papers/grader-red-team', 'home paper row');
-    await navigates('/', '.top-post', 'image', '/writing/testing-a-vr-game', 'home lead post');
-    await navigates('/', '.posts li', 'corner', '/writing/watching-a-language-model-think', 'home post');
+    await navigates('/', '.top-post', 'image', '/writing/ai-testers-with-fresh-eyes', 'home lead post');
+    await navigates('/', '.posts li', 'corner', '/writing/agents-with-their-own-browsers', 'home post');
     await navigates('/', '.ever', 'image', 'https://everdust.ai/?utm_source=sethpratt.com', 'home Everdust card');
     await navigates('/', '.deco', 'corner', 'https://decosa.ai/?utm_source=sethpratt.com', 'home Decosa card');
     await navigates('/', '.apps li', 'corner', 'https://everdust.ai/apps', 'home app');
@@ -181,7 +181,7 @@ test('In a browser: clicking a card’s image or empty area opens its detail, pa
     await navigates('/lab', '.tiles4 .tile', 'corner', '/writing/chaos-with-nothing-to-orbit', 'Lab recent tile');
     await navigates('/lab/cosmos', '.live-tile', 'image', 'https://everdust.ai/play/galaxy-collision', 'Cosmos live tile');
     await navigates('/about', '.good-list .card', 'corner', '/work/scribe-bench', 'About card');
-    await navigates('/work', '.work-card', 'corner', '/work/scribe-bench', 'Work card');
+    await navigates('/work', '.work-card', 'corner', '/papers/approval-gates', 'Work card');
     await navigates('/work', '.archive-row', 'corner', '/work/archive', 'Work archive row');
     await navigates('/writing', '.all li', 'corner', '/writing/', 'Blog row');
     await navigates('/work/scribe-bench', '.side-card.soft', 'corner', '/start', 'Case “New here?” card');
